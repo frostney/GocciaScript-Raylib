@@ -75,5 +75,4 @@ RUN npm ci \
   && xvfb-run -a npm run test:bunnymark:visual \
   && xvfb-run -a GocciaRunner -P tests/fixtures/doom-smoke.ts \
   && test -s .cache/doom-smoke.png \
-  && make -C examples/doom-gpl test-palette \
-  && xvfb-run -a make -C examples/doom-gpl smoke GOCCIA_FLAGS=-P
+  && xvfb-run -a make -C examples/doom-gpl test

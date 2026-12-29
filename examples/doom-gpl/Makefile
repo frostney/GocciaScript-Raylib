@@ -15,17 +15,24 @@ FREEDOOM_ARCHIVE := $(CACHE_DIR)/freedoom-$(FREEDOOM_VERSION).zip
 FREEDOOM_URL := https://github.com/freedoom/freedoom/releases/download/v$(FREEDOOM_VERSION)/freedoom-$(FREEDOOM_VERSION).zip
 FREEDOOM_SHA256 := 3f9b264f3e3ce503b4fb7f6bdcb1f419d93c7b546f4df3e874dd878db9688f59
 FREEDOOM_WAD := $(CACHE_DIR)/freedoom-$(FREEDOOM_VERSION)/freedoom1.wad
+
 CACHED_IWAD := $(CACHE_DIR)/iwad.wad
+OPTIONS := $(CACHE_DIR)/options.json
 
 GOCCIA_RUNNER ?= GocciaRunner
 GOCCIA_TEST_RUNNER ?= GocciaTestRunner
-# goccia.json requests the ffi and read capabilities. Trust it once with
-# "GocciaRunner --trust examples/doom-gpl/goccia.json", or pass GOCCIA_FLAGS=-P
-# to accept the request for a single run.
-GOCCIA_FLAGS ?=
+# goccia.json asks for the ffi and read capabilities. -P accepts them for this
+# one run, so that nothing has to be trusted first. To be asked instead, set
+# GOCCIA_FLAGS= and run "GocciaRunner --trust examples/doom-gpl/goccia.json".
+GOCCIA_FLAGS ?= -P
 GOCCIA_CONFIG := examples/doom-gpl/goccia.json
+RUN := cd "$(PROJECT_ROOT)" && "$(GOCCIA_RUNNER)" $(GOCCIA_FLAGS) --config="$(GOCCIA_CONFIG)"
 
-.PHONY: all clean fetch freedoom prepare run run-freedoom smoke test-palette verify-source
+# Settings of a run; see README.md.
+export LEVEL SKILL ASPECT FULLSCREEN SOUND MUSIC MOUSE
+
+.PHONY: all clean fetch freedoom prepare run run-freedoom test test-play \
+	test-unit verify-source
 
 all: prepare
 
@@ -54,7 +61,7 @@ verify-source: fetch
 	@test ! -e "$(UPSTREAM_DIR)/DOOM-SHAREWARE.WAD"
 	@echo "Pure-JavaScript LinuxDoom source pin and GPL boundary verified."
 
-$(GENERATED_STAMP): verify-source prepare-port.mjs src/i_input.ts src/i_sound.ts src/i_video.ts src/palette.ts
+$(GENERATED_STAMP): verify-source prepare-port.mjs $(wildcard patches/*.patch)
 	node prepare-port.mjs "$(UPSTREAM_DIR)" "$(GENERATED_DIR)"
 	touch "$@"
 
@@ -67,6 +74,7 @@ $(FREEDOOM_ARCHIVE):
 
 $(FREEDOOM_WAD): $(FREEDOOM_ARCHIVE)
 	unzip -oq "$(FREEDOOM_ARCHIVE)" -d "$(CACHE_DIR)"
+	touch "$@"
 	@test -s "$@"
 
 freedoom: $(FREEDOOM_WAD)
@@ -79,19 +87,23 @@ run: prepare
 	fi
 	@test -s "$(IWAD)"
 	cp "$(IWAD)" "$(CACHED_IWAD)"
-	cd "$(PROJECT_ROOT)" && "$(GOCCIA_RUNNER)" $(GOCCIA_FLAGS) examples/doom-gpl/run.ts --config="$(GOCCIA_CONFIG)"
+	GAME="$(basename $(notdir $(IWAD)))" node write-options.mjs "$(OPTIONS)"
+	$(RUN) examples/doom-gpl/run.ts
 
 run-freedoom: prepare freedoom
 	cp "$(FREEDOOM_WAD)" "$(CACHED_IWAD)"
-	cd "$(PROJECT_ROOT)" && "$(GOCCIA_RUNNER)" $(GOCCIA_FLAGS) examples/doom-gpl/run.ts --config="$(GOCCIA_CONFIG)"
+	GAME=freedoom1 node write-options.mjs "$(OPTIONS)"
+	$(RUN) examples/doom-gpl/run.ts
 
-smoke: prepare freedoom
+test: test-unit test-play
+
+test-unit:
+	cd "$(PROJECT_ROOT)" && "$(GOCCIA_TEST_RUNNER)" examples/doom-gpl/tests/unit --config="$(GOCCIA_CONFIG)" --ignore-config-permissions
+
+test-play: prepare freedoom
 	cp "$(FREEDOOM_WAD)" "$(CACHED_IWAD)"
-	cd "$(PROJECT_ROOT)" && "$(GOCCIA_RUNNER)" $(GOCCIA_FLAGS) examples/doom-gpl/smoke.ts --config="$(GOCCIA_CONFIG)"
-	@test -s "$(CACHE_DIR)/doom-goccia-smoke.png"
-
-test-palette:
-	cd "$(PROJECT_ROOT)" && "$(GOCCIA_TEST_RUNNER)" examples/doom-gpl/tests --config="$(GOCCIA_CONFIG)" --ignore-config-permissions
+	$(RUN) examples/doom-gpl/tests/play/menus.ts
+	$(RUN) examples/doom-gpl/tests/play/level.ts
 
 clean:
 	@if [ "$(CACHE_DIR)" = "$(CURDIR)/.cache" ]; then \

@@ -1,7 +1,16 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import {
+  copyFile,
+  mkdir,
+  readdir,
+  readFile,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const [, , upstreamDirectory, outputDirectory] = process.argv;
 
@@ -50,7 +59,8 @@ const moduleNames = [
 ];
 
 const platformModules = new Set(["i_input", "i_sound", "i_video"]);
-const generatedHeader = `// Generated from the pinned tsvm-doom source.
+const patchDirectory = fileURLToPath(new URL("./patches/", import.meta.url));
+const generatedHeader = `// Generated from the pinned tsvm-doom source and this example's patches.
 // The game logic in this file executes inside GocciaScript.
 // SPDX-License-Identifier: GPL-2.0-only
 
@@ -75,10 +85,36 @@ if (_G.DOOM === undefined) {
 await rm(outputDirectory, { recursive: true, force: true });
 await mkdir(outputDirectory, { recursive: true });
 
+// Patch a copy, so that the checkout stays the pinned source.
+const patchedDirectory = path.join(outputDirectory, "patched");
+await mkdir(patchedDirectory);
+for (const moduleName of moduleNames) {
+  if (platformModules.has(moduleName)) continue;
+  const fileName = `${moduleName}.mjs`;
+  await copyFile(
+    path.join(upstreamDirectory, fileName),
+    path.join(patchedDirectory, fileName),
+  );
+}
+const patches = (await readdir(patchDirectory))
+  .filter((name) => name.endsWith(".patch"))
+  .sort();
+for (const patch of patches) {
+  // Inside a repository, git would look for the files from its root.
+  execFileSync("git", ["apply", path.join(patchDirectory, patch)], {
+    cwd: patchedDirectory,
+    env: {
+      ...process.env,
+      GIT_CEILING_DIRECTORIES: path.resolve(outputDirectory),
+    },
+    stdio: "inherit",
+  });
+}
+
 for (const moduleName of moduleNames) {
   if (platformModules.has(moduleName)) continue;
 
-  const sourcePath = path.join(upstreamDirectory, `${moduleName}.mjs`);
+  const sourcePath = path.join(patchedDirectory, `${moduleName}.mjs`);
   const destinationPath = path.join(outputDirectory, `${moduleName}.ts`);
   const source = await readFile(sourcePath, "utf8");
   const matches = source.match(/^exports = \{/gm) ?? [];
@@ -89,6 +125,8 @@ for (const moduleName of moduleNames) {
   const transformed = source.replace(/^exports = \{/m, "export default {");
   await writeFile(destinationPath, generatedHeader + transformed);
 }
+
+await rm(patchedDirectory, { recursive: true });
 
 const imports = moduleNames
   .map((moduleName) => {
@@ -120,4 +158,4 @@ export default modules;
 `;
 
 await writeFile(path.join(outputDirectory, "registry.ts"), registry);
-console.log(`Prepared ${moduleNames.length} GPL DOOM modules for GocciaScript.`);
+console.log(`Prepared ${moduleNames.length} GPL DOOM modules, ${patches.length} patches applied.`);

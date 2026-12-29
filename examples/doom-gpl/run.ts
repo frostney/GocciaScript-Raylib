@@ -3,109 +3,61 @@
 import engine from "./.cache/goccia-engine/registry.ts";
 import iwad from "./.cache/iwad.wad" with { type: "bytes" };
 import {
-  TakeScreenshot,
+  GetTime,
+  IsWindowFocused,
+  PollInputEvents,
+  WaitTime,
   WindowShouldClose,
 } from "../../bindings/raylib.ts";
+import { createGame } from "./src/game.ts";
+import { openStorage } from "./src/storage.ts";
 
-const maximumFrames =
-  typeof globalThis.DOOM_EXAMPLE_MAX_FRAMES === "number"
-    ? globalThis.DOOM_EXAMPLE_MAX_FRAMES
-    : Infinity;
-const screenshotPath =
-  typeof globalThis.DOOM_EXAMPLE_SCREENSHOT === "string"
-    ? globalThis.DOOM_EXAMPLE_SCREENSHOT
-    : "";
-const screenshotFrame =
-  typeof globalThis.DOOM_EXAMPLE_SCREENSHOT_FRAME === "number"
-    ? globalThis.DOOM_EXAMPLE_SCREENSHOT_FRAME
-    : 30;
+const secondsPerTic = 1 / 35;
+const mostTicsPerFrame = 4;
 
-const definitions = engine.defs;
-const game = engine.g_game;
-const renderer = engine.r_main;
-const video = engine.v_video;
-const platformVideo = engine.i_video;
-const platformInput = engine.i_input;
-const statusBar = engine.st_stuff;
-const headsUp = engine.hu_stuff;
+// The Makefile writes its settings to a file, because a script cannot read the
+// command line. A script that imports this one sets them itself.
+const options = globalThis.DOOM_EXAMPLE_OPTIONS ??
+  (await import("./.cache/options.json", { with: { type: "json" } })).default;
 
-engine.w_wad.W_AddFile(iwad);
+// Only for tests: a hidden window never has the focus, "fast" does not wait
+// for the clock, and "drive" runs after each time raylib polls, where it can
+// press keys and end the game by returning false.
+const hasFocus = (): boolean => options.hidden === true || IsWindowFocused();
+let stopped = false;
+const collect = (): void => {
+  if (options.drive?.() === false) stopped = true;
+  game.collect();
+};
 
-const gameMode = (() => {
-  if (engine.w_wad.W_CheckNumForName("MAP01") >= 0) {
-    return definitions.GameMode.commercial;
-  }
-  if (engine.w_wad.W_CheckNumForName("E4M1") >= 0) {
-    return definitions.GameMode.retail;
-  }
-  if (engine.w_wad.W_CheckNumForName("E2M1") >= 0) {
-    return definitions.GameMode.registered;
-  }
-  return definitions.GameMode.shareware;
-})();
+const storage = await openStorage(options.game ?? "doom");
+const game = createGame(engine, iwad, storage, options);
 
-game.state.gamemode = gameMode;
-engine.p_setup.P_SetGameMode(gameMode);
-engine.r_data.R_InitData();
-engine.r_draw.bindColormaps();
-engine.r_things.R_InitSpriteDefs();
-renderer.R_InitLightTables();
-renderer.R_InitSkyMap();
-engine.p_spec.P_InitPicAnims();
-engine.p_spec.P_InitSwitchList();
-headsUp.HU_LoadFont();
-renderer.R_ExecuteSetViewSize(10);
-
-const player = () => game.state.players[game.state.consoleplayer];
-game.setShellHooks({
-  amStop: engine.am_map.AM_Stop,
-  stTicker: statusBar.ST_Ticker,
-  huTicker: headsUp.HU_Ticker,
-  sStart: (): void => {},
-});
-engine.p_mobj.setStStart((): void => statusBar.ST_Start(player()));
-engine.p_mobj.setHuStart((): void => headsUp.HU_Start(player()));
-
-platformVideo.I_InitGraphics();
-platformVideo.I_RegisterPlaypal(
-  engine.w_wad.W_CacheLumpName("PLAYPAL"),
-);
-platformVideo.I_SetPalette(0);
-platformVideo.setTitle("DOOM executing in GocciaScript + dynamic raylib");
-
-game.G_InitNew(definitions.Skill.medium, 1, 1);
-
-let frame = 0;
 try {
-  while (!WindowShouldClose() && frame < maximumFrames) {
-    platformInput.I_PollKeys();
-    let event = platformInput.I_NextEvent();
-    while (event !== null) {
-      if (game.state.gamestate === definitions.GS.LEVEL) {
-        statusBar.ST_Responder(event);
-        engine.am_map.AM_Responder(event);
-      }
-      event = platformInput.I_NextEvent();
+  let nextTic = GetTime();
+  const now = options.fast === true ? (): number => nextTic : GetTime;
+  const limit = options.fast === true ? 1 : mostTicsPerFrame;
+  while (!stopped && !WindowShouldClose() && !game.isFinished()) {
+    let due = 0;
+    while (now() >= nextTic && due < limit) {
+      game.tic();
+      nextTic += secondsPerTic;
+      due += 1;
     }
-
-    game.G_Ticker((): void => game.G_BuildTiccmd(player().cmd));
-
-    if (game.state.automapactive) {
-      engine.am_map.AM_Drawer();
-    } else {
-      renderer.R_RenderPlayerView(player());
+    // after a long stall, such as a level load, go on from here
+    if (now() > nextTic) nextTic = now();
+    if (due > 0) {
+      game.setFocus(hasFocus());
+      game.draw();
+      game.updateSound();
     }
-    statusBar.ST_Drawer();
-    headsUp.HU_Drawer();
-    statusBar.ST_doPaletteStuff();
-    platformVideo.I_FinishUpdate();
-
-    if (screenshotPath.length > 0 && frame === screenshotFrame) {
-      TakeScreenshot(screenshotPath);
-    }
-    frame += 1;
-    if (frame % 10 === 0) Goccia.gc();
+    // drawing polls the input, and so does the wait for the next tic
+    collect();
+    const spare = nextTic - now();
+    if (spare > 0) WaitTime(spare);
+    PollInputEvents();
+    collect();
   }
 } finally {
-  platformVideo.I_ShutdownGraphics();
+  game.shutdown();
 }
