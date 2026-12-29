@@ -70,6 +70,15 @@ describe("generated raylib bindings", () => {
     expect(raylibSource).not.toContain("export const TextReplaceRaw =");
   });
 
+  test("types a C long as the BigInt or Number the release gives", () => {
+    expect(raylibSource).toMatch(
+      /export const GetFileModTime = .*returns: "i64"/,
+    );
+    expect(declarations).toContain(
+      "function GetFileModTime(fileName: string): number | bigint;",
+    );
+  });
+
   test("binds variadic, high-arity, and mixed float signatures", () => {
     expect(raylibSource).toMatch(
       /export const TraceLog = .*args: \["i32", "utf8string"\], variadic: true, returns: "void"/,

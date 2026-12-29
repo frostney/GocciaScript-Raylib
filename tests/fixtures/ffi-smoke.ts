@@ -9,6 +9,7 @@ import {
   GenImageColor,
   GetColor,
   GetFileExtension,
+  GetFileModTime,
   GetImageColor,
   GetRandomValue,
   GetSplinePointBezierQuadratic,
@@ -50,6 +51,11 @@ assert(ColorToInt(Color.create({ r: 18, g: 52, b: 86, a: 120 })) === 305419896, 
 assert(IsPathFile("./README.md") === true, "one-byte bool return");
 assert(IsPathDirectory("./examples") === true, "existing directory");
 assert(IsPathDirectory("./README.md") === false, "file is not a directory");
+const modified = GetFileModTime("./README.md");
+assert(
+  Number(modified) > 1e9 && BigInt(modified) === BigInt(Number(modified)),
+  "C long return",
+);
 assert(TextLength("raylib") === 6, "UTF-8 string argument");
 assert(GetFileExtension("sprite.png") === ".png", "UTF-8 string return");
 

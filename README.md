@@ -40,6 +40,15 @@ TextFormat("%s %03d", FFI.varargs(["utf8string", "i32"], ["raylib", 7]));
 TraceLog(LOG_INFO, "ready", FFI.varargs([], []));
 ```
 
+A C `int` parameter takes an integer, a C `float` any number. GocciaScript
+releases after 0.23.0 throw a `RangeError` for a fraction or an `int` out of
+range, so round a computed position: `DrawText(text, Math.floor(x), y, 20, RED)`.
+Up to 0.23.0 the fraction was dropped.
+
+`GetFileModTime`, the one function that returns a C `long`, gives a `bigint` on
+those releases and a `number` up to 0.23.0. `Number(GetFileModTime(path))` works
+on both.
+
 GocciaScript ships no TypeScript declarations for its `FFI` global. Code that
 is type-checked against `bindings/raylib.d.ts` declares it with the exported
 `GocciaFFI` interface: `declare const FFI: GocciaFFI;`.

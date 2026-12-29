@@ -30,6 +30,7 @@ export const formatted: string = raylib.TextFormat(
   "%d",
   FFI.varargs(["i32"], [1]),
 );
+export const modified: number = Number(raylib.GetFileModTime("README.md"));
 raylib.TraceLog(raylib.LOG_INFO, "ready", FFI.varargs([], []));
 raylib.DrawCircle(20, 20, 10.5, raylib.RED);
 
