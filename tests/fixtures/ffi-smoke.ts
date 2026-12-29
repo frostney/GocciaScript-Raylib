@@ -48,6 +48,8 @@ const color = GetColor(305419896);
 assert(color.r === 18 && color.g === 52 && color.b === 86 && color.a === 120, "aggregate return");
 assert(ColorToInt(Color.create({ r: 18, g: 52, b: 86, a: 120 })) === 305419896, "aggregate argument");
 
+const opaque = Color.create({ r: 230, g: 41, b: 55, a: 255 });
+assert(ColorToInt(GetColor(ColorToInt(opaque) >>> 0)) === ColorToInt(opaque), "signed packed color");
 assert(IsPathFile("./README.md") === true, "one-byte bool return");
 assert(IsPathDirectory("./examples") === true, "existing directory");
 assert(IsPathDirectory("./README.md") === false, "file is not a directory");
