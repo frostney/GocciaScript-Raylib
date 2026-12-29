@@ -4,7 +4,7 @@
 export const RAYLIB_BINDING_INFO = {
   raylibVersion: "6.2",
   raylibCommit: "02566453880e06bec97f5b8160fa6fe1e98397ca",
-  gocciaScriptVersion: "0.14.0",
+  gocciaScriptVersion: "0.23.0",
   linkage: "dynamic",
 };
 

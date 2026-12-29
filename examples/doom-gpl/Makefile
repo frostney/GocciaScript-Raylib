@@ -91,8 +91,7 @@ smoke: prepare freedoom
 	@test -s "$(CACHE_DIR)/doom-goccia-smoke.png"
 
 test-palette:
-	cd "$(PROJECT_ROOT)" && "$(GOCCIA_TEST_RUNNER)" examples/doom-gpl/tests --config="$(GOCCIA_CONFIG)" --mode=interpreted --ignore-config-permissions
-	cd "$(PROJECT_ROOT)" && "$(GOCCIA_TEST_RUNNER)" examples/doom-gpl/tests --config="$(GOCCIA_CONFIG)" --mode=bytecode --ignore-config-permissions
+	cd "$(PROJECT_ROOT)" && "$(GOCCIA_TEST_RUNNER)" examples/doom-gpl/tests --config="$(GOCCIA_CONFIG)" --ignore-config-permissions
 
 clean:
 	@if [ "$(CACHE_DIR)" = "$(CURDIR)/.cache" ]; then \

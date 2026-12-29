@@ -1,6 +1,5 @@
 {
   "source-type": "module",
-  "mode": "bytecode",
   "permissions": {
     "allow-ffi": true,
     "allow-read": ["../../bindings/raylib.ts"]

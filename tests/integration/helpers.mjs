@@ -1,4 +1,4 @@
-import { access } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import { constants } from "node:fs";
 import { execFileSync } from "node:child_process";
 
@@ -27,8 +27,14 @@ export async function findGocciaRunner() {
   } catch {
     // Report one actionable error below.
   }
+  const { version } = JSON.parse(
+    await readFile(
+      new URL("../../metadata/gocciascript.json", import.meta.url),
+      "utf8",
+    ),
+  );
   throw new Error(
-    "GocciaRunner 0.14.0 was not found; set GOCCIA_RUNNER to the release binary",
+    `GocciaRunner ${version} was not found; set GOCCIA_RUNNER to the release binary`,
   );
 }
 

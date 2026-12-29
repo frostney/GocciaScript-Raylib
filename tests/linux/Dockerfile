@@ -44,7 +44,7 @@ RUN case "$TARGETARCH" in \
     esac \
   && mkdir -p /opt/gocciascript \
   && curl --fail --location \
-    "https://github.com/frostney/GocciaScript/releases/download/0.14.0/gocciascript-0.14.0-linux-${goccia_arch}.tar.gz" \
+    "https://github.com/frostney/GocciaScript/releases/download/0.23.0/gocciascript-0.23.0-linux-${goccia_arch}.tar.gz" \
     --output /tmp/gocciascript.tar.gz \
   && tar -xzf /tmp/gocciascript.tar.gz -C /opt/gocciascript --strip-components=1 \
   && chmod +x \

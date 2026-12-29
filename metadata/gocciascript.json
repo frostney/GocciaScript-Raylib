@@ -1,7 +1,7 @@
 {
-  "version": "0.14.0",
-  "commit": "72cb20505832bd2e0f4db0ef8d46d2a4ca85140c",
-  "release": "https://github.com/frostney/GocciaScript/releases/tag/0.14.0",
+  "version": "0.23.0",
+  "commit": "5d4375ef03676e2e8c47a67bc7d95a8945908bc5",
+  "release": "https://github.com/frostney/GocciaScript/releases/tag/0.23.0",
   "ffi": {
     "maxArguments": 64
   }
