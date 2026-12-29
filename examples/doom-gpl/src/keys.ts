@@ -14,7 +14,6 @@ export const DOOM_KEY = {
   pause: 0xff,
   control: 0x80 + 0x1d,
   shift: 0x80 + 0x36,
-  alt: 0x80 + 0x38,
   f1: 0x80 + 0x3b, // F2 to F12 follow
   // not DOOM's but the host's: the frame rate and full screen
   showRate: 0x100,

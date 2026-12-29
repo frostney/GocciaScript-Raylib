@@ -112,6 +112,7 @@ let indexedShaderActive = false;
 let initialized = false;
 let aspect = 4 / 3;
 let showRate = false;
+let hidden = false;
 
 const refreshPackedPalette = (): void => {
   if (playpal === null || packedPaletteIndex === paletteIndex) return;
@@ -208,11 +209,12 @@ const I_InitGraphics = (options = {}): void => {
   if (initialized) return;
   requireWindowThread();
   aspect = options.aspect ?? 4 / 3;
+  hidden = options.hidden === true;
   const width = options.width ?? 960;
   const height = options.height ?? Math.round(width / aspect);
   SetConfigFlags(
     FLAG_WINDOW_RESIZABLE | FLAG_WINDOW_HIGHDPI |
-      (options.hidden === true ? FLAG_WINDOW_HIDDEN : 0),
+      (hidden ? FLAG_WINDOW_HIDDEN : 0),
   );
   InitWindow(width, height, "DOOM in GocciaScript");
   SetWindowMinSize(sourceWidth, sourceHeight);
@@ -316,7 +318,9 @@ export default {
   I_FinishUpdate,
   I_SaveScreenshot,
   I_ShutdownGraphics,
-  I_ToggleFullscreen: (): void => ToggleBorderlessWindowed(),
+  I_ToggleFullscreen: (): void => {
+    if (!hidden) ToggleBorderlessWindowed();
+  },
   I_ToggleRate: (): void => {
     showRate = !showRate;
   },

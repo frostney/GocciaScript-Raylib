@@ -13,6 +13,7 @@ import {
   KEY_F1,
   KEY_HOME,
   KEY_LEFT,
+  KEY_LEFT_ALT,
   KEY_PAUSE,
   KEY_RIGHT,
   KEY_TAB,
@@ -27,14 +28,22 @@ const { GS } = engine.defs;
 const menu = engine.m_menu;
 const player = () => state.players[0];
 const startX = -416 * 65536; // where Freedoom's E1M1 puts the player
-let saved = { x: 0, y: 0 };
+let saved = { x: 0, y: 0, bullets: 0 };
 const remember = (): boolean => {
   const { x, y, momx, momy } = player().mo;
-  saved = { x, y };
+  saved = { x, y, bullets: player().ammo[0] };
   return momx === 0 && momy === 0;
 };
 
+// asks for full screen, which a hidden window does not carry out
+const altEnter = [KEY_ENTER, 4, KEY_LEFT_ALT];
+
 const steps = [
+  {
+    name: "Alt and Enter leave the title page alone",
+    keys: [altEnter],
+    holds: () => !menu.isMenuActive(),
+  },
   {
     name: "a key on the title page opens the menu",
     keys: [KEY_ENTER],
@@ -53,6 +62,11 @@ const steps = [
     holds: () => player().mo.x > startX,
   },
   { name: "and the player comes to rest", keys: [], holds: remember },
+  {
+    name: "Alt and Enter are no Enter in a level, which fires here",
+    keys: [altEnter],
+    holds: () => player().ammo[0] === saved.bullets,
+  },
   {
     name: "Escape stops the game",
     keys: [KEY_ESCAPE],
@@ -112,7 +126,8 @@ const steps = [
 const folder = decodeURIComponent(
   new URL("../../saves/test-menus/", import.meta.url).pathname,
 );
-const settings = "[keys]\naltforward = COMMA\naltback = home\n";
+const settings =
+  "[keys]\naltforward = COMMA\naltback = home\nfire = enter\n";
 MakeDirectory(folder);
 SaveFileText(`${folder}doom.cfg`, settings);
 
