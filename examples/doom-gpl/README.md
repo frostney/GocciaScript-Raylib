@@ -61,7 +61,7 @@ GocciaScript's trust store instead.
 | F2, F3 | save, load |
 | F6, F9 | quick save, quick load |
 | F1, F4, F7, F8, F10 | help, volume, end game, messages, quit |
-| F11 | full screen |
+| Alt and Enter, or F11 | full screen; macOS keeps F11 for showing the desktop |
 | ` | frame rate |
 
 The options menu sets the size of the picture, the speed of the mouse and the

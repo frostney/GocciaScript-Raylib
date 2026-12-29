@@ -29,6 +29,7 @@ import {
   KEY_EQUAL,
   KEY_ESCAPE,
   KEY_F1,
+  KEY_F11,
   KEY_GRAVE,
   KEY_HOME,
   KEY_INSERT,
@@ -128,6 +129,7 @@ const eventKeys = new Map([
 for (let index = 0; index < 12; index += 1) {
   eventKeys.set(KEY_F1 + index, DOOM_KEY.f1 + index);
 }
+eventKeys.set(KEY_F11, DOOM_KEY.fullScreen);
 const repeatingKeys = [
   KEY_UP,
   KEY_DOWN,
@@ -135,6 +137,14 @@ const repeatingKeys = [
   KEY_RIGHT,
   KEY_BACKSPACE,
 ];
+
+// Alt and Enter do what F11 does, which macOS keeps for itself
+const eventOfPress = (key: number) => {
+  const enter = key === KEY_ENTER || key === KEY_KP_ENTER;
+  return enter && (IsKeyDown(KEY_LEFT_ALT) || IsKeyDown(KEY_RIGHT_ALT))
+    ? DOOM_KEY.fullScreen
+    : eventKeys.get(key);
+};
 
 let game = null;
 let definitions = null;
@@ -214,7 +224,7 @@ const I_CollectInput = (inMenu: boolean): void => {
     pressed.push(key);
     held.add(key);
     tapped.add(key);
-    const event = eventKeys.get(key);
+    const event = eventOfPress(key);
     if (event !== undefined) send(keydown, event);
   }
   const characters = [];
