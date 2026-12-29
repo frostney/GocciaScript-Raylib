@@ -35,14 +35,18 @@ const remember = (): boolean => {
   return momx === 0 && momy === 0;
 };
 
-// asks for full screen, which a hidden window does not carry out
 const altEnter = [KEY_ENTER, 4, KEY_LEFT_ALT];
+// full screen would show the hidden window, so this only counts the switches
+let switches = 0;
+engine.i_video.I_ToggleFullscreen = (): void => {
+  switches += 1;
+};
 
 const steps = [
   {
-    name: "Alt and Enter leave the title page alone",
+    name: "Alt and Enter ask for full screen and open no menu",
     keys: [altEnter],
-    holds: () => !menu.isMenuActive(),
+    holds: () => switches === 1 && !menu.isMenuActive(),
   },
   {
     name: "a key on the title page opens the menu",
@@ -63,9 +67,9 @@ const steps = [
   },
   { name: "and the player comes to rest", keys: [], holds: remember },
   {
-    name: "Alt and Enter are no Enter in a level, which fires here",
+    name: "and do so in a level, where Enter alone fires",
     keys: [altEnter],
-    holds: () => player().ammo[0] === saved.bullets,
+    holds: () => switches === 2 && player().ammo[0] === saved.bullets,
   },
   {
     name: "Escape stops the game",
