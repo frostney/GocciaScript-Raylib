@@ -6,19 +6,19 @@
 
 import engine from "../../.cache/goccia-engine/registry.ts";
 import {
-  FileExists,
-  FileRemove,
+  KEY_COMMA,
   KEY_DOWN,
   KEY_ENTER,
   KEY_ESCAPE,
   KEY_F1,
+  KEY_HOME,
   KEY_LEFT,
   KEY_PAUSE,
   KEY_RIGHT,
-  KEY_S,
   KEY_TAB,
   KEY_UP,
-  KEY_W,
+  MakeDirectory,
+  SaveFileText,
 } from "../../../../bindings/raylib.ts";
 import { createScript, finish } from "./driver.ts";
 
@@ -48,8 +48,8 @@ const steps = [
       state.gameepisode === 1 && state.gamemap === 1 && state.gameskill === 2,
   },
   {
-    name: "W walks",
-    keys: [[KEY_W, 20]],
+    name: "a key from the settings walks",
+    keys: [[KEY_COMMA, 20]],
     holds: () => player().mo.x > startX,
   },
   { name: "and the player comes to rest", keys: [], holds: remember },
@@ -69,8 +69,8 @@ const steps = [
     holds: () => menu.getSaveSlotNames()[0] === "E1M1" && !state.menuactive,
   },
   {
-    name: "S walks back",
-    keys: [[KEY_S, 20]],
+    name: "and another walks back",
+    keys: [[KEY_HOME, 20]],
     holds: () => player().mo.x < saved.x,
   },
   {
@@ -107,10 +107,14 @@ const steps = [
   },
 ];
 
-// an earlier run's settings would change what the option steps expect
-const settings = new URL("../../saves/test-menus/doom.cfg", import.meta.url);
-const path = decodeURIComponent(settings.pathname);
-if (FileExists(path)) FileRemove(path);
+// The settings name keys of their own for walking. They replace those of an
+// earlier run, which would change what the option steps expect.
+const folder = decodeURIComponent(
+  new URL("../../saves/test-menus/", import.meta.url).pathname,
+);
+const settings = "[keys]\naltforward = COMMA\naltback = home\n";
+MakeDirectory(folder);
+SaveFileText(`${folder}doom.cfg`, settings);
 
 globalThis.DOOM_EXAMPLE_OPTIONS = {
   hidden: true,

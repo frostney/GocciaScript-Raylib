@@ -14,6 +14,9 @@ import { openStorage } from "./src/storage.ts";
 
 const secondsPerTic = 1 / 35;
 const mostTicsPerFrame = 4;
+// raylib misses a mouse button that goes down and up between two polls, as a
+// tap on a trackpad does
+const secondsPerPoll = 0.005;
 
 // The Makefile writes its settings to a file, because a script cannot read the
 // command line. A script that imports this one sets them itself.
@@ -53,10 +56,12 @@ try {
     }
     // drawing polls the input, and so does the wait for the next tic
     collect();
-    const spare = nextTic - now();
-    if (spare > 0) WaitTime(spare);
-    PollInputEvents();
-    collect();
+    do {
+      const spare = nextTic - now();
+      if (spare > 0) WaitTime(Math.min(spare, secondsPerPoll));
+      PollInputEvents();
+      collect();
+    } while (!stopped && now() < nextTic);
   }
 } finally {
   game.shutdown();

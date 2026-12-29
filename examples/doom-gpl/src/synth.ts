@@ -201,6 +201,11 @@ export const createSynth = (genmidi: Uint8Array, sampleRate: number, voiceCount 
   let free = voices.slice();
   let used = [];
 
+  const setSide = (voice): void => {
+    const { side } = voice.channel;
+    voice.bus = side === 0 ? centre : side < 0 ? left : right;
+  };
+
   const setPitch = (voice): void => {
     const offset = instrumentsOffset + voice.instrument * instrumentBytes;
     const flags = view.getUint16(offset, true);
@@ -279,7 +284,7 @@ export const createSynth = (genmidi: Uint8Array, sampleRate: number, voiceCount 
       ? genmidi[offset + 3]
       : channel.index === PERCUSSION_CHANNEL ? 60 : note;
     voice.velocity = velocity;
-    voice.bus = channel.side === 0 ? centre : channel.side < 0 ? left : right;
+    setSide(voice);
     loadOperator(voice.modulator, genmidi, data);
     loadOperator(voice.carrier, genmidi, data + 7);
     const connection = genmidi[data + 6];
@@ -329,6 +334,7 @@ export const createSynth = (genmidi: Uint8Array, sampleRate: number, voiceCount 
       for (const voice of used) if (voice.channel === channel) setVolume(voice);
     } else if (kind === EVENT_PAN) {
       channel.side = a >= 96 ? 1 : a <= 48 ? -1 : 0;
+      for (const voice of used) if (voice.channel === channel) setSide(voice);
     } else if (kind === EVENT_BEND) {
       channel.bend = a - 64;
       for (const voice of used) if (voice.channel === channel) setPitch(voice);

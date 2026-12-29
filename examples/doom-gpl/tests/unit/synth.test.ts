@@ -56,6 +56,19 @@ describe("the OPL synthesizer", () => {
     expect(measure(samples, 0).peak).toBe(0);
   });
 
+  test("moves a sounding note to the other side", () => {
+    const synth = createSynth(createInstruments(), rate);
+    const samples = new Float32Array(frames * 2);
+    synth.send(EVENT_PAN, 0, 0, 0);
+    synth.send(EVENT_NOTE_ON, 0, 69, 127);
+    synth.render(samples, 0, frames, 1);
+    expect(measure(samples, 1).peak).toBe(0);
+    synth.send(EVENT_PAN, 0, 127, 0);
+    synth.render(samples, 0, frames, 1);
+    expect(measure(samples, 0).peak).toBe(0);
+    expect(measure(samples, 1).peak).toBeGreaterThan(0.5);
+  });
+
   test("puts a channel on one side", () => {
     const synth = createSynth(createInstruments(), rate);
     const samples = new Float32Array(frames * 2);
