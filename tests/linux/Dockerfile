@@ -18,8 +18,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libxinerama-dev \
     libxrandr-dev \
     ninja-build \
-    patch \
-    unzip \
     xauth \
     xvfb
 
@@ -74,5 +72,4 @@ RUN npm ci \
   && xvfb-run -a GocciaRunner -P examples/smoke.ts \
   && xvfb-run -a npm run test:bunnymark:visual \
   && xvfb-run -a GocciaRunner -P tests/fixtures/doom-smoke.ts \
-  && test -s .cache/doom-smoke.png \
-  && xvfb-run -a make -C examples/doom-gpl test
+  && test -s .cache/doom-smoke.png

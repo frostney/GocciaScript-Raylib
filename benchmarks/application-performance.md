@@ -31,6 +31,9 @@ for the same workload was 4.00 FPS. The example's normal 1,000-sprite,
 
 ## DOOM
 
+DOOM has since moved to
+[GocciaScript-Raylib-DOOM](https://github.com/frostney/GocciaScript-Raylib-DOOM).
+
 Three 30-frame runs measured the cached-length and packed-palette candidate:
 
 | Trial | Execution |

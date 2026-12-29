@@ -46,14 +46,6 @@ assert.deepEqual(
   "npm package contents drifted from the exact MIT allowlist",
 );
 assert.ok(!files.has("vendor/raylib-6.2-api.raw.json"), "Raw API should not ship");
-assert.ok(
-  ![...files].some((path) => path.startsWith("examples/doom-gpl/")),
-  "Separately licensed GPL DOOM sources must not ship in the MIT package",
-);
-assert.ok(
-  ![...files].some((path) => path.toLowerCase().endsWith(".wad")),
-  "IWAD data must never ship in the npm package",
-);
 const { exports: entryPoints } = await readJson(fromRoot("package.json"));
 assert.deepEqual(
   entryPoints["."],
