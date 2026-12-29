@@ -2,7 +2,7 @@
   "source-type": "module",
   "permissions": {
     "allow-ffi": true,
-    "allow-read": ["../../bindings/raylib.ts"]
+    "allow-read": ["../../bindings/raylib.ts", "./saves"]
   },
   "compat-asi": true,
   "compat-function": true,

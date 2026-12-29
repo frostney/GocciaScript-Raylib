@@ -13,8 +13,9 @@ The bindings load raylib as a dynamic library and keep unsafe FFI use explicit.
 - macOS and Linux dynamic-library discovery;
 - typed basic-window, keyboard-input, embedded-image, Bunnymark, and playable
   raycasting examples, all with an on-screen FPS counter;
-- a separately licensed DOOM port whose game logic and software renderer
-  execute inside GocciaScript, with dynamic raylib used only for platform I/O;
+- a separately licensed, playable DOOM whose game logic, software renderer and
+  music synthesizer run inside GocciaScript, with raylib only for the window,
+  input and sound output;
 - package, generator, ABI, and representative native-call validation.
 
 Struct fields keep their exact native names. `AudioStream.buffer` is therefore
@@ -143,33 +144,25 @@ GocciaRunner examples/doom-clone.ts
 Bunnymark uses an immutable ESM byte import of the pinned `raybunny.png`; it
 does not read an asset through a host filesystem API.
 
-`doom-clone.ts` remains a small, clean-room MIT raycaster. The repository also
-contains [an actual DOOM engine example](examples/doom-gpl/README.md) in the
-separately licensed `examples/doom-gpl/` subproject:
+`doom-clone.ts` is a small, clean-room MIT raycaster. The repository also
+contains [DOOM itself](examples/doom-gpl/README.md), with sound, music, menus
+and saved games, in the separately licensed `examples/doom-gpl/` subproject. One
+command downloads the free Freedoom data and starts it:
 
 ```sh
-GocciaRunner --trust examples/doom-gpl/goccia.json
-make -C examples/doom-gpl run IWAD=/absolute/path/to/doom.wad
-# Or download checksummed, freely redistributable Freedoom data:
 make -C examples/doom-gpl run-freedoom
 ```
 
-The GPL subproject adapts a pinned pure-JavaScript LinuxDoom port into static
-GocciaScript TypeScript modules. WAD parsing, thinkers, AI, BSP traversal, and
-software rendering run in GocciaScript. There is no native or WebAssembly DOOM
-engine; dynamic raylib handles the window, input, framebuffer upload, and FPS
-overlay. No proprietary IWAD is committed, and the entire GPL directory is
-excluded from the MIT npm tarball.
+The subproject adapts a pinned pure-JavaScript LinuxDoom port. Game logic,
+software rendering and music synthesis run in GocciaScript; there is no native
+or WebAssembly DOOM engine. On an Apple M5 Max, a tic with its picture and sound
+takes 7.3 ms of the 28.6 ms that DOOM allows
+([measurements](examples/doom-gpl/README.md#speed)). No proprietary IWAD is
+committed, and the GPL directory is excluded from the MIT npm tarball.
 
-The full engine legitimately uses classic `for`, `while`, and `do...while`
-loops. Their compatibility flags are scoped to `examples/doom-gpl/goccia.json`,
-which also requests `ffi` and read access to `bindings/raylib.ts`, because the
-bindings live outside the subproject's own directory. The bindings and smaller MIT
-examples do not enable those flags. The initial
-GocciaScript 0.10.0 implementation rendered at roughly 3 FPS on an Apple M1
-Max. The packed-palette fallback reaches 4.97 FPS, and presenting the indexed
-framebuffer through a palette-texture shader reaches 6.32 FPS in controlled
-steady-state measurements. It is genuine but not yet real-time.
+The engine uses classic `for`, `while` and `do...while` loops. Their
+compatibility flags are scoped to `examples/doom-gpl/goccia.json`. The bindings
+and the smaller MIT examples do not enable them.
 
 ## Bunnymark performance
 

@@ -3,7 +3,7 @@
 import {
   expandIndexedFrame,
   packPaletteBytes,
-} from "../src/palette.ts";
+} from "../../src/palette.ts";
 
 const paletteCount = 14;
 const colourCount = 256;

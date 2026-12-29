@@ -1,0 +1,525 @@
+Fill in what the port left out of DOOM.
+
+- Episode 4: its menu entry, level names, songs, par times and ending.
+- The moving pictures on the intermission's map.
+- The menu's mouse sensitivity in place of the low-detail mode, which the
+  renderer does not have, and the pages behind the function keys.
+- The Messages option hides messages, and a question stops the game.
+- The map stops moving when its key is let go, even while a menu is open.
+- Hooks for a WAD that brings its own names, texts and par times.
+
+SPDX-License-Identifier: GPL-2.0-only
+
+diff --git a/am_map.mjs b/am_map.mjs
+index 00932bf..c3370ff 100644
+--- a/am_map.mjs
++++ b/am_map.mjs
+@@ -310,6 +310,16 @@ let panx = 0, pany = 0, zoomin = false, zoomout = false
+ 
+ function AM_Responder(ev) {
+     const st = G.state
++    // a key let go counts even when the map closed while it was down
++    if (ev.type === DD.Ev.keyup) {
++        switch (ev.data1) {
++            case K_RIGHT: case K_LEFT: panx = 0; break
++            case K_UP: case K_DOWN: pany = 0; break
++            case 0x3d: zoomin = false; break
++            case 0x2d: zoomout = false; break
++        }
++        return false
++    }
+     if (!st.automapactive) {
+         if (ev.type === DD.Ev.keydown && ev.data1 === K_TAB) {
+             AM_Start()
+@@ -334,14 +344,6 @@ function AM_Responder(ev) {
+         }
+         return false
+     }
+-    if (ev.type === DD.Ev.keyup) {
+-        switch (ev.data1) {
+-            case K_RIGHT: case K_LEFT: panx = 0; return false
+-            case K_UP: case K_DOWN: pany = 0; return false
+-            case 0x3d: zoomin = false; return false
+-            case 0x2d: zoomout = false; return false
+-        }
+-    }
+     return false
+ }
+ 
+diff --git a/f_finale.mjs b/f_finale.mjs
+index f9e2e36..196214e 100644
+--- a/f_finale.mjs
++++ b/f_finale.mjs
+@@ -61,6 +61,24 @@ const e3text = "The loathsome spiderdemon that\n" +
+     "spawn could have come through that\n" +
+     "door with you ..."
+ 
++const e4text = "the spider mastermind must have sent forth\n" +
++    "its legions of hellspawn before your\n" +
++    "final confrontation with that terrible\n" +
++    "beast from hell.  but you stepped forward\n" +
++    "and brought forth eternal damnation and\n" +
++    "suffering upon the horde as a true hero\n" +
++    "would in the face of something so evil.\n\n" +
++    "besides, someone was gonna pay for what\n" +
++    "happened to daisy, your pet rabbit.\n\n" +
++    "but now, you see spread before you more\n" +
++    "potential pain and gibbitude as a nation\n" +
++    "of demons run amok among our cities.\n\n" +
++    "next stop, hell on earth!"
++
++// [episode - 1]; a WAD can bring its own
++const texts = [e1text, e2text, e3text, e4text]
++const flats = ["FLOOR4_8", "SFLR6_1", "MFLR8_4", "MFLR8_3"]
++
+ let finalestage = 0             // 0 = text, 1 = art screen
+ let finalecount = 0
+ let finaletext = ""
+@@ -71,12 +89,8 @@ function F_StartFinale() {
+     st.gamestate = DD.GS.FINALE
+     st.automapactive = false
+ 
+-    switch (st.gameepisode) {
+-        case 1: finaleflat = "FLOOR4_8"; finaletext = e1text; break
+-        case 2: finaleflat = "SFLR6_1"; finaletext = e2text; break
+-        case 3: finaleflat = "MFLR8_4"; finaletext = e3text; break
+-        default: finaleflat = "F_SKY1"; finaletext = e1text; break
+-    }
++    finaleflat = flats[st.gameepisode - 1]
++    finaletext = texts[st.gameepisode - 1]
+     if (S.ChangeMusic) S.ChangeMusic(MUS.mus_victor, true)
+     finalestage = 0
+     finalecount = 0
+@@ -200,6 +214,7 @@ let SFX = null, MUS = null
+ exports = {
+     F_StartFinale, F_Responder, F_Ticker, F_Drawer, F_Accelerate,
+     getFinalestage: () => finalestage,
++    setFinaleText: (episode, text) => { texts[episode - 1] = text },
+     init: function (D) {
+         DD = D.defs; G = D.g_game; W = D.w_wad; V = D.v_video
+         HU = D.hu_stuff; RD = D.r_data
+diff --git a/g_game.mjs b/g_game.mjs
+index ff3650c..c3090a7 100644
+--- a/g_game.mjs
++++ b/g_game.mjs
+@@ -338,6 +338,7 @@ const pars = [
+     [0, 30, 75, 120, 90, 165, 180, 180, 30, 165],
+     [0, 90, 90, 90, 120, 90, 360, 240, 30, 170],
+     [0, 90, 45, 90, 150, 90, 90, 165, 30, 135],
++    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],     // episode 4 has no par times
+ ]
+ 
+ // intermission parameters (wbstartstruct_t)
+@@ -635,6 +636,7 @@ exports = {
+     getGameaction: () => gameaction,
+     setGameaction: (a) => { gameaction = a },
+     setRespawnparm: (b) => { respawnparm = b },
++    setPar: (episode, map, seconds) => { pars[episode][map] = seconds },
+     setAutorun: (b) => { autorun = !!b },
+     getAutorun: () => autorun,
+     setShellHooks: (h) => {
+diff --git a/hu_stuff.mjs b/hu_stuff.mjs
+index ce019a6..9164415 100644
+--- a/hu_stuff.mjs
++++ b/hu_stuff.mjs
+@@ -9,7 +9,7 @@
+ // injectIntChk sink -- keep first of each loop kind throwaway
+ while (false) {} for (;false;) {} do {} while (false);
+ 
+-let DD = null, G = null, W = null, V = null
++let DD = null, G = null, W = null, V = null, M = null
+ 
+ const HU_FONTSTART = 33             // '!'
+ const HU_FONTEND = 95               // '_'
+@@ -26,11 +26,15 @@ const mapnamesDoom1 = [
+     "E3M1: Hell Keep", "E3M2: Slough of Despair", "E3M3: Pandemonium",
+     "E3M4: House of Pain", "E3M5: Unholy Cathedral", "E3M6: Mt. Erebus",
+     "E3M7: Limbo", "E3M8: Dis", "E3M9: Warrens",
++    "E4M1: Hell Beneath", "E4M2: Perfect Hatred", "E4M3: Sever The Wicked",
++    "E4M4: Unruly Evil", "E4M5: They Will Repent", "E4M6: Against Thee Wickedly",
++    "E4M7: And Hell Followed", "E4M8: Unto The Cruel", "E4M9: Fear",
+ ]
+ 
+ const font = []                     // hu_font patches
+ let fontLoaded = false
+ let plyr = null
++let translate = (text) => text
+ let message = null
+ let messageCounter = 0
+ let messageOn = false
+@@ -64,10 +68,13 @@ function HU_Ticker() {
+     }
+     // new message from the playsim?
+     if (plyr.message !== null) {
+-        message = plyr.message
++        // the Messages option hides them all but its own answer
++        if (M.getShowMessages() || plyr.message === "Messages OFF") {
++            message = translate(plyr.message)
++            messageOn = true
++            messageCounter = HU_MSGTIMEOUT
++        }
+         plyr.message = null
+-        messageOn = true
+-        messageCounter = HU_MSGTIMEOUT
+     }
+ }
+ 
+@@ -115,8 +122,13 @@ exports = {
+     HU_Start, HU_Ticker, HU_Drawer, HU_Erase, HU_DrawText, HU_TextWidth,
+     HU_LoadFont,                       // load the HU font at boot (vanilla HU_Init)
+     getFont: () => font,
++    // a WAD can bring its own words for the messages in play
++    setTranslation: (fn) => { translate = fn },
++    setMapName: (episode, map, name) => {
++        mapnamesDoom1[(episode - 1) * 9 + map - 1] = name
++    },
+     HU_FONTSTART, HU_FONTEND,
+     init: function (D) {
+-        DD = D.defs; G = D.g_game; W = D.w_wad; V = D.v_video
++        DD = D.defs; G = D.g_game; W = D.w_wad; V = D.v_video; M = D.m_menu
+     },
+ }
+diff --git a/m_config.mjs b/m_config.mjs
+index b12389b..3941ec4 100644
+--- a/m_config.mjs
++++ b/m_config.mjs
+@@ -129,6 +129,7 @@ function parseConfig(text) {
+             else if (key === "musicvolume") out.options.musicvolume = clamp(parseInt(val, 10) || 0, 0, 15)
+             else if (key === "screensize") out.options.screensize = clamp(parseInt(val, 10) || 0, 3, 11)
+             else if (key === "frameskip") out.options.frameskip = clamp(parseInt(val, 10) || 0, 0, 4)
++            else if (key === "mousesensitivity") out.options.mousesensitivity = clamp(parseInt(val, 10) || 0, 0, 9)
+             else if (key === "messages") out.options.messages = parseBool(val, true)
+             else if (key === "autorun") out.options.autorun = parseBool(val, false)
+             else out.warnings.push("line " + (li + 1) + ": unknown option '" + key + "'")
+@@ -155,6 +156,7 @@ function applyConfig(cfg) {
+     }
+     if (o.screensize !== undefined) M.setScreenSize(o.screensize)
+     if (o.frameskip !== undefined && M.setFrameskip) M.setFrameskip(o.frameskip)
++    if (o.mousesensitivity !== undefined) M.setMouseSensitivity(o.mousesensitivity)
+     if (o.messages !== undefined) M.setShowMessages(o.messages)
+     if (o.autorun !== undefined) G.setAutorun(o.autorun)
+     if (cfg.game.skill !== undefined && M.setDefaultSkill) M.setDefaultSkill(cfg.game.skill)
+@@ -163,12 +165,12 @@ function applyConfig(cfg) {
+ // serialise the live engine state back into doomrc text
+ function serializeConfig() {
+     const L = []
+-    L.push("# tsvm-doom configuration (doomrc)")
++    L.push("# DOOM settings")
+     L.push("# Lines starting with # or ; are comments; inline comments too.")
+     L.push("# Rewritten on exit -- edits to comments/order are not preserved.")
+     L.push("")
+     L.push("[keys]")
+-    L.push("# action = key name (see `doom keys`) or a raw numeric keycode")
++    L.push("# action = key name, such as W, SPACE, UP or CONTROL_LEFT")
+     for (const [action, field] of KEY_ACTIONS)
+         L.push(pad(action, 12) + "= " + codeToKeyName(G.keys[field]))
+     L.push("")
+@@ -176,7 +178,7 @@ function serializeConfig() {
+     L.push(pad("sfxvolume", 12) + "= " + M.getSfxVolume() + "      ; 0..15")
+     L.push(pad("musicvolume", 12) + "= " + M.getMusicVolume() + "      ; 0..15")
+     L.push(pad("screensize", 12) + "= " + M.getScreenSize() + "     ; 3..11")
+-    L.push(pad("frameskip", 12) + "= " + (M.getFrameskip ? M.getFrameskip() : 0) + "      ; 0..4 (0 = draw every frame)")
++    L.push(pad("mousesensitivity", 17) + "= " + M.getMouseSensitivity() + "      ; 0..9")
+     L.push(pad("messages", 12) + "= " + (M.getShowMessages() ? "on" : "off"))
+     L.push(pad("autorun", 12) + "= " + (G.getAutorun && G.getAutorun() ? "on" : "off"))
+     L.push("")
+diff --git a/m_menu.mjs b/m_menu.mjs
+index 2c3601c..925a736 100644
+--- a/m_menu.mjs
++++ b/m_menu.mjs
+@@ -77,9 +77,10 @@ function buildMenus() {
+     OptionsDef = makeMenu(60, 37, [
+         ["M_ENDGAM", M_EndGame, 1, "e"],
+         ["M_MESSG", M_ChangeMessages, 1, "m"],
+-        ["M_DETAIL", M_NoOp, 1, "g"],
+         ["M_SCRNSZ", M_SizeDisplay, 2, "s"],
+         ["", null, -1, ""],
++        ["M_MSENS", M_ChangeSensitivity, 2, "m"],
++        ["", null, -1, ""],
+         ["M_SVOL", M_Sound, 1, "s"],
+     ], M_DrawOptions, () => MainDef)
+ 
+@@ -171,10 +172,24 @@ function M_EndGame(ch) {
+ function M_ChangeMessages(ch) {
+     showMessages = !showMessages
+     const player = G.state.players[G.state.consoleplayer]
+-    player.message = showMessages ? "Messages ON" : "Messages OFF"
++    // there is no player yet when the menu is opened from the title page
++    if (player !== undefined)
++        player.message = showMessages ? "Messages ON" : "Messages OFF"
++}
++
++let mouseSensitivity = 5        // 0..9, like vanilla
++
++function M_ChangeSensitivity(ch) {
++    if (ch === 0) { if (mouseSensitivity > 0) mouseSensitivity-- }
++    else if (ch === 1) { if (mouseSensitivity < 9) mouseSensitivity++ }
+ }
+ 
+-function M_NoOp(ch) {}
++// the fourth episode exists in the retail version only, which is known once
++// the WAD is loaded
++function M_SetEpisodeCount(count) {
++    EpiDef.items.length = 3
++    if (count > 3) EpiDef.items.push(["M_EPI4", M_Episode, 1, "t"])
++}
+ 
+ function M_SizeDisplay(ch) {
+     if (ch === 0) { if (screenSize > 3) screenSize-- }
+@@ -248,6 +263,7 @@ function M_StartMessage(string, routine, input) {
+     messageString = string
+     messageRoutine = routine
+     messageNeedsInput = input
++    G.state.menuactive = true       // a question stops the game like a menu
+ }
+ 
+ function M_SetupNextMenu(menudef) {
+@@ -303,6 +319,7 @@ function M_Responder(ev) {
+             !(ch === 32 || ch === 110 || ch === 121 || ch === KEY_ESCAPE))
+             return false
+         messageToPrint = false
++        G.state.menuactive = menuactive
+         if (messageRoutine !== null) messageRoutine(ch)
+         S.StartSound(null, SFX.sfx_swtchx)
+         return true
+@@ -423,8 +440,10 @@ function M_DrawOptions() {
+     V.V_DrawPatch(108, 15, 0, W.W_CacheLumpName("M_OPTTTL"))
+     V.V_DrawPatch(OptionsDef.x + 120, OptionsDef.y + LINEHEIGHT * 1, 0,
+         W.W_CacheLumpName(showMessages ? "M_MSGON" : "M_MSGOFF"))
+-    M_DrawThermo(OptionsDef.x, OptionsDef.y + LINEHEIGHT * (3 + 1), 9,
++    M_DrawThermo(OptionsDef.x, OptionsDef.y + LINEHEIGHT * 3, 9,
+         screenSize - 3)
++    M_DrawThermo(OptionsDef.x, OptionsDef.y + LINEHEIGHT * 5, 10,
++        mouseSensitivity)
+ }
+ 
+ function M_DrawSound() {
+@@ -518,6 +537,18 @@ function M_OpenLoad() {
+     itemOn = LoadDef.lastOn
+ }
+ 
++function M_OpenHelp() {
++    M_StartControlPanel()
++    currentMenu = ReadDef1
++    itemOn = 0
++}
++
++function M_OpenSound() {
++    M_StartControlPanel()
++    currentMenu = SoundDef
++    itemOn = SoundDef.lastOn
++}
++
+ function M_OpenSave() {
+     if (!G.state.usergame) {
+         M_StartMessage("you can't save if you aren't playing!\n\npress a key.", null, false)
+@@ -530,12 +561,15 @@ function M_OpenSave() {
+ 
+ exports = {
+     M_Responder, M_Ticker, M_Drawer, M_StartControlPanel, M_ClearMenus,
+-    M_StartMessage, M_OpenLoad, M_OpenSave,
++    M_StartMessage, M_OpenLoad, M_OpenSave, M_OpenHelp, M_OpenSound,
++    M_SetEpisodeCount, M_EndGame, M_QuitDOOM, M_ChangeMessages,
+     isMenuActive: () => menuactive || messageToPrint,
+     getSaveSlotNames: () => saveSlotNames,
+     isQuitRequested: () => quitRequested,
+     getScreenSize: () => screenSize,
+     setScreenSize: (s) => { screenSize = s },
++    getMouseSensitivity: () => mouseSensitivity,
++    setMouseSensitivity: (n) => { mouseSensitivity = n },
+     getFrameskip: () => frameskip,
+     setFrameskip: (n) => { frameskip = n | 0 },
+     getShowMessages: () => showMessages,
+diff --git a/s_sound.mjs b/s_sound.mjs
+index 3470ec9..a1d265a 100644
+--- a/s_sound.mjs
++++ b/s_sound.mjs
+@@ -12,6 +12,7 @@
+ while (false) {} for (;false;) {} do {} while (false);
+ 
+ let DD = null, R = null, G = null, RM = null, T = null, SND = null
++let W = null
+ let IS = null                   // i_sound platform (null in headless tests)
+ 
+ const S_CLIPPING_DIST = 1200 * 65536
+@@ -196,8 +197,19 @@ function ChangeMusic(musicnum, looping) {
+ function S_Start() {
+     const st = G.state
+     // mus_e1m1 is index 1; (episode-1)*9 + map
+-    const musicnum = 1 + (st.gameepisode - 1) * 9 + (st.gamemap - 1)
++    let musicnum = 1 + (st.gameepisode - 1) * 9 + (st.gamemap - 1)
+     for (let i = 0; i < NUM_CHANNELS; i++) S_StopChannel(i)
++    if (st.gameepisode === 4) {
++        // episode 4 borrows its songs, unless the WAD brings its own
++        const own = "e4m" + st.gamemap
++        if (IS !== null && W.W_CheckNumForName("D_" + own) >= 0) {
++            IS.I_PlaySong(own, true)
++            return
++        }
++        const M = SND.mus
++        musicnum = [M.mus_e3m4, M.mus_e3m2, M.mus_e3m3, M.mus_e1m5, M.mus_e2m7,
++            M.mus_e2m4, M.mus_e2m6, M.mus_e2m5, M.mus_e1m9][st.gamemap - 1]
++    }
+     ChangeMusic(musicnum, true)
+ }
+ 
+@@ -218,7 +230,7 @@ exports = {
+     getSfxVolume: () => snd_SfxVolume,
+     init: function (D) {
+         DD = D.defs; R = D.m_random; G = D.g_game; RM = D.r_main
+-        T = D.tables; SND = D.sounds
++        T = D.tables; SND = D.sounds; W = D.w_wad
+         IS = D.i_sound !== undefined ? D.i_sound : null
+     },
+ }
+diff --git a/wi_stuff.mjs b/wi_stuff.mjs
+index 44dcbdd..5723fac 100644
+--- a/wi_stuff.mjs
++++ b/wi_stuff.mjs
+@@ -5,13 +5,12 @@
+ //
+ // Single-player DOOM 1 scope: stat count-up with acceleration, the
+ // episode world map with splats and the blinking you-are-here pointer.
+-// Netgame/deathmatch panels and the decorative background animations
+-// are omitted (cosmetic only).
++// Netgame/deathmatch panels are omitted (cosmetic only).
+ 
+ // injectIntChk sink -- keep first of each loop kind throwaway
+ while (false) {} for (;false;) {} do {} while (false);
+ 
+-let DD = null, G = null, W = null, V = null, S = null
++let DD = null, G = null, W = null, V = null, S = null, R = null
+ 
+ const WI_TITLEY = 2
+ const SP_STATSX = 50
+@@ -30,6 +29,21 @@ const lnodes = [
+         [279, 23], [198, 48], [140, 25], [281, 136]],
+ ]
+ 
++// the moving parts of the world map (wi_stuff.c epsd*animinfo): each entry is
++// [period, frames, x, y] and, where it shows only on the way to one level,
++// that level
++const animinfo = [
++    [[11, 3, 224, 104], [11, 3, 184, 160], [11, 3, 112, 136], [11, 3, 72, 112],
++        [11, 3, 88, 96], [11, 3, 64, 48], [11, 3, 192, 40], [11, 3, 136, 16],
++        [11, 3, 80, 16], [11, 3, 64, 24]],
++    [[11, 1, 128, 136, 1], [11, 1, 128, 136, 2], [11, 1, 128, 136, 3],
++        [11, 1, 128, 136, 4], [11, 1, 128, 136, 5], [11, 1, 128, 136, 6],
++        [11, 1, 128, 136, 7], [11, 3, 192, 144, 8], [11, 1, 128, 136, 8]],
++    [[11, 3, 104, 168], [11, 3, 40, 136], [11, 3, 160, 96], [11, 3, 104, 80],
++        [11, 3, 120, 32], [8, 3, 40, 0]],
++]
++let anims = []                      // { period, level, x, y, patches, ctr, nexttic }
++
+ // states
+ const StatCount = 0, ShowNextLoc = 1, NoState = 2
+ 
+@@ -61,7 +75,22 @@ const pLevels = []                  // [epsd][map] WILV name patches
+ let loadedFor = -1
+ 
+ function WI_LoadData(epsd) {
+-    bg = W.W_CacheLumpName("WIMAP" + epsd)
++    // the fourth episode has no world map
++    bg = W.W_CacheLumpName(epsd < 3 ? "WIMAP" + epsd : "INTERPIC")
++    anims = []
++    for (const [i, [period, frames, x, y, level]] of
++        (animinfo[epsd] ?? []).entries()) {
++        const patches = []
++        for (let f = 0; f < frames; f++) {
++            // vanilla reuses a picture of E2M5's for the last animation there
++            const from = epsd === 1 && i === 8 ? 4 : i
++            patches.push(W.W_CacheLumpName(
++                "WIA" + epsd + String(from).padStart(2, "0") +
++                String(f).padStart(2, "0")))
++        }
++        anims.push({ period, level: level ?? -1, x, y, patches,
++            ctr: -1, nexttic: 0 })
++    }
+     pWiF = W.W_CacheLumpName("WIF")
+     pEntering = W.W_CacheLumpName("WIENTER")
+     pKills = W.W_CacheLumpName("WIOSTK")
+@@ -77,8 +106,9 @@ function WI_LoadData(epsd) {
+     pSplat = W.W_CacheLumpName("WISPLAT")
+     pPointer[0] = W.W_CacheLumpName("WIURH0")
+     pPointer[1] = W.W_CacheLumpName("WIURH1")
+-    for (let e = 0; e < 3; e++) {
++    for (let e = 0; e < 4; e++) {
+         pLevels[e] = []
++        if (W.W_CheckNumForName("WILV" + e + "0") < 0) continue
+         for (let m = 0; m < 9; m++)
+             pLevels[e][m] = W.W_CacheLumpName(
+                 "WILV" + e + m)
+@@ -100,6 +130,29 @@ function WI_Start(wbstartstruct) {
+     sp_state = 1
+     oldAttackdown = true                 // require a fresh press
+     oldUsedown = true
++    WI_initAnimatedBack()
++}
++
++function WI_initAnimatedBack() {
++    for (const a of anims) {
++        a.ctr = -1
++        a.nexttic = bcnt + 1 + (a.level < 0 ? R.M_Random() % a.period : 0)
++    }
++}
++
++function WI_updateAnimatedBack() {
++    for (let i = 0; i < anims.length; i++) {
++        const a = anims[i]
++        if (bcnt !== a.nexttic) continue
++        if (a.level < 0) {
++            a.ctr = (a.ctr + 1) % a.patches.length
++            a.nexttic = bcnt + a.period
++        } else if (!(wi_state === StatCount && i === 7) &&
++            wbs.next === a.level) {
++            if (a.ctr < a.patches.length - 1) a.ctr++
++            a.nexttic = bcnt + a.period
++        }
++    }
+ }
+ 
+ // percent targets (vanilla guards div-by-zero by forcing max to 1)
+@@ -179,6 +232,7 @@ function WI_updateStats() {
+ }
+ 
+ function WI_initShowNextLoc() {
++    WI_initAnimatedBack()
+     wi_state = ShowNextLoc
+     acceleratestage = 0
+     cnt = 4 * TICRATE
+@@ -206,6 +260,7 @@ function WI_Ticker() {
+         if (S.ChangeMusic) S.ChangeMusic(MUS.mus_inter, true)
+     }
+     WI_checkForAccelerate()
++    WI_updateAnimatedBack()
+     switch (wi_state) {
+         case StatCount: WI_updateStats(); break
+         case ShowNextLoc: WI_updateShowNextLoc(); break
+@@ -218,6 +273,8 @@ function WI_Ticker() {
+ function WI_slamBackground() {
+     V.screens[0].fill(0)
+     V.V_DrawPatch(0, 0, 0, bg)
++    for (const a of anims)
++        if (a.ctr >= 0) V.V_DrawPatch(a.x, a.y, 0, a.patches[a.ctr])
+ }
+ 
+ // right-justified number, returns new x
+@@ -304,6 +361,10 @@ function WI_drawStats() {
+ 
+ function WI_drawShowNextLoc() {
+     WI_slamBackground()
++    if (wbs.epsd > 2) {
++        WI_drawEL()
++        return
++    }
+ 
+     const last = (wbs.last === 8) ? wbs.next - 1 : wbs.last
+     // splats on visited levels
+@@ -334,6 +395,7 @@ exports = {
+     WI_Start, WI_Ticker, WI_Drawer,
+     init: function (D) {
+         DD = D.defs; G = D.g_game; W = D.w_wad; V = D.v_video
++        R = D.m_random
+         S = D.s_sound !== undefined ? D.s_sound
+             : { StartSound: () => {}, StopSound: () => {}, ChangeMusic: () => {} }
+         SFX = D.sounds.sfx; MUS = D.sounds.mus

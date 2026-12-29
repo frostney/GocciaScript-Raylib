@@ -1,110 +1,140 @@
-# DOOM executing in GocciaScript
+# DOOM in GocciaScript
 
-This is the meme-accurate example: DOOM's WAD parser, level setup, thinkers,
-game logic, AI, fixed-point math, BSP traversal, and 320x200 software renderer
-execute as JavaScript/TypeScript inside GocciaScript.
+DOOM's level setup, monsters, physics, renderer, menus, saved games and music
+synthesizer run as JavaScript and TypeScript inside GocciaScript. There is no
+native DOOM engine and no WebAssembly. raylib, through this repository's
+bindings, opens the window, reads the keyboard and mouse, shows one 320x200
+picture per frame and plays the finished sound.
 
-There is no native DOOM engine library and no WebAssembly engine. The only
-native boundary is the repository's dynamic raylib binding, used for the
-window, keyboard polling, one framebuffer upload per frame, and the FPS
-overlay.
-
-The GPL engine seed is the pinned pure-JavaScript LinuxDoom port
+The engine is the pure-JavaScript LinuxDoom port
 [`curioustorvald/tsvm-doom`](https://github.com/curioustorvald/tsvm-doom).
-The preparation step converts its custom module exports into static
-GocciaScript TypeScript modules and substitutes raylib platform modules.
-`UPSTREAM.json` records the exact commit and tree.
+`UPSTREAM.json` pins its commit, `patches/` holds this example's changes to it,
+and `src/` replaces its platform modules and its host.
 
-## License boundary
+## Play
 
-The root package remains MIT. Everything in this directory is GPL-2.0-only and
-is deliberately excluded from the npm package.
+You need:
 
-No id Software game data is committed or packaged. Supply a lawfully obtained
-IWAD or use the optional checksummed Freedoom download. The sparse upstream
-checkout explicitly excludes its bundled shareware WAD and music pack.
+- GocciaScript 0.23.0 on Linux. On macOS, a release after 0.23.0 that fixes
+  [windows on macOS](../../README.md#windows-on-macos); 0.17.0 opens the window
+  there but is [too slow to play](#speed)
+- raylib 6.2 as a dynamic library, for example from `brew install raylib`
+- Node.js, Git, Make, curl, shasum and unzip
 
-## Launch
-
-Requirements:
-
-- GocciaScript 0.23.0 on Linux, or 0.17.0 on macOS, where later releases
-  [cannot open a window](../../README.md#windows-on-macos)
-- raylib 6.2 as a dynamic library
-- Node.js, Git, Make, curl, shasum, and unzip
-
-This subproject's `goccia.json` requests the `ffi` capability and read access
-to the repository's `bindings/raylib.ts`, which lies outside the subproject.
-GocciaScript applies a config's requests once you have reviewed and trusted
-them. From the repository root:
+From the repository root:
 
 ```sh
-GocciaRunner --trust examples/doom-gpl/goccia.json
 make -C examples/doom-gpl run-freedoom
 ```
 
-Append `GOCCIA_FLAGS=-P` to any run target to accept the requests for that one
-run instead of storing trust.
-
-From this directory:
-
-```sh
-make run-freedoom
-```
-
-With an owned IWAD:
+The first run downloads the pinned engine source and
+[Freedoom](https://freedoom.github.io/) 0.13.0, a free game made for this
+engine, and checks both. To play a DOOM of your own instead:
 
 ```sh
-make run IWAD=/actual/absolute/path/to/doom.wad
+make -C examples/doom-gpl run IWAD=/absolute/path/to/doom.wad
 ```
 
-The Freedoom target downloads version 0.13.0 into ignored `.cache` storage,
-verifies its SHA-256 digest, and imports `freedoom1.wad` as immutable bytes.
+Any DOOM 1 IWAD works: the shareware one, the registered one, The Ultimate DOOM
+and Freedoom Phase 1. DOOM II and Freedoom Phase 2 do not.
 
-Controls:
+`GOCCIA_RUNNER=/path/to/GocciaRunner` selects another runner. The Makefile
+accepts the requests in `goccia.json`, native calls and read access to the
+bindings and the saved games, for that one run. Pass `GOCCIA_FLAGS=` to use
+GocciaScript's trust store instead.
 
-- arrows or WASD: move and turn
-- Control: fire
-- Space: use
-- Shift: run
-- Alt: strafe modifier
-- 1-7: weapons
-- Tab: automap
+### Controls
 
-## Runtime syntax and performance
+| Key | Does |
+|---|---|
+| W, S, up, down | walk |
+| A, D | step sideways |
+| left, right, mouse | turn |
+| Control, left button | fire |
+| Space, E, right button | open doors, press switches |
+| Shift | run |
+| Alt | step sideways with left and right |
+| 1 to 7, wheel | choose a weapon |
+| Tab | map; F follows the player, + and - zoom |
+| Escape | menu |
+| Pause | pause |
+| F2, F3 | save, load |
+| F6, F9 | quick save, quick load |
+| F1, F4, F7, F8, F10 | help, volume, end game, messages, quit |
+| F11 | full screen |
+| ` | frame rate |
 
-The engine uses classic `for`, `while`, and `do...while` loops extensively.
-Those compatibility features are enabled only by this subproject's
-`goccia.json`; the MIT bindings and smaller examples continue to use the
-default syntax.
+The options menu sets the size of the picture, the speed of the mouse and the
+volumes. The game waits in its menu when its window loses the focus.
 
-On an Apple M1 Max with GocciaScript 0.10.0 bytecode, the first working
-320x200 build rendered Freedoom E1M1 at roughly 3 FPS. This is a real engine
-port, but it is not yet a real-time port. Stable 0.10.0 spent most of its time
-in the software renderer and indexed-to-RGBA pixel loops.
+### Options
 
-Audio, menus, save files, and full Doom II parity are not wired into this first
-GocciaScript host. The imported engine surface is strongest for single-player
-Doom 1.
-
-## Validation
+| Setting | Does |
+|---|---|
+| `LEVEL=E1M3` | starts in a level instead of the title page |
+| `SKILL=4` | difficulty from 1 to 5 for that level, 3 by default |
+| `FULLSCREEN=1` | starts in full screen |
+| `ASPECT=16:10` | shape of the picture; DOOM was made for 4:3, the default |
+| `MUSIC=0`, `SOUND=0` | without music, without any sound |
+| `MOUSE=0` | leaves the mouse alone |
 
 ```sh
-make verify-source
-make prepare
-make test-palette
-make smoke
+make -C examples/doom-gpl run-freedoom LEVEL=E1M3 SKILL=4 FULLSCREEN=1
 ```
 
-`make test-palette` checks all 256 palette indices across all 14 DOOM
-`PLAYPAL` slots against the packed RGBA fallback. The palette and fallback
-framebuffer use paired byte and 32-bit views, so the copied bytes remain RGBA
-on either little- or big-endian hosts. `make smoke` uses the indexed-texture
-shader when available and falls back to the packed RGBA display path if shader
-setup fails.
+Saved games and settings are in `saves/`, one folder per IWAD. `doom.cfg` in it
+also holds the keys, which you can change with a text editor.
 
-`make smoke` runs deterministic engine frames against cached Freedoom data and
-writes `.cache/doom-goccia-smoke.png`. The current upstream port claims vanilla
-demo synchronization, but its published repository does not contain the
-claimed test corpus or reference goldens; this project therefore does not
-repeat that fidelity claim without adding its own oracle tests.
+## What is there
+
+- all four episodes with their intermissions and endings, the demos of the
+  title sequence, six saved games, the automap and the cheats
+- sound effects with DOOM's distance and direction
+- music in both formats, MUS and MIDI, played by a synthesizer modelled on the
+  Sound Blaster's OPL3 chip with the IWAD's own instruments
+- Freedoom's own level names, messages, par times and ending texts
+
+Multiplayer and DOOM II are missing.
+
+## Speed
+
+The game has 35 tics a second, so a tic and its picture may take 28.6 ms.
+Measured on 2026-12-29 over the first 600 tics of the recorded level, with sound
+and music, as processor time per tic on an Apple M5 Max:
+
+| GocciaScript | Upstream renderer | With `patches/0001` |
+|---|---:|---:|
+| 0.17.0 | 74 ms | 56 ms |
+| 0.23.0 with a fix for [#3895](https://github.com/frostney/GocciaScript/issues/3895) | 9.6 ms | 7.3 ms |
+
+Most of the difference is GocciaScript's own: 0.23.0's code runs the same script
+almost eight times as fast as 0.17.0. All four runs draw the same pictures. The last row is
+a build of 0.23.0's code with that fix, because the released 0.23.0 opens no
+window on macOS.
+
+When a machine cannot keep up, the game draws fewer pictures, down to one in
+four tics, before it slows down.
+
+## Tests
+
+```sh
+make -C examples/doom-gpl test-unit
+make -C examples/doom-gpl test-play
+```
+
+`test-unit` covers the song formats, the synthesizer, the sound effects, the
+palette, recordings and Freedoom's text patches. `test-play` runs the whole
+example in a hidden window. One part presses keys through the menus, a saved
+game and the options. The other plays Freedoom's first level from start to end
+with recorded commands, `tests/play/e1m1.lmp`. The recording is an ordinary
+DOOM demo, and Chocolate Doom 3.1.0 ends it with the same time, kills, items and
+secrets.
+
+## License boundary
+
+Everything in this directory is GPL-2.0-only and is excluded from the npm
+package. The rest of the repository stays MIT. [NOTICE.md](NOTICE.md) names the
+sources.
+
+No game data is committed or packaged. The checkout of the engine leaves out
+the shareware IWAD and the music that its repository contains.

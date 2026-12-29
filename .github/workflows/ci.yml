@@ -138,9 +138,9 @@ jobs:
           xvfb-run -a "$GOCCIA_RUNNER" -P tests/fixtures/doom-smoke.ts
           test -s .cache/doom-smoke.png
 
-      - name: Goccia-executed DOOM GPL smoke
+      - name: DOOM unit tests
+        run: make -C examples/doom-gpl test-unit
+
+      - name: DOOM, its menus and a level played to its end
         if: runner.os == 'Linux'
-        shell: bash
-        run: |
-          make -C examples/doom-gpl test-palette
-          xvfb-run -a make -C examples/doom-gpl smoke GOCCIA_FLAGS=-P
+        run: xvfb-run -a make -C examples/doom-gpl test-play

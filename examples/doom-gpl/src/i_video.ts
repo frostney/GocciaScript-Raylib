@@ -7,25 +7,34 @@ import {
   ClearBackground,
   CloseWindow,
   DrawFPS,
-  DrawTextureEx,
+  DrawTexturePro,
   EndDrawing,
   EndShaderMode,
+  ExportImage,
+  FLAG_WINDOW_HIDDEN,
+  FLAG_WINDOW_HIGHDPI,
+  FLAG_WINDOW_RESIZABLE,
   GenImageColor,
+  GetScreenHeight,
+  GetScreenWidth,
   GetShaderLocation,
   ImageFormat,
   InitWindow,
   IsShaderValid,
   IsTextureValid,
+  LoadImageFromScreen,
   LoadShaderFromMemory,
   LoadTextureFromImage,
   PIXELFORMAT_UNCOMPRESSED_GRAYSCALE,
   PIXELFORMAT_UNCOMPRESSED_R8G8B8A8,
+  Rectangle,
+  SetConfigFlags,
   SetShaderValueTexture,
   SetExitKey,
-  SetTargetFPS,
   SetTextureFilter,
-  SetWindowTitle,
+  SetWindowMinSize,
   TEXTURE_FILTER_POINT,
+  ToggleBorderlessWindowed,
   UnloadImage,
   UnloadShader,
   UnloadTexture,
@@ -41,14 +50,10 @@ import {
 
 const sourceWidth = 320;
 const sourceHeight = 200;
-const scale = 2;
 const rgba = new Uint8Array(sourceWidth * sourceHeight * 4);
 const rgba32 = new Uint32Array(rgba.buffer);
 const packedPaletteBytes = new Uint8Array(256 * 4);
 const packedPalette = new Uint32Array(packedPaletteBytes.buffer);
-const forceRgbaFallback =
-  globalThis.DOOM_EXAMPLE_DISPLAY_PATH === "rgba";
-const showFps = globalThis.DOOM_EXAMPLE_SHOW_FPS !== false;
 const vertexShaderSource = `#version 330
 in vec3 vertexPosition;
 in vec2 vertexTexCoord;
@@ -68,12 +73,30 @@ out vec4 finalColor;
 uniform sampler2D texture0;
 uniform sampler2D paletteTexture;
 uniform vec4 colDiffuse;
+const vec2 sourceSize = vec2(320.0, 200.0);
+vec4 colourAt(vec2 pixel) {
+  float index = floor(texture(texture0, pixel/sourceSize).r*255.0 + 0.5);
+  return texture(paletteTexture, vec2((index + 0.5)/256.0, 0.5));
+}
 void main() {
-  float paletteIndex = floor(texture(texture0, fragTexCoord).r*255.0 + 0.5);
-  vec2 paletteCoord = vec2((paletteIndex + 0.5)/256.0, 0.5);
-  finalColor = texture(paletteTexture, paletteCoord)*colDiffuse*fragColor;
+  // The palette is looked up before filtering, and only the screen pixels on
+  // an edge between two source pixels are blended: sharp at any window size.
+  vec2 pixel = fragTexCoord*sourceSize;
+  vec2 edge = floor(pixel + 0.5);
+  vec2 blend = clamp((pixel - edge)/fwidth(pixel) + 0.5, 0.0, 1.0);
+  vec2 low = max(edge - 0.5, 0.5);
+  vec2 high = min(edge + 0.5, sourceSize - 0.5);
+  vec4 top = mix(colourAt(low), colourAt(vec2(high.x, low.y)), blend.x);
+  vec4 bottom = mix(colourAt(vec2(low.x, high.y)), colourAt(high), blend.x);
+  finalColor = mix(top, bottom, blend.y)*colDiffuse*fragColor;
 }`;
 const origin = Vector2.create({ x: 0, y: 0 });
+const source = Rectangle.create({
+  x: 0,
+  y: 0,
+  width: sourceWidth,
+  height: sourceHeight,
+});
 
 let video = null;
 let playpal = null;
@@ -87,6 +110,8 @@ let shader = null;
 let paletteLocation = -1;
 let indexedShaderActive = false;
 let initialized = false;
+let aspect = 4 / 3;
+let showRate = false;
 
 const refreshPackedPalette = (): void => {
   if (playpal === null || packedPaletteIndex === paletteIndex) return;
@@ -123,8 +148,6 @@ const initializeRgbaFallback = (): void => {
 };
 
 const initializeIndexedShader = (): boolean => {
-  if (forceRgbaFallback) return false;
-
   shader = LoadShaderFromMemory(vertexShaderSource, fragmentShaderSource);
   if (!IsShaderValid(shader)) return false;
 
@@ -158,16 +181,46 @@ const initializeIndexedShader = (): boolean => {
   return true;
 };
 
-const I_InitGraphics = (): void => {
+// Every GocciaScript release from 0.18.0 to 0.23.0 runs scripts beside the
+// main thread, where macOS lets no program open a window: AppKit would end the
+// process with SIGTRAP and without a word.
+const requireWindowThread = (): void => {
+  if (FFI.suffix !== ".dylib") return;
+  const system = FFI.open("/usr/lib/libSystem.B.dylib");
+  const isMainThread = system.bind("pthread_main_np", {
+    args: [],
+    returns: "i32",
+  })() !== 0;
+  system.close();
+  if (!isMainThread) {
+    throw new Error(
+      "This GocciaScript release cannot open a window on macOS. See " +
+        "https://github.com/frostney/GocciaScript-Raylib#windows-on-macos",
+    );
+  }
+};
+
+/**
+ * Opens the window. DOOM's 320x200 picture was made for 4:3 screens, so its
+ * pixels are taller than wide; pass 16 / 10 for square ones.
+ */
+const I_InitGraphics = (options = {}): void => {
   if (initialized) return;
-  InitWindow(
-    sourceWidth * scale,
-    sourceHeight * scale,
-    "DOOM executing in GocciaScript",
+  requireWindowThread();
+  aspect = options.aspect ?? 4 / 3;
+  const width = options.width ?? 960;
+  const height = options.height ?? Math.round(width / aspect);
+  SetConfigFlags(
+    FLAG_WINDOW_RESIZABLE | FLAG_WINDOW_HIGHDPI |
+      (options.hidden === true ? FLAG_WINDOW_HIDDEN : 0),
   );
+  InitWindow(width, height, "DOOM in GocciaScript");
+  SetWindowMinSize(sourceWidth, sourceHeight);
   SetExitKey(0);
-  SetTargetFPS(35);
-  if (!initializeIndexedShader()) initializeRgbaFallback();
+  if (options.shader === false || !initializeIndexedShader()) {
+    initializeRgbaFallback();
+  }
+  if (options.fullscreen === true) ToggleBorderlessWindowed();
   console.log(
     `DOOM display path: ${
       indexedShaderActive ? "indexed texture shader" : "RGBA fallback"
@@ -188,6 +241,20 @@ const I_SetPalette = (nextPalette: number): void => {
   refreshPackedPalette();
 };
 
+/** The largest rectangle of the picture's shape in the window. */
+const pictureArea = () => {
+  const windowWidth = GetScreenWidth();
+  const windowHeight = GetScreenHeight();
+  const width = Math.min(windowWidth, Math.round(windowHeight * aspect));
+  const height = Math.min(windowHeight, Math.round(windowWidth / aspect));
+  return Rectangle.create({
+    x: Math.floor((windowWidth - width) / 2),
+    y: Math.floor((windowHeight - height) / 2),
+    width,
+    height,
+  });
+};
+
 const I_FinishUpdate = (): void => {
   const indexed = video.screens[0];
 
@@ -202,18 +269,29 @@ const I_FinishUpdate = (): void => {
     UpdateTexture(rgbaTexture, rgba);
   }
 
+  const area = pictureArea();
   BeginDrawing();
   ClearBackground(BLACK);
   if (indexedShaderActive) {
     BeginShaderMode(shader);
     SetShaderValueTexture(shader, paletteLocation, paletteTexture);
-    DrawTextureEx(indexedTexture, origin, 0, scale, WHITE);
+    DrawTexturePro(indexedTexture, source, area, origin, 0, WHITE);
     EndShaderMode();
   } else {
-    DrawTextureEx(rgbaTexture, origin, 0, scale, WHITE);
+    DrawTexturePro(rgbaTexture, source, area, origin, 0, WHITE);
   }
-  if (showFps) DrawFPS(8, 8);
+  if (showRate) DrawFPS(8, 8);
   EndDrawing();
+};
+
+/**
+ * Writes what the window shows to a PNG file at the window's own pixel size.
+ * raylib 6.2's TakeScreenshot scales twice on a high-DPI display.
+ */
+const I_SaveScreenshot = (path: string): void => {
+  const image = LoadImageFromScreen();
+  ExportImage(image, path);
+  UnloadImage(image);
 };
 
 const I_ShutdownGraphics = (): void => {
@@ -231,18 +309,17 @@ const I_ShutdownGraphics = (): void => {
   initialized = false;
 };
 
-const I_RestoreDefaultPalette = (): void => {
-  I_SetPalette(0);
-};
-
 export default {
   I_InitGraphics,
   I_RegisterPlaypal,
   I_SetPalette,
   I_FinishUpdate,
+  I_SaveScreenshot,
   I_ShutdownGraphics,
-  I_RestoreDefaultPalette,
-  setTitle: (title: string): void => SetWindowTitle(title),
+  I_ToggleFullscreen: (): void => ToggleBorderlessWindowed(),
+  I_ToggleRate: (): void => {
+    showRate = !showRate;
+  },
   init: (modules): void => {
     video = modules.v_video;
   },
