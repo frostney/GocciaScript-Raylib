@@ -1,12 +1,12 @@
 # GocciaScript raylib
 
-Generated, ABI-checked [raylib 6.0](https://github.com/raysan5/raylib/releases/tag/6.0)
+Generated, ABI-checked [raylib 6.2](https://github.com/raysan5/raylib/releases/tag/6.2)
 bindings for [GocciaScript 0.14.0](https://github.com/frostney/GocciaScript/releases/tag/0.14.0).
 The bindings load raylib as a dynamic library and keep unsafe FFI use explicit.
 
 ## What is included
 
-- deterministic TypeScript bindings and declarations for all 600 functions of
+- deterministic TypeScript bindings and declarations for all 619 functions of
   the pinned official `raylib_api.json`;
 - all 35 native struct layouts checked against `raylib.h`;
 - a machine-readable skip report, currently empty;
@@ -46,14 +46,14 @@ GocciaScript ships no TypeScript declarations for its `FFI` global. Code that
 is type-checked against `bindings/raylib.d.ts` declares it with the exported
 `GocciaFFI` interface: `declare const FFI: GocciaFFI;`.
 
-The official raylib 6.0 API describes 600 functions and all 600 are generated.
+The official raylib 6.2 API describes 619 functions and all 619 are generated.
 [SKIPPED.md](SKIPPED.md) remains the place where a future runtime or generator
 limit is recorded. No shim is presented as native coverage.
 
 ## Requirements
 
 - GocciaScript 0.14.0
-- raylib 6.0 built as a shared/dynamic library
+- raylib 6.2 built as a shared/dynamic library
 - Node.js 24 or newer for host filesystem, hashing, compiler, and packaging
   orchestration
 - a C11 compiler for ABI validation
@@ -64,7 +64,7 @@ On macOS:
 brew install raylib
 ```
 
-On Linux, install or build raylib 6.0 with `BUILD_SHARED_LIBS=ON` and make
+On Linux, install or build raylib 6.2 with `BUILD_SHARED_LIBS=ON` and make
 `libraylib.so` discoverable. The generated module checks the current directory,
 common `/usr` and `/usr/local` paths, and the platform loader path. A launcher
 can set `globalThis.RAYLIB_LIBRARY_PATH` before dynamically importing the
@@ -217,8 +217,7 @@ for `npm test` in the same way. The unit suite runs with
 `--ignore-config-permissions` because it needs no capability, and the
 native-call tests accept the config's `ffi` request for their own run, so
 neither depends on a trust store. Regeneration verifies the pinned commit,
-checksums, repaired JSON defect, inventory, and output determinism before
-writing artifacts.
+checksums, inventory, and output determinism before writing artifacts.
 
 The Linux release lane can also be reproduced from macOS or Linux with:
 
@@ -234,8 +233,10 @@ docker build -f tests/linux/Dockerfile .
 4. Review the normalized inventory and skip report.
 5. Run unit, ABI, FFI, package, and example smoke validation on macOS and Linux.
 
-Do not silently accept upstream input drift: pin changes and the narrow JSON
-repair are reviewable release changes.
+Do not silently accept upstream input drift: pin changes are reviewable release
+changes. The bindings resolve every function when they load, so they need the
+raylib version they were generated from: another version fails on the first
+function it lacks.
 
 ## License
 

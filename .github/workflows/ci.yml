@@ -52,7 +52,7 @@ jobs:
         shell: bash
         run: |
           git clone --filter=blob:none https://github.com/raysan5/raylib.git "$RUNNER_TEMP/raylib"
-          git -C "$RUNNER_TEMP/raylib" checkout dbc56a87da87d973a9c5baa4e7438a9d20121d28
+          git -C "$RUNNER_TEMP/raylib" checkout 02566453880e06bec97f5b8160fa6fe1e98397ca
           cmake \
             -S "$RUNNER_TEMP/raylib" \
             -B "$RUNNER_TEMP/raylib-build" \

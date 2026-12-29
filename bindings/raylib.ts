@@ -1,9 +1,9 @@
-// Generated from official raylib 6.0 (dbc56a87da87d973a9c5baa4e7438a9d20121d28).
+// Generated from official raylib 6.2 (02566453880e06bec97f5b8160fa6fe1e98397ca).
 // Do not edit by hand; run npm run generate.
 
 export const RAYLIB_BINDING_INFO = {
-  raylibVersion: "6.0",
-  raylibCommit: "dbc56a87da87d973a9c5baa4e7438a9d20121d28",
+  raylibVersion: "6.2",
+  raylibCommit: "02566453880e06bec97f5b8160fa6fe1e98397ca",
   gocciaScriptVersion: "0.14.0",
   linkage: "dynamic",
 };
@@ -58,7 +58,7 @@ const openRaylib = () => {
     }
   }
   throw new TypeError(
-    "Unable to load the raylib 6.0 dynamic library. Tried: " +
+    "Unable to load the raylib 6.2 dynamic library. Tried: " +
       candidates.join(", ") +
       ". Last error: " +
       lastError,
@@ -253,7 +253,7 @@ export const BoneInfo = FFI.struct({
 
 /** Skeleton, animation bones hierarchy */
 export const ModelSkeleton = FFI.struct({
-  "boneCount": "i32",
+  "boneCount": "u32",
   "bones": "pointer",
   "bindPose": "pointer",
 });
@@ -274,7 +274,7 @@ export const Model = FFI.struct({
 /** ModelAnimation, contains a full animation sequence */
 export const ModelAnimation = FFI.struct({
   "name": FFI.array("i8", 32),
-  "boneCount": "i32",
+  "boneCount": "u32",
   "keyframeCount": "i32",
   "keyframePoses": "pointer",
 });
@@ -1044,9 +1044,9 @@ export const NPATCH_THREE_PATCH_VERTICAL = 1;
 export const NPATCH_THREE_PATCH_HORIZONTAL = 2;
 
 export const RAYLIB_VERSION_MAJOR = 6;
-export const RAYLIB_VERSION_MINOR = 0;
+export const RAYLIB_VERSION_MINOR = 2;
 export const RAYLIB_VERSION_PATCH = 0;
-export const RAYLIB_VERSION = "6.0";
+export const RAYLIB_VERSION = "6.2";
 export const PI = 3.141592653589793;
 export const DEG2RAD = PI / 180.0;
 export const RAD2DEG = 180.0 / PI;
@@ -1250,49 +1250,49 @@ export const EnableEventWaiting = raylibLibrary.bind("EnableEventWaiting", { arg
 /** Disable waiting for events on EndDrawing(), automatic events polling */
 export const DisableEventWaiting = raylibLibrary.bind("DisableEventWaiting", { args: [], returns: "void" });
 
-/** Shows cursor */
+/** Show cursor */
 export const ShowCursor = raylibLibrary.bind("ShowCursor", { args: [], returns: "void" });
 
-/** Hides cursor */
+/** Hide cursor */
 export const HideCursor = raylibLibrary.bind("HideCursor", { args: [], returns: "void" });
 
 /** Check if cursor is not visible */
 export const IsCursorHidden = raylibLibrary.bind("IsCursorHidden", { args: [], returns: "bool" });
 
-/** Enables cursor (unlock cursor) */
+/** Enable cursor (unlock cursor) */
 export const EnableCursor = raylibLibrary.bind("EnableCursor", { args: [], returns: "void" });
 
-/** Disables cursor (lock cursor) */
+/** Disable cursor (lock cursor) */
 export const DisableCursor = raylibLibrary.bind("DisableCursor", { args: [], returns: "void" });
 
 /** Check if cursor is on the screen */
 export const IsCursorOnScreen = raylibLibrary.bind("IsCursorOnScreen", { args: [], returns: "bool" });
 
-/** Set background color (framebuffer clear color) */
+/** Clear background (framebuffer) to color */
 export const ClearBackground = raylibLibrary.bind("ClearBackground", { args: [Color], returns: "void" });
 
-/** Setup canvas (framebuffer) to start drawing */
+/** Begin canvas (framebuffer) drawing */
 export const BeginDrawing = raylibLibrary.bind("BeginDrawing", { args: [], returns: "void" });
 
-/** End canvas drawing and swap buffers (double buffering) */
+/** End canvas (framebuffer) drawing and swap buffers (double buffering) */
 export const EndDrawing = raylibLibrary.bind("EndDrawing", { args: [], returns: "void" });
 
 /** Begin 2D mode with custom camera (2D) */
 export const BeginMode2D = raylibLibrary.bind("BeginMode2D", { args: [Camera2D], returns: "void" });
 
-/** Ends 2D mode with custom camera */
+/** End 2D mode with custom camera */
 export const EndMode2D = raylibLibrary.bind("EndMode2D", { args: [], returns: "void" });
 
 /** Begin 3D mode with custom camera (3D) */
 export const BeginMode3D = raylibLibrary.bind("BeginMode3D", { args: [Camera3D], returns: "void" });
 
-/** Ends 3D mode and returns to default 2D orthographic mode */
+/** End 3D mode and returns to default 2D orthographic mode */
 export const EndMode3D = raylibLibrary.bind("EndMode3D", { args: [], returns: "void" });
 
 /** Begin drawing to render texture */
 export const BeginTextureMode = raylibLibrary.bind("BeginTextureMode", { args: [RenderTexture], returns: "void" });
 
-/** Ends drawing to render texture */
+/** End drawing to render texture */
 export const EndTextureMode = raylibLibrary.bind("EndTextureMode", { args: [], returns: "void" });
 
 /** Begin custom shader drawing */
@@ -1331,7 +1331,7 @@ export const LoadShader = raylibLibrary.bind("LoadShader", { args: [nullableUtf8
 /** Load shader from code strings and bind default locations */
 export const LoadShaderFromMemory = raylibLibrary.bind("LoadShaderFromMemory", { args: [nullableUtf8String, nullableUtf8String], returns: Shader });
 
-/** Check if a shader is valid (loaded on GPU) */
+/** Check if shader is valid (loaded on GPU) */
 export const IsShaderValid = raylibLibrary.bind("IsShaderValid", { args: [Shader], returns: "bool" });
 
 /** Get shader uniform location */
@@ -1361,16 +1361,16 @@ export const GetScreenToWorldRay = raylibLibrary.bind("GetScreenToWorldRay", { a
 /** Get a ray trace from screen position (i.e mouse) in a viewport */
 export const GetScreenToWorldRayEx = raylibLibrary.bind("GetScreenToWorldRayEx", { args: [Vector2, Camera3D, "i32", "i32"], returns: Ray });
 
-/** Get the screen space position for a 3d world space position */
+/** Get screen space position for a 3d world space position */
 export const GetWorldToScreen = raylibLibrary.bind("GetWorldToScreen", { args: [Vector3, Camera3D], returns: Vector2 });
 
-/** Get size position for a 3d world space position */
+/** Get sized screen space position for a 3d world space position */
 export const GetWorldToScreenEx = raylibLibrary.bind("GetWorldToScreenEx", { args: [Vector3, Camera3D, "i32", "i32"], returns: Vector2 });
 
-/** Get the screen space position for a 2d camera world space position */
+/** Get screen space position for a 2d camera world space position */
 export const GetWorldToScreen2D = raylibLibrary.bind("GetWorldToScreen2D", { args: [Vector2, Camera2D], returns: Vector2 });
 
-/** Get the world space position for a 2d camera screen space position */
+/** Get world space position for a 2d camera screen space position */
 export const GetScreenToWorld2D = raylibLibrary.bind("GetScreenToWorld2D", { args: [Vector2, Camera2D], returns: Vector2 });
 
 /** Get camera transform matrix (view matrix) */
@@ -1415,7 +1415,7 @@ export const UnloadRandomSequence = raylibLibrary.bind("UnloadRandomSequence", {
 /** Takes a screenshot of current screen (filename extension defines format) */
 export const TakeScreenshot = raylibLibrary.bind("TakeScreenshot", { args: ["utf8string"], returns: "void" });
 
-/** Setup init configuration flags (view FLAGS) */
+/** Set init configuration flags (view FLAGS) */
 export const SetConfigFlags = raylibLibrary.bind("SetConfigFlags", { args: ["u32"], returns: "void" });
 
 /** Open URL with default system browser (if available) */
@@ -1472,32 +1472,35 @@ export const SetLoadFileTextCallback = raylibLibrary.bind("SetLoadFileTextCallba
 /** Set custom file text data saver */
 export const SetSaveFileTextCallback = raylibLibrary.bind("SetSaveFileTextCallback", { args: ["pointer"], returns: "void" });
 
-/** Rename file (if exists) */
+/** Rename file (if exists), returns 0 on success */
 export const FileRename = raylibLibrary.bind("FileRename", { args: ["utf8string", "utf8string"], returns: "i32" });
 
-/** Remove file (if exists) */
+/** Remove file (if exists), returns 0 on success */
 export const FileRemove = raylibLibrary.bind("FileRemove", { args: ["utf8string"], returns: "i32" });
 
-/** Copy file from one path to another, dstPath created if it doesn't exist */
+/** Copy file from one path to another, dstPath created if it doesn't exist, returns 0 on success */
 export const FileCopy = raylibLibrary.bind("FileCopy", { args: ["utf8string", "utf8string"], returns: "i32" });
 
-/** Move file from one directory to another, dstPath created if it doesn't exist */
+/** Move file from one directory to another, dstPath created if it doesn't exist, returns 0 on success */
 export const FileMove = raylibLibrary.bind("FileMove", { args: ["utf8string", "utf8string"], returns: "i32" });
 
-/** Replace text in an existing file */
+/** Replace text in an existing file, returns 0 on success */
 export const FileTextReplace = raylibLibrary.bind("FileTextReplace", { args: ["utf8string", "utf8string", "utf8string"], returns: "i32" });
 
-/** Find text in existing file */
+/** Find text in existing file, returns -1 if index not found or index otherwise */
 export const FileTextFindIndex = raylibLibrary.bind("FileTextFindIndex", { args: ["utf8string", "utf8string"], returns: "i32" });
 
 /** Check if file exists */
 export const FileExists = raylibLibrary.bind("FileExists", { args: ["utf8string"], returns: "bool" });
 
-/** Check if a directory path exists */
+/** Check if directory path exists */
 export const DirectoryExists = raylibLibrary.bind("DirectoryExists", { args: ["utf8string"], returns: "bool" });
 
 /** Check file extension (recommended include point: .png, .wav) */
 export const IsFileExtension = raylibLibrary.bind("IsFileExtension", { args: ["utf8string", "utf8string"], returns: "bool" });
+
+/** Check if file path (file or directory) is hidden by OS */
+export const IsFileHidden = raylibLibrary.bind("IsFileHidden", { args: ["utf8string"], returns: "bool" });
 
 /** Get file length in bytes (NOTE: GetFileSize() conflicts with windows.h) */
 export const GetFileLength = raylibLibrary.bind("GetFileLength", { args: ["utf8string"], returns: "i32" });
@@ -1514,10 +1517,10 @@ export const GetFileName = raylibLibrary.bind("GetFileName", { args: ["utf8strin
 /** Get filename string without extension (uses static string) */
 export const GetFileNameWithoutExt = raylibLibrary.bind("GetFileNameWithoutExt", { args: ["utf8string"], returns: "utf8string" });
 
-/** Get full path for a given fileName with path (uses static string) */
+/** Get full path for a provided fileName with path (uses static string) */
 export const GetDirectoryPath = raylibLibrary.bind("GetDirectoryPath", { args: ["utf8string"], returns: "utf8string" });
 
-/** Get previous directory path for a given path (uses static string) */
+/** Get previous directory path for a provided path (uses static string) */
 export const GetPrevDirectoryPath = raylibLibrary.bind("GetPrevDirectoryPath", { args: ["utf8string"], returns: "utf8string" });
 
 /** Get current working directory (uses static string) */
@@ -1529,11 +1532,17 @@ export const GetApplicationDirectory = raylibLibrary.bind("GetApplicationDirecto
 /** Create directories (including full path requested), returns 0 on success */
 export const MakeDirectory = raylibLibrary.bind("MakeDirectory", { args: ["utf8string"], returns: "i32" });
 
-/** Change working directory, return true on success */
-export const ChangeDirectory = raylibLibrary.bind("ChangeDirectory", { args: ["utf8string"], returns: "bool" });
+/** Change working directory, returns 0 on success */
+export const ChangeDirectory = raylibLibrary.bind("ChangeDirectory", { args: ["utf8string"], returns: "i32" });
 
-/** Check if a given path is a file or a directory */
+/** Check if provided path points to a file */
 export const IsPathFile = raylibLibrary.bind("IsPathFile", { args: ["utf8string"], returns: "bool" });
+
+/** Check if provided path points to a directory */
+export const IsPathDirectory = raylibLibrary.bind("IsPathDirectory", { args: ["utf8string"], returns: "bool" });
+
+/** Check if provided path is an absolute path */
+export const IsPathAbsolute = raylibLibrary.bind("IsPathAbsolute", { args: ["utf8string"], returns: "bool" });
 
 /** Check if fileName is valid for the platform/OS */
 export const IsFileNameValid = raylibLibrary.bind("IsFileNameValid", { args: ["utf8string"], returns: "bool" });
@@ -1541,13 +1550,13 @@ export const IsFileNameValid = raylibLibrary.bind("IsFileNameValid", { args: ["u
 /** Load directory filepaths, files and directories, no subdirs scan */
 export const LoadDirectoryFiles = raylibLibrary.bind("LoadDirectoryFiles", { args: ["utf8string"], returns: FilePathList });
 
-/** Load directory filepaths with extension filtering and subdir scan; some filters available: "*.*", "FILES*", "DIRS*" */
+/** Load directory filepaths with extension filtering and subdir scan; some filters available: '*.*','FILES*','DIRS*' */
 export const LoadDirectoryFilesEx = raylibLibrary.bind("LoadDirectoryFilesEx", { args: ["utf8string", "utf8string", "bool"], returns: FilePathList });
 
 /** Unload filepaths */
 export const UnloadDirectoryFiles = raylibLibrary.bind("UnloadDirectoryFiles", { args: [FilePathList], returns: "void" });
 
-/** Check if a file has been dropped into window */
+/** Check if file has been dropped into window */
 export const IsFileDropped = raylibLibrary.bind("IsFileDropped", { args: [], returns: "bool" });
 
 /** Load dropped filepaths */
@@ -1610,19 +1619,19 @@ export const StopAutomationEventRecording = raylibLibrary.bind("StopAutomationEv
 /** Play a recorded automation event */
 export const PlayAutomationEvent = raylibLibrary.bind("PlayAutomationEvent", { args: [AutomationEvent], returns: "void" });
 
-/** Check if a key has been pressed once */
+/** Check if key has been pressed once */
 export const IsKeyPressed = raylibLibrary.bind("IsKeyPressed", { args: ["i32"], returns: "bool" });
 
-/** Check if a key has been pressed again */
+/** Check if key has been pressed again */
 export const IsKeyPressedRepeat = raylibLibrary.bind("IsKeyPressedRepeat", { args: ["i32"], returns: "bool" });
 
-/** Check if a key is being pressed */
+/** Check if key is being pressed */
 export const IsKeyDown = raylibLibrary.bind("IsKeyDown", { args: ["i32"], returns: "bool" });
 
-/** Check if a key has been released once */
+/** Check if key has been released once */
 export const IsKeyReleased = raylibLibrary.bind("IsKeyReleased", { args: ["i32"], returns: "bool" });
 
-/** Check if a key is NOT being pressed */
+/** Check if key is NOT being pressed */
 export const IsKeyUp = raylibLibrary.bind("IsKeyUp", { args: ["i32"], returns: "bool" });
 
 /** Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty */
@@ -1637,22 +1646,22 @@ export const GetKeyName = raylibLibrary.bind("GetKeyName", { args: ["i32"], retu
 /** Set a custom key to exit program (default is ESC) */
 export const SetExitKey = raylibLibrary.bind("SetExitKey", { args: ["i32"], returns: "void" });
 
-/** Check if a gamepad is available */
+/** Check if gamepad is available */
 export const IsGamepadAvailable = raylibLibrary.bind("IsGamepadAvailable", { args: ["i32"], returns: "bool" });
 
 /** Get gamepad internal name id */
 export const GetGamepadName = raylibLibrary.bind("GetGamepadName", { args: ["i32"], returns: "utf8string" });
 
-/** Check if a gamepad button has been pressed once */
+/** Check if gamepad button has been pressed once */
 export const IsGamepadButtonPressed = raylibLibrary.bind("IsGamepadButtonPressed", { args: ["i32", "i32"], returns: "bool" });
 
-/** Check if a gamepad button is being pressed */
+/** Check if gamepad button is being pressed */
 export const IsGamepadButtonDown = raylibLibrary.bind("IsGamepadButtonDown", { args: ["i32", "i32"], returns: "bool" });
 
-/** Check if a gamepad button has been released once */
+/** Check if gamepad button has been released once */
 export const IsGamepadButtonReleased = raylibLibrary.bind("IsGamepadButtonReleased", { args: ["i32", "i32"], returns: "bool" });
 
-/** Check if a gamepad button is NOT being pressed */
+/** Check if gamepad button is NOT being pressed */
 export const IsGamepadButtonUp = raylibLibrary.bind("IsGamepadButtonUp", { args: ["i32", "i32"], returns: "bool" });
 
 /** Get the last gamepad button pressed */
@@ -1670,16 +1679,16 @@ export const SetGamepadMappings = raylibLibrary.bind("SetGamepadMappings", { arg
 /** Set gamepad vibration for both motors (duration in seconds) */
 export const SetGamepadVibration = raylibLibrary.bind("SetGamepadVibration", { args: ["i32", "f32", "f32", "f32"], returns: "void" });
 
-/** Check if a mouse button has been pressed once */
+/** Check if mouse button has been pressed once */
 export const IsMouseButtonPressed = raylibLibrary.bind("IsMouseButtonPressed", { args: ["i32"], returns: "bool" });
 
-/** Check if a mouse button is being pressed */
+/** Check if mouse button is being pressed */
 export const IsMouseButtonDown = raylibLibrary.bind("IsMouseButtonDown", { args: ["i32"], returns: "bool" });
 
-/** Check if a mouse button has been released once */
+/** Check if mouse button has been released once */
 export const IsMouseButtonReleased = raylibLibrary.bind("IsMouseButtonReleased", { args: ["i32"], returns: "bool" });
 
-/** Check if a mouse button is NOT being pressed */
+/** Check if mouse button is NOT being pressed */
 export const IsMouseButtonUp = raylibLibrary.bind("IsMouseButtonUp", { args: ["i32"], returns: "bool" });
 
 /** Get mouse position X */
@@ -1721,7 +1730,7 @@ export const GetTouchY = raylibLibrary.bind("GetTouchY", { args: [], returns: "i
 /** Get touch position XY for a touch point index (relative to screen size) */
 export const GetTouchPosition = raylibLibrary.bind("GetTouchPosition", { args: ["i32"], returns: Vector2 });
 
-/** Get touch point identifier for given index */
+/** Get touch point identifier for provided index */
 export const GetTouchPointId = raylibLibrary.bind("GetTouchPointId", { args: ["i32"], returns: "i32" });
 
 /** Get number of touch points */
@@ -1730,7 +1739,7 @@ export const GetTouchPointCount = raylibLibrary.bind("GetTouchPointCount", { arg
 /** Enable a set of gestures using flags */
 export const SetGesturesEnabled = raylibLibrary.bind("SetGesturesEnabled", { args: ["u32"], returns: "void" });
 
-/** Check if a gesture have been detected */
+/** Check if gesture has been detected */
 export const IsGestureDetected = raylibLibrary.bind("IsGestureDetected", { args: ["u32"], returns: "bool" });
 
 /** Get latest detected gesture */
@@ -1790,44 +1799,23 @@ export const DrawLineBezier = raylibLibrary.bind("DrawLineBezier", { args: [Vect
 /** Draw a dashed line */
 export const DrawLineDashed = raylibLibrary.bind("DrawLineDashed", { args: [Vector2, Vector2, "i32", "i32", Color], returns: "void" });
 
-/** Draw a color-filled circle */
-export const DrawCircle = raylibLibrary.bind("DrawCircle", { args: ["i32", "i32", "f32", Color], returns: "void" });
+/** Draw a color-filled triangle, counter-clockwise vertex order */
+export const DrawTriangle = raylibLibrary.bind("DrawTriangle", { args: [Vector2, Vector2, Vector2, Color], returns: "void" });
 
-/** Draw a color-filled circle (Vector version) */
-export const DrawCircleV = raylibLibrary.bind("DrawCircleV", { args: [Vector2, "f32", Color], returns: "void" });
+/** Draw triangle with interpolated colors, counter-clockwise vertex/color order */
+export const DrawTriangleGradient = raylibLibrary.bind("DrawTriangleGradient", { args: [Vector2, Vector2, Vector2, Color, Color, Color], returns: "void" });
 
-/** Draw a gradient-filled circle */
-export const DrawCircleGradient = raylibLibrary.bind("DrawCircleGradient", { args: [Vector2, "f32", Color, Color], returns: "void" });
+/** Draw triangle outline, counter-clockwise vertex order */
+export const DrawTriangleLines = raylibLibrary.bind("DrawTriangleLines", { args: [Vector2, Vector2, Vector2, Color], returns: "void" });
 
-/** Draw a piece of a circle */
-export const DrawCircleSector = raylibLibrary.bind("DrawCircleSector", { args: [Vector2, "f32", "f32", "f32", "i32", Color], returns: "void" });
+/** Draw triangle outline with line thickness, counter-clockwise vertex order */
+export const DrawTriangleLinesEx = raylibLibrary.bind("DrawTriangleLinesEx", { args: [Vector2, Vector2, Vector2, "f32", Color], returns: "void" });
 
-/** Draw circle sector outline */
-export const DrawCircleSectorLines = raylibLibrary.bind("DrawCircleSectorLines", { args: [Vector2, "f32", "f32", "f32", "i32", Color], returns: "void" });
+/** Draw a triangle fan defined by points (first vertex is the center) */
+export const DrawTriangleFan = raylibLibrary.bind("DrawTriangleFan", { args: ["pointer", "i32", Color], returns: "void" });
 
-/** Draw circle outline */
-export const DrawCircleLines = raylibLibrary.bind("DrawCircleLines", { args: ["i32", "i32", "f32", Color], returns: "void" });
-
-/** Draw circle outline (Vector version) */
-export const DrawCircleLinesV = raylibLibrary.bind("DrawCircleLinesV", { args: [Vector2, "f32", Color], returns: "void" });
-
-/** Draw ellipse */
-export const DrawEllipse = raylibLibrary.bind("DrawEllipse", { args: ["i32", "i32", "f32", "f32", Color], returns: "void" });
-
-/** Draw ellipse (Vector version) */
-export const DrawEllipseV = raylibLibrary.bind("DrawEllipseV", { args: [Vector2, "f32", "f32", Color], returns: "void" });
-
-/** Draw ellipse outline */
-export const DrawEllipseLines = raylibLibrary.bind("DrawEllipseLines", { args: ["i32", "i32", "f32", "f32", Color], returns: "void" });
-
-/** Draw ellipse outline (Vector version) */
-export const DrawEllipseLinesV = raylibLibrary.bind("DrawEllipseLinesV", { args: [Vector2, "f32", "f32", Color], returns: "void" });
-
-/** Draw ring */
-export const DrawRing = raylibLibrary.bind("DrawRing", { args: [Vector2, "f32", "f32", "f32", "f32", "i32", Color], returns: "void" });
-
-/** Draw ring outline */
-export const DrawRingLines = raylibLibrary.bind("DrawRingLines", { args: [Vector2, "f32", "f32", "f32", "f32", "i32", Color], returns: "void" });
+/** Draw a triangle strip defined by points */
+export const DrawTriangleStrip = raylibLibrary.bind("DrawTriangleStrip", { args: ["pointer", "i32", Color], returns: "void" });
 
 /** Draw a color-filled rectangle */
 export const DrawRectangle = raylibLibrary.bind("DrawRectangle", { args: ["i32", "i32", "i32", "i32", Color], returns: "void" });
@@ -1847,13 +1835,13 @@ export const DrawRectangleGradientV = raylibLibrary.bind("DrawRectangleGradientV
 /** Draw a horizontal-gradient-filled rectangle */
 export const DrawRectangleGradientH = raylibLibrary.bind("DrawRectangleGradientH", { args: ["i32", "i32", "i32", "i32", Color, Color], returns: "void" });
 
-/** Draw a gradient-filled rectangle with custom vertex colors */
+/** Draw a gradient-filled rectangle with custom vertex colors, counter-clockwise color order */
 export const DrawRectangleGradientEx = raylibLibrary.bind("DrawRectangleGradientEx", { args: [Rectangle, Color, Color, Color, Color], returns: "void" });
 
 /** Draw rectangle outline */
 export const DrawRectangleLines = raylibLibrary.bind("DrawRectangleLines", { args: ["i32", "i32", "i32", "i32", Color], returns: "void" });
 
-/** Draw rectangle outline with extended parameters */
+/** Draw rectangle outline with line thickness */
 export const DrawRectangleLinesEx = raylibLibrary.bind("DrawRectangleLinesEx", { args: [Rectangle, "f32", Color], returns: "void" });
 
 /** Draw rectangle with rounded edges */
@@ -1862,29 +1850,68 @@ export const DrawRectangleRounded = raylibLibrary.bind("DrawRectangleRounded", {
 /** Draw rectangle lines with rounded edges */
 export const DrawRectangleRoundedLines = raylibLibrary.bind("DrawRectangleRoundedLines", { args: [Rectangle, "f32", "i32", Color], returns: "void" });
 
-/** Draw rectangle with rounded edges outline */
+/** Draw rectangle lines with rounded edges outline and line thickness */
 export const DrawRectangleRoundedLinesEx = raylibLibrary.bind("DrawRectangleRoundedLinesEx", { args: [Rectangle, "f32", "i32", "f32", Color], returns: "void" });
 
-/** Draw a color-filled triangle (vertex in counter-clockwise order!) */
-export const DrawTriangle = raylibLibrary.bind("DrawTriangle", { args: [Vector2, Vector2, Vector2, Color], returns: "void" });
-
-/** Draw triangle outline (vertex in counter-clockwise order!) */
-export const DrawTriangleLines = raylibLibrary.bind("DrawTriangleLines", { args: [Vector2, Vector2, Vector2, Color], returns: "void" });
-
-/** Draw a triangle fan defined by points (first vertex is the center) */
-export const DrawTriangleFan = raylibLibrary.bind("DrawTriangleFan", { args: ["pointer", "i32", Color], returns: "void" });
-
-/** Draw a triangle strip defined by points */
-export const DrawTriangleStrip = raylibLibrary.bind("DrawTriangleStrip", { args: ["pointer", "i32", Color], returns: "void" });
-
-/** Draw a regular polygon (Vector version) */
+/** Draw a polygon of n sides */
 export const DrawPoly = raylibLibrary.bind("DrawPoly", { args: [Vector2, "i32", "f32", "f32", Color], returns: "void" });
 
 /** Draw a polygon outline of n sides */
 export const DrawPolyLines = raylibLibrary.bind("DrawPolyLines", { args: [Vector2, "i32", "f32", "f32", Color], returns: "void" });
 
-/** Draw a polygon outline of n sides with extended parameters */
+/** Draw a polygon outline of n sides with line thickness */
 export const DrawPolyLinesEx = raylibLibrary.bind("DrawPolyLinesEx", { args: [Vector2, "i32", "f32", "f32", "f32", Color], returns: "void" });
+
+/** Draw a color-filled circle */
+export const DrawCircle = raylibLibrary.bind("DrawCircle", { args: ["i32", "i32", "f32", Color], returns: "void" });
+
+/** Draw a color-filled circle (Vector version) */
+export const DrawCircleV = raylibLibrary.bind("DrawCircleV", { args: [Vector2, "f32", Color], returns: "void" });
+
+/** Draw a gradient-filled circle */
+export const DrawCircleGradient = raylibLibrary.bind("DrawCircleGradient", { args: [Vector2, "f32", Color, Color], returns: "void" });
+
+/** Draw a piece of a circle */
+export const DrawCircleSector = raylibLibrary.bind("DrawCircleSector", { args: [Vector2, "f32", "f32", "f32", "i32", Color], returns: "void" });
+
+/** Draw circle sector outline */
+export const DrawCircleSectorLines = raylibLibrary.bind("DrawCircleSectorLines", { args: [Vector2, "f32", "f32", "f32", "i32", Color], returns: "void" });
+
+/** Draw circle sector outline with thickness */
+export const DrawCircleSectorLinesEx = raylibLibrary.bind("DrawCircleSectorLinesEx", { args: [Vector2, "f32", "f32", "f32", "i32", "f32", Color], returns: "void" });
+
+/** Draw circle outline */
+export const DrawCircleLines = raylibLibrary.bind("DrawCircleLines", { args: ["i32", "i32", "f32", Color], returns: "void" });
+
+/** Draw circle outline (Vector version) */
+export const DrawCircleLinesV = raylibLibrary.bind("DrawCircleLinesV", { args: [Vector2, "f32", Color], returns: "void" });
+
+/** Draw circle outline with line thickness */
+export const DrawCircleLinesEx = raylibLibrary.bind("DrawCircleLinesEx", { args: [Vector2, "f32", "f32", Color], returns: "void" });
+
+/** Draw ellipse */
+export const DrawEllipse = raylibLibrary.bind("DrawEllipse", { args: ["i32", "i32", "f32", "f32", Color], returns: "void" });
+
+/** Draw ellipse (Vector version) */
+export const DrawEllipseV = raylibLibrary.bind("DrawEllipseV", { args: [Vector2, "f32", "f32", Color], returns: "void" });
+
+/** Draw ellipse outline */
+export const DrawEllipseLines = raylibLibrary.bind("DrawEllipseLines", { args: ["i32", "i32", "f32", "f32", Color], returns: "void" });
+
+/** Draw ellipse outline (Vector version) */
+export const DrawEllipseLinesV = raylibLibrary.bind("DrawEllipseLinesV", { args: [Vector2, "f32", "f32", Color], returns: "void" });
+
+/** Draw ellipse outline with line thickness */
+export const DrawEllipseLinesEx = raylibLibrary.bind("DrawEllipseLinesEx", { args: [Vector2, "f32", "f32", "f32", Color], returns: "void" });
+
+/** Draw ring */
+export const DrawRing = raylibLibrary.bind("DrawRing", { args: [Vector2, "f32", "f32", "f32", "f32", "i32", Color], returns: "void" });
+
+/** Draw ring outline */
+export const DrawRingLines = raylibLibrary.bind("DrawRingLines", { args: [Vector2, "f32", "f32", "f32", "f32", "i32", Color], returns: "void" });
+
+/** Draw ring outline with line thickness */
+export const DrawRingLinesEx = raylibLibrary.bind("DrawRingLinesEx", { args: [Vector2, "f32", "f32", "f32", "f32", "i32", "f32", Color], returns: "void" });
 
 /** Draw spline: Linear, minimum 2 points */
 export const DrawSplineLinear = raylibLibrary.bind("DrawSplineLinear", { args: ["pointer", "i32", "f32", Color], returns: "void" });
@@ -1926,7 +1953,7 @@ export const GetSplinePointBasis = raylibLibrary.bind("GetSplinePointBasis", { a
 export const GetSplinePointCatmullRom = raylibLibrary.bind("GetSplinePointCatmullRom", { args: [Vector2, Vector2, Vector2, Vector2, "f32"], returns: Vector2 });
 
 /** Get (evaluate) spline point: Quadratic Bezier */
-export const GetSplinePointBezierQuad = raylibLibrary.bind("GetSplinePointBezierQuad", { args: [Vector2, Vector2, Vector2, "f32"], returns: Vector2 });
+export const GetSplinePointBezierQuadratic = raylibLibrary.bind("GetSplinePointBezierQuadratic", { args: [Vector2, Vector2, Vector2, "f32"], returns: Vector2 });
 
 /** Get (evaluate) spline point: Cubic Bezier */
 export const GetSplinePointBezierCubic = raylibLibrary.bind("GetSplinePointBezierCubic", { args: [Vector2, Vector2, Vector2, Vector2, "f32"], returns: Vector2 });
@@ -1940,7 +1967,7 @@ export const CheckCollisionCircles = raylibLibrary.bind("CheckCollisionCircles",
 /** Check collision between circle and rectangle */
 export const CheckCollisionCircleRec = raylibLibrary.bind("CheckCollisionCircleRec", { args: [Vector2, "f32", Rectangle], returns: "bool" });
 
-/** Check if circle collides with a line created betweeen two points [p1] and [p2] */
+/** Check if circle collides with a line created between two points [p1] and [p2] */
 export const CheckCollisionCircleLine = raylibLibrary.bind("CheckCollisionCircleLine", { args: [Vector2, "f32", Vector2, Vector2], returns: "bool" });
 
 /** Check if point is inside rectangle */
@@ -1982,7 +2009,7 @@ export const LoadImageFromMemory = raylibLibrary.bind("LoadImageFromMemory", { a
 /** Load image from GPU texture data */
 export const LoadImageFromTexture = raylibLibrary.bind("LoadImageFromTexture", { args: [Texture], returns: Image });
 
-/** Load image from screen buffer and (screenshot) */
+/** Load image from screen buffer (screenshot) */
 export const LoadImageFromScreen = raylibLibrary.bind("LoadImageFromScreen", { args: [], returns: Image });
 
 /** Check if an image is valid (data and parameters) */
@@ -2109,7 +2136,7 @@ export const ImageColorInvert = raylibLibrary.bind("ImageColorInvert", { args: [
 export const ImageColorGrayscale = raylibLibrary.bind("ImageColorGrayscale", { args: ["pointer"], returns: "void" });
 
 /** Modify image color: contrast (-100 to 100) */
-export const ImageColorContrast = raylibLibrary.bind("ImageColorContrast", { args: ["pointer", "f32"], returns: "void" });
+export const ImageColorContrast = raylibLibrary.bind("ImageColorContrast", { args: ["pointer", "i32"], returns: "void" });
 
 /** Modify image color: brightness (-255 to 255) */
 export const ImageColorBrightness = raylibLibrary.bind("ImageColorBrightness", { args: ["pointer", "i32"], returns: "void" });
@@ -2135,7 +2162,7 @@ export const GetImageAlphaBorder = raylibLibrary.bind("GetImageAlphaBorder", { a
 /** Get image pixel color at (x, y) position */
 export const GetImageColor = raylibLibrary.bind("GetImageColor", { args: [Image, "i32", "i32"], returns: Color });
 
-/** Clear image background with given color */
+/** Clear image background with provided color */
 export const ImageClearBackground = raylibLibrary.bind("ImageClearBackground", { args: ["pointer", Color], returns: "void" });
 
 /** Draw pixel within an image */
@@ -2153,6 +2180,45 @@ export const ImageDrawLineV = raylibLibrary.bind("ImageDrawLineV", { args: ["poi
 /** Draw a line defining thickness within an image */
 export const ImageDrawLineEx = raylibLibrary.bind("ImageDrawLineEx", { args: ["pointer", Vector2, Vector2, "i32", Color], returns: "void" });
 
+/** Draw a lines sequence within an image */
+export const ImageDrawLineStrip = raylibLibrary.bind("ImageDrawLineStrip", { args: ["pointer", "pointer", "i32", Color], returns: "void" });
+
+/** Draw triangle within an image */
+export const ImageDrawTriangle = raylibLibrary.bind("ImageDrawTriangle", { args: ["pointer", Vector2, Vector2, Vector2, Color], returns: "void" });
+
+/** Draw triangle with interpolated colors within an image */
+export const ImageDrawTriangleGradient = raylibLibrary.bind("ImageDrawTriangleGradient", { args: ["pointer", Vector2, Vector2, Vector2, Color, Color, Color], returns: "void" });
+
+/** Draw triangle outline within an image */
+export const ImageDrawTriangleLines = raylibLibrary.bind("ImageDrawTriangleLines", { args: ["pointer", Vector2, Vector2, Vector2, Color], returns: "void" });
+
+/** Draw a triangle fan defined by points within an image (first vertex is the center) */
+export const ImageDrawTriangleFan = raylibLibrary.bind("ImageDrawTriangleFan", { args: ["pointer", "pointer", "i32", Color], returns: "void" });
+
+/** Draw a triangle strip defined by points within an image */
+export const ImageDrawTriangleStrip = raylibLibrary.bind("ImageDrawTriangleStrip", { args: ["pointer", "pointer", "i32", Color], returns: "void" });
+
+/** Draw rectangle within an image */
+export const ImageDrawRectangle = raylibLibrary.bind("ImageDrawRectangle", { args: ["pointer", "i32", "i32", "i32", "i32", Color], returns: "void" });
+
+/** Draw rectangle within an image (Vector version) */
+export const ImageDrawRectangleV = raylibLibrary.bind("ImageDrawRectangleV", { args: ["pointer", Vector2, Vector2, Color], returns: "void" });
+
+/** Draw rectangle within an image */
+export const ImageDrawRectangleRec = raylibLibrary.bind("ImageDrawRectangleRec", { args: ["pointer", Rectangle, Color], returns: "void" });
+
+/** Draw a color-filled rectangle with pro parameters within and image */
+export const ImageDrawRectanglePro = raylibLibrary.bind("ImageDrawRectanglePro", { args: ["pointer", Rectangle, Vector2, "f32", Color], returns: "void" });
+
+/** Draw rectangle lines within an image */
+export const ImageDrawRectangleLines = raylibLibrary.bind("ImageDrawRectangleLines", { args: ["pointer", "i32", "i32", "i32", "i32", Color], returns: "void" });
+
+/** Draw rectangle lines within an image with line thickness */
+export const ImageDrawRectangleLinesEx = raylibLibrary.bind("ImageDrawRectangleLinesEx", { args: ["pointer", Rectangle, "i32", Color], returns: "void" });
+
+/** Draw rectangle with gradient colors within an image, counter-clockwise color order */
+export const ImageDrawRectangleGradientEx = raylibLibrary.bind("ImageDrawRectangleGradientEx", { args: ["pointer", Rectangle, Color, Color, Color, Color], returns: "void" });
+
 /** Draw a filled circle within an image */
 export const ImageDrawCircle = raylibLibrary.bind("ImageDrawCircle", { args: ["pointer", "i32", "i32", "i32", Color], returns: "void" });
 
@@ -2165,41 +2231,29 @@ export const ImageDrawCircleLines = raylibLibrary.bind("ImageDrawCircleLines", {
 /** Draw circle outline within an image (Vector version) */
 export const ImageDrawCircleLinesV = raylibLibrary.bind("ImageDrawCircleLinesV", { args: ["pointer", Vector2, "i32", Color], returns: "void" });
 
-/** Draw rectangle within an image */
-export const ImageDrawRectangle = raylibLibrary.bind("ImageDrawRectangle", { args: ["pointer", "i32", "i32", "i32", "i32", Color], returns: "void" });
+/** Draw a gradient-filled circle within an image */
+export const ImageDrawCircleGradient = raylibLibrary.bind("ImageDrawCircleGradient", { args: ["pointer", Vector2, "f32", Color, Color], returns: "void" });
 
-/** Draw rectangle within an image (Vector version) */
-export const ImageDrawRectangleV = raylibLibrary.bind("ImageDrawRectangleV", { args: ["pointer", Vector2, Vector2, Color], returns: "void" });
+/** Draw an image within an image */
+export const ImageDrawImage = raylibLibrary.bind("ImageDrawImage", { args: ["pointer", Image, "i32", "i32", Color], returns: "void" });
 
-/** Draw rectangle within an image */
-export const ImageDrawRectangleRec = raylibLibrary.bind("ImageDrawRectangleRec", { args: ["pointer", Rectangle, Color], returns: "void" });
+/** Draw an image with scaling and rotation within an image */
+export const ImageDrawImageEx = raylibLibrary.bind("ImageDrawImageEx", { args: ["pointer", Image, Vector2, "f32", "f32", Color], returns: "void" });
 
-/** Draw rectangle lines within an image */
-export const ImageDrawRectangleLines = raylibLibrary.bind("ImageDrawRectangleLines", { args: ["pointer", Rectangle, "i32", Color], returns: "void" });
+/** Draw a part of an image defined by a rectangle within an image */
+export const ImageDrawImageRec = raylibLibrary.bind("ImageDrawImageRec", { args: ["pointer", Image, Rectangle, Vector2, Color], returns: "void" });
 
-/** Draw triangle within an image */
-export const ImageDrawTriangle = raylibLibrary.bind("ImageDrawTriangle", { args: ["pointer", Vector2, Vector2, Vector2, Color], returns: "void" });
-
-/** Draw triangle with interpolated colors within an image */
-export const ImageDrawTriangleEx = raylibLibrary.bind("ImageDrawTriangleEx", { args: ["pointer", Vector2, Vector2, Vector2, Color, Color, Color], returns: "void" });
-
-/** Draw triangle outline within an image */
-export const ImageDrawTriangleLines = raylibLibrary.bind("ImageDrawTriangleLines", { args: ["pointer", Vector2, Vector2, Vector2, Color], returns: "void" });
-
-/** Draw a triangle fan defined by points within an image (first vertex is the center) */
-export const ImageDrawTriangleFan = raylibLibrary.bind("ImageDrawTriangleFan", { args: ["pointer", "pointer", "i32", Color], returns: "void" });
-
-/** Draw a triangle strip defined by points within an image */
-export const ImageDrawTriangleStrip = raylibLibrary.bind("ImageDrawTriangleStrip", { args: ["pointer", "pointer", "i32", Color], returns: "void" });
-
-/** Draw a source image within a destination image (tint applied to source) */
-export const ImageDraw = raylibLibrary.bind("ImageDraw", { args: ["pointer", Image, Rectangle, Rectangle, Color], returns: "void" });
+/** Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image */
+export const ImageDrawImagePro = raylibLibrary.bind("ImageDrawImagePro", { args: ["pointer", Image, Rectangle, Rectangle, Vector2, "f32", Color], returns: "void" });
 
 /** Draw text (using default font) within an image (destination) */
 export const ImageDrawText = raylibLibrary.bind("ImageDrawText", { args: ["pointer", "utf8string", "i32", "i32", "i32", Color], returns: "void" });
 
 /** Draw text (custom sprite font) within an image (destination) */
 export const ImageDrawTextEx = raylibLibrary.bind("ImageDrawTextEx", { args: ["pointer", Font, "utf8string", Vector2, "f32", "f32", Color], returns: "void" });
+
+/** Draw text using Font and pro parameters (rotation) */
+export const ImageDrawTextPro = raylibLibrary.bind("ImageDrawTextPro", { args: ["pointer", Font, "utf8string", Vector2, Vector2, "f32", "f32", "f32", Color], returns: "void" });
 
 /** Load texture from file into GPU memory (VRAM) */
 export const LoadTexture = raylibLibrary.bind("LoadTexture", { args: ["utf8string"], returns: Texture });
@@ -2213,13 +2267,16 @@ export const LoadTextureCubemap = raylibLibrary.bind("LoadTextureCubemap", { arg
 /** Load texture for rendering (framebuffer) */
 export const LoadRenderTexture = raylibLibrary.bind("LoadRenderTexture", { args: ["i32", "i32"], returns: RenderTexture });
 
-/** Check if a texture is valid (loaded in GPU) */
+/** Load texture for rendering (framebuffer), with specific format */
+export const LoadRenderTextureEx = raylibLibrary.bind("LoadRenderTextureEx", { args: ["i32", "i32", "i32"], returns: RenderTexture });
+
+/** Check if texture is valid (loaded in GPU) */
 export const IsTextureValid = raylibLibrary.bind("IsTextureValid", { args: [Texture], returns: "bool" });
 
 /** Unload texture from GPU memory (VRAM) */
 export const UnloadTexture = raylibLibrary.bind("UnloadTexture", { args: [Texture], returns: "void" });
 
-/** Check if a render texture is valid (loaded in GPU) */
+/** Check if render texture is valid (loaded in GPU) */
 export const IsRenderTextureValid = raylibLibrary.bind("IsRenderTextureValid", { args: [RenderTexture], returns: "bool" });
 
 /** Unload render texture from GPU memory (VRAM) */
@@ -2246,16 +2303,16 @@ export const DrawTexture = raylibLibrary.bind("DrawTexture", { args: [Texture, "
 /** Draw a Texture2D with position defined as Vector2 */
 export const DrawTextureV = raylibLibrary.bind("DrawTextureV", { args: [Texture, Vector2, Color], returns: "void" });
 
-/** Draw a Texture2D with extended parameters */
+/** Draw a Texture2D with rotation and scale */
 export const DrawTextureEx = raylibLibrary.bind("DrawTextureEx", { args: [Texture, Vector2, "f32", "f32", Color], returns: "void" });
 
 /** Draw a part of a texture defined by a rectangle */
 export const DrawTextureRec = raylibLibrary.bind("DrawTextureRec", { args: [Texture, Rectangle, Vector2, Color], returns: "void" });
 
-/** Draw a part of a texture defined by a rectangle with 'pro' parameters */
+/** Draw a part of a texture defined by a source rectangle to destination rectangle, with scaling and rotation */
 export const DrawTexturePro = raylibLibrary.bind("DrawTexturePro", { args: [Texture, Rectangle, Rectangle, Vector2, "f32", Color], returns: "void" });
 
-/** Draws a texture (or part of it) that stretches or shrinks nicely */
+/** Draw a texture (or part of it) that stretches or shrinks nicely */
 export const DrawTextureNPatch = raylibLibrary.bind("DrawTextureNPatch", { args: [Texture, NPatchInfo, Rectangle, Vector2, "f32", Color], returns: "void" });
 
 /** Check if two colors are equal */
@@ -2315,7 +2372,7 @@ export const GetFontDefault = raylibLibrary.bind("GetFontDefault", { args: [], r
 /** Load font from file into GPU memory (VRAM) */
 export const LoadFont = raylibLibrary.bind("LoadFont", { args: ["utf8string"], returns: Font });
 
-/** Load font from file with extended parameters, use NULL for codepoints and 0 for codepointCount to load the default character set, font size is provided in pixels height */
+/** Load font from file with defined codepoints and generation size, use NULL for codepoints and 0 for codepointCount to load the default character set, font size is provided in pixels height */
 export const LoadFontEx = raylibLibrary.bind("LoadFontEx", { args: ["utf8string", "i32", "pointer", "i32"], returns: Font });
 
 /** Load font from Image (XNA style) */
@@ -2324,7 +2381,7 @@ export const LoadFontFromImage = raylibLibrary.bind("LoadFontFromImage", { args:
 /** Load font from memory buffer, fileType refers to extension: i.e. '.ttf' */
 export const LoadFontFromMemory = raylibLibrary.bind("LoadFontFromMemory", { args: ["utf8string", "pointer", "i32", "i32", "pointer", "i32"], returns: Font });
 
-/** Check if a font is valid (font data loaded, WARNING: GPU texture not checked) */
+/** Check if font is valid (font data loaded, WARNING: GPU texture not checked) */
 export const IsFontValid = raylibLibrary.bind("IsFontValid", { args: [Font], returns: "bool" });
 
 /** Load font data for further use */
@@ -2357,7 +2414,7 @@ export const DrawTextPro = raylibLibrary.bind("DrawTextPro", { args: [Font, "utf
 /** Draw one character (codepoint) */
 export const DrawTextCodepoint = raylibLibrary.bind("DrawTextCodepoint", { args: [Font, "i32", Vector2, "f32", Color], returns: "void" });
 
-/** Draw multiple character (codepoint) */
+/** Draw multiple characters (codepoint) */
 export const DrawTextCodepoints = raylibLibrary.bind("DrawTextCodepoints", { args: [Font, "pointer", "i32", Vector2, "f32", "f32", Color], returns: "void" });
 
 /** Set vertical line spacing when drawing with line-breaks */
@@ -2417,7 +2474,7 @@ export const UnloadTextLines = raylibLibrary.bind("UnloadTextLines", { args: ["p
 /** Copy one string to another, returns bytes copied */
 export const TextCopy = raylibLibrary.bind("TextCopy", { args: ["pointer", "utf8string"], returns: "i32" });
 
-/** Check if two text string are equal */
+/** Check if two text strings are equal */
 export const TextIsEqual = raylibLibrary.bind("TextIsEqual", { args: ["utf8string", "utf8string"], returns: "bool" });
 
 /** Get text length, checks for '\0' ending */
@@ -2495,7 +2552,7 @@ export const DrawPoint3D = raylibLibrary.bind("DrawPoint3D", { args: [Vector3, C
 /** Draw a circle in 3D world space */
 export const DrawCircle3D = raylibLibrary.bind("DrawCircle3D", { args: [Vector3, "f32", Vector3, "f32", Color], returns: "void" });
 
-/** Draw a color-filled triangle (vertex in counter-clockwise order!) */
+/** Draw a color-filled triangle, counter-clockwise vertex order */
 export const DrawTriangle3D = raylibLibrary.bind("DrawTriangle3D", { args: [Vector3, Vector3, Vector3, Color], returns: "void" });
 
 /** Draw a triangle strip defined by points */
@@ -2516,7 +2573,7 @@ export const DrawCubeWiresV = raylibLibrary.bind("DrawCubeWiresV", { args: [Vect
 /** Draw sphere */
 export const DrawSphere = raylibLibrary.bind("DrawSphere", { args: [Vector3, "f32", Color], returns: "void" });
 
-/** Draw sphere with extended parameters */
+/** Draw sphere with defined rings and slices */
 export const DrawSphereEx = raylibLibrary.bind("DrawSphereEx", { args: [Vector3, "f32", "i32", "i32", Color], returns: "void" });
 
 /** Draw sphere wires */
@@ -2555,7 +2612,7 @@ export const LoadModel = raylibLibrary.bind("LoadModel", { args: ["utf8string"],
 /** Load model from generated mesh (default material) */
 export const LoadModelFromMesh = raylibLibrary.bind("LoadModelFromMesh", { args: [Mesh], returns: Model });
 
-/** Check if a model is valid (loaded in GPU, VAO/VBOs) */
+/** Check if model is valid (loaded in GPU, VAO/VBOs) */
 export const IsModelValid = raylibLibrary.bind("IsModelValid", { args: [Model], returns: "bool" });
 
 /** Unload model (including meshes) from memory (RAM and/or VRAM) */
@@ -2567,13 +2624,13 @@ export const GetModelBoundingBox = raylibLibrary.bind("GetModelBoundingBox", { a
 /** Draw a model (with texture if set) */
 export const DrawModel = raylibLibrary.bind("DrawModel", { args: [Model, Vector3, "f32", Color], returns: "void" });
 
-/** Draw a model with extended parameters */
+/** Draw a model with custom transform */
 export const DrawModelEx = raylibLibrary.bind("DrawModelEx", { args: [Model, Vector3, Vector3, "f32", Vector3, Color], returns: "void" });
 
 /** Draw a model wires (with texture if set) */
 export const DrawModelWires = raylibLibrary.bind("DrawModelWires", { args: [Model, Vector3, "f32", Color], returns: "void" });
 
-/** Draw a model wires (with texture if set) with extended parameters */
+/** Draw a model wires with custom transform */
 export const DrawModelWiresEx = raylibLibrary.bind("DrawModelWiresEx", { args: [Model, Vector3, Vector3, "f32", Vector3, Color], returns: "void" });
 
 /** Draw bounding box (wires) */
@@ -2582,10 +2639,10 @@ export const DrawBoundingBox = raylibLibrary.bind("DrawBoundingBox", { args: [Bo
 /** Draw a billboard texture */
 export const DrawBillboard = raylibLibrary.bind("DrawBillboard", { args: [Camera3D, Texture, Vector3, "f32", Color], returns: "void" });
 
-/** Draw a billboard texture defined by source */
+/** Draw a billboard texture defined by rectangle */
 export const DrawBillboardRec = raylibLibrary.bind("DrawBillboardRec", { args: [Camera3D, Texture, Rectangle, Vector3, Vector2, Color], returns: "void" });
 
-/** Draw a billboard texture defined by source and rotation */
+/** Draw a billboard texture defined by source rectangle with scaling and rotation */
 export const DrawBillboardPro = raylibLibrary.bind("DrawBillboardPro", { args: [Camera3D, Texture, Rectangle, Vector3, Vector3, Vector2, Vector2, "f32", Color], returns: "void" });
 
 /** Upload mesh vertex data in GPU and provide VAO/VBO ids */
@@ -2654,7 +2711,7 @@ export const LoadMaterials = raylibLibrary.bind("LoadMaterials", { args: ["utf8s
 /** Load default material (Supports: DIFFUSE, SPECULAR, NORMAL maps) */
 export const LoadMaterialDefault = raylibLibrary.bind("LoadMaterialDefault", { args: [], returns: Material });
 
-/** Check if a material is valid (shader assigned, map textures loaded in GPU) */
+/** Check if material is valid (shader assigned, map textures loaded in GPU) */
 export const IsMaterialValid = raylibLibrary.bind("IsMaterialValid", { args: [Material], returns: "bool" });
 
 /** Unload material from GPU memory (VRAM) */
@@ -2726,7 +2783,7 @@ export const LoadWave = raylibLibrary.bind("LoadWave", { args: ["utf8string"], r
 /** Load wave from memory buffer, fileType refers to extension: i.e. '.wav' */
 export const LoadWaveFromMemory = raylibLibrary.bind("LoadWaveFromMemory", { args: ["utf8string", "pointer", "i32"], returns: Wave });
 
-/** Checks if wave data is valid (data loaded and parameters) */
+/** Check if wave data is valid (data loaded and parameters) */
 export const IsWaveValid = raylibLibrary.bind("IsWaveValid", { args: [Wave], returns: "bool" });
 
 /** Load sound from file */
@@ -2735,10 +2792,10 @@ export const LoadSound = raylibLibrary.bind("LoadSound", { args: ["utf8string"],
 /** Load sound from wave data */
 export const LoadSoundFromWave = raylibLibrary.bind("LoadSoundFromWave", { args: [Wave], returns: Sound });
 
-/** Create a new sound that shares the same sample data as the source sound, does not own the sound data */
+/** Load sound alias, new sound that shares the same sample data as the source sound, does not own the sound data */
 export const LoadSoundAlias = raylibLibrary.bind("LoadSoundAlias", { args: [Sound], returns: Sound });
 
-/** Checks if a sound is valid (data loaded and buffers initialized) */
+/** Check if sound is valid (data loaded and buffers initialized) */
 export const IsSoundValid = raylibLibrary.bind("IsSoundValid", { args: [Sound], returns: "bool" });
 
 /** Update sound buffer with new data (default data format: 32 bit float, stereo) */
@@ -2750,7 +2807,7 @@ export const UnloadWave = raylibLibrary.bind("UnloadWave", { args: [Wave], retur
 /** Unload sound */
 export const UnloadSound = raylibLibrary.bind("UnloadSound", { args: [Sound], returns: "void" });
 
-/** Unload a sound alias (does not deallocate sample data) */
+/** Unload sound alias (does not deallocate sample data) */
 export const UnloadSoundAlias = raylibLibrary.bind("UnloadSoundAlias", { args: [Sound], returns: "void" });
 
 /** Export wave data to file, returns true on success */
@@ -2771,7 +2828,7 @@ export const PauseSound = raylibLibrary.bind("PauseSound", { args: [Sound], retu
 /** Resume a paused sound */
 export const ResumeSound = raylibLibrary.bind("ResumeSound", { args: [Sound], returns: "void" });
 
-/** Check if a sound is currently playing */
+/** Check if sound is currently playing */
 export const IsSoundPlaying = raylibLibrary.bind("IsSoundPlaying", { args: [Sound], returns: "bool" });
 
 /** Set volume for a sound (1.0 is max level) */
@@ -2804,7 +2861,7 @@ export const LoadMusicStream = raylibLibrary.bind("LoadMusicStream", { args: ["u
 /** Load music stream from data */
 export const LoadMusicStreamFromMemory = raylibLibrary.bind("LoadMusicStreamFromMemory", { args: ["utf8string", "pointer", "i32"], returns: Music });
 
-/** Checks if a music stream is valid (context and buffers initialized) */
+/** Check if music stream is valid (context and buffers initialized) */
 export const IsMusicValid = raylibLibrary.bind("IsMusicValid", { args: [Music], returns: "bool" });
 
 /** Unload music stream */
@@ -2816,7 +2873,7 @@ export const PlayMusicStream = raylibLibrary.bind("PlayMusicStream", { args: [Mu
 /** Check if music is playing */
 export const IsMusicStreamPlaying = raylibLibrary.bind("IsMusicStreamPlaying", { args: [Music], returns: "bool" });
 
-/** Updates buffers for music streaming */
+/** Update buffers for music streaming */
 export const UpdateMusicStream = raylibLibrary.bind("UpdateMusicStream", { args: [Music], returns: "void" });
 
 /** Stop music playing */
@@ -2834,10 +2891,10 @@ export const SeekMusicStream = raylibLibrary.bind("SeekMusicStream", { args: [Mu
 /** Set volume for music (1.0 is max level) */
 export const SetMusicVolume = raylibLibrary.bind("SetMusicVolume", { args: [Music, "f32"], returns: "void" });
 
-/** Set pitch for a music (1.0 is base level) */
+/** Set pitch for music (1.0 is base level) */
 export const SetMusicPitch = raylibLibrary.bind("SetMusicPitch", { args: [Music, "f32"], returns: "void" });
 
-/** Set pan for a music (-1.0 left, 0.0 center, 1.0 right) */
+/** Set pan for music (-1.0 left, 0.0 center, 1.0 right) */
 export const SetMusicPan = raylibLibrary.bind("SetMusicPan", { args: [Music, "f32"], returns: "void" });
 
 /** Get music time length (in seconds) */
@@ -2849,7 +2906,7 @@ export const GetMusicTimePlayed = raylibLibrary.bind("GetMusicTimePlayed", { arg
 /** Load audio stream (to stream raw audio pcm data) */
 export const LoadAudioStream = raylibLibrary.bind("LoadAudioStream", { args: ["u32", "u32", "u32"], returns: AudioStream });
 
-/** Checks if an audio stream is valid (buffers initialized) */
+/** Check if an audio stream is valid (buffers initialized) */
 export const IsAudioStreamValid = raylibLibrary.bind("IsAudioStreamValid", { args: [AudioStream], returns: "bool" });
 
 /** Unload audio stream and free memory */
@@ -2882,7 +2939,7 @@ export const SetAudioStreamVolume = raylibLibrary.bind("SetAudioStreamVolume", {
 /** Set pitch for audio stream (1.0 is base level) */
 export const SetAudioStreamPitch = raylibLibrary.bind("SetAudioStreamPitch", { args: [AudioStream, "f32"], returns: "void" });
 
-/** Set pan for audio stream (-1.0 to 1.0 range, 0.0 is centered) */
+/** Set pan for audio stream (-1.0 left, 0.0 center, 1.0 right) */
 export const SetAudioStreamPan = raylibLibrary.bind("SetAudioStreamPan", { args: [AudioStream, "f32"], returns: "void" });
 
 /** Default size for new audio streams */
@@ -2910,5 +2967,3 @@ export const MATERIAL_MAP_DIFFUSE = MATERIAL_MAP_ALBEDO;
 export const MATERIAL_MAP_SPECULAR = MATERIAL_MAP_METALNESS;
 export const SHADER_LOC_MAP_DIFFUSE = SHADER_LOC_MAP_ALBEDO;
 export const SHADER_LOC_MAP_SPECULAR = SHADER_LOC_MAP_METALNESS;
-/** Compatibility hack for previous raylib versions */
-export const GetMouseRay = GetScreenToWorldRay;

@@ -21,7 +21,7 @@ const expectedFiles = new Set([
   "bindings/raylib.d.ts",
   "metadata/raylib.json",
   "metadata/gocciascript.json",
-  "vendor/raylib-6.0.normalized.json",
+  "vendor/raylib-6.2.normalized.json",
   "goccia.json",
   "SKIPPED.md",
   "SKIPPED.json",
@@ -45,7 +45,7 @@ assert.deepEqual(
   [...expectedFiles].sort(),
   "npm package contents drifted from the exact MIT allowlist",
 );
-assert.ok(!files.has("vendor/raylib-6.0-api.raw.json"), "Raw malformed API should not ship");
+assert.ok(!files.has("vendor/raylib-6.2-api.raw.json"), "Raw API should not ship");
 assert.ok(
   ![...files].some((path) => path.startsWith("examples/doom-gpl/")),
   "Separately licensed GPL DOOM sources must not ship in the MIT package",

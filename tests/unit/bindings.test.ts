@@ -4,10 +4,10 @@ import skipped from "../../SKIPPED.json" with { type: "json" };
 
 describe("generated raylib bindings", () => {
   test("exposes the complete dynamic API", () => {
-    expect(skipped.apiFunctions).toBe(600);
-    expect(skipped.generatedFunctions).toBe(600);
+    expect(skipped.apiFunctions).toBe(619);
+    expect(skipped.generatedFunctions).toBe(619);
     expect(skipped.skipped).toEqual([]);
-    expect(raylibSource.match(/ = raylibLibrary\.bind\(/g)).toHaveLength(600);
+    expect(raylibSource.match(/ = raylibLibrary\.bind\(/g)).toHaveLength(619);
     expect(raylibSource).toContain('linkage: "dynamic"');
 
     for (const name of [

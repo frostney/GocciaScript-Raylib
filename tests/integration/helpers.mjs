@@ -50,7 +50,7 @@ export async function findRaylibInclude() {
     }
   }
   throw new Error(
-    "raylib.h 6.0 was not found; set RAYLIB_INCLUDE_DIR to its include directory",
+    "raylib.h 6.2 was not found; set RAYLIB_INCLUDE_DIR to its include directory",
   );
 }
 

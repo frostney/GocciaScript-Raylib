@@ -1,4 +1,4 @@
-// Generated from official raylib 6.0. Do not edit.
+// Generated from official raylib 6.2. Do not edit.
 #include <stddef.h>
 #include <stdio.h>
 #include "raylib.h"

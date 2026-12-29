@@ -7,6 +7,7 @@ import {
   EndDrawing,
   BeginDrawing,
   InitWindow,
+  RAYLIB_BINDING_INFO,
   RAYWHITE,
   SetTargetFPS,
   WindowShouldClose,
@@ -18,6 +19,8 @@ const maximumFrames: number =
   typeof globalThis.RAYLIB_EXAMPLE_MAX_FRAMES === "number"
     ? globalThis.RAYLIB_EXAMPLE_MAX_FRAMES
     : Infinity;
+const greeting: string =
+  `Hello from GocciaScript and raylib ${RAYLIB_BINDING_INFO.raylibVersion}`;
 InitWindow(960, 540, "GocciaScript + raylib: basic window");
 SetTargetFPS(60);
 
@@ -26,7 +29,7 @@ try {
     if (WindowShouldClose()) break;
     BeginDrawing();
     ClearBackground(BLACK);
-    DrawText("Hello from GocciaScript and raylib 6.0", 180, 245, 28, RAYWHITE);
+    DrawText(greeting, 180, 245, 28, RAYWHITE);
     DrawFPS(12, 12);
     EndDrawing();
   }

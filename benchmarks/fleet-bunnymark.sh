@@ -6,9 +6,9 @@
 # Compares the last 0.10.0 revision of this repository on GocciaScript 0.10.0
 # with a current revision on GocciaScript 0.14.0, and prints one Markdown table
 # row per draw path. It opens thirteen short raylib windows on the current
-# display. It needs raylib 6.0 as a dynamic library (`brew install raylib` on
-# macOS) plus git, curl and unzip or tar. A copy outside a clone of this
-# repository fetches its own clone.
+# display. It needs raylib 6.0 as a dynamic library, which both revisions bind
+# (the raylib release page has builds of it), plus git, curl and unzip or tar.
+# A copy outside a clone of this repository fetches its own clone.
 #
 # Optional environment:
 #   CURRENT_REF  revision measured on 0.14.0            (default: 0.1.0)
