@@ -5,10 +5,47 @@ Fill in what the port left out of DOOM.
 - The menu's mouse sensitivity in place of the low-detail mode, which the
   renderer does not have, and the pages behind the function keys.
 - The Messages option hides messages, and a question stops the game.
+- The map stops moving when its key is let go, even while a menu is open.
 - Hooks for a WAD that brings its own names, texts and par times.
 
 SPDX-License-Identifier: GPL-2.0-only
 
+diff --git a/am_map.mjs b/am_map.mjs
+index 00932bf..c3370ff 100644
+--- a/am_map.mjs
++++ b/am_map.mjs
+@@ -310,6 +310,16 @@ let panx = 0, pany = 0, zoomin = false, zoomout = false
+ 
+ function AM_Responder(ev) {
+     const st = G.state
++    // a key let go counts even when the map closed while it was down
++    if (ev.type === DD.Ev.keyup) {
++        switch (ev.data1) {
++            case K_RIGHT: case K_LEFT: panx = 0; break
++            case K_UP: case K_DOWN: pany = 0; break
++            case 0x3d: zoomin = false; break
++            case 0x2d: zoomout = false; break
++        }
++        return false
++    }
+     if (!st.automapactive) {
+         if (ev.type === DD.Ev.keydown && ev.data1 === K_TAB) {
+             AM_Start()
+@@ -334,14 +344,6 @@ function AM_Responder(ev) {
+         }
+         return false
+     }
+-    if (ev.type === DD.Ev.keyup) {
+-        switch (ev.data1) {
+-            case K_RIGHT: case K_LEFT: panx = 0; return false
+-            case K_UP: case K_DOWN: pany = 0; return false
+-            case 0x3d: zoomin = false; return false
+-            case 0x2d: zoomout = false; return false
+-        }
+-    }
+     return false
+ }
+ 
 diff --git a/f_finale.mjs b/f_finale.mjs
 index f9e2e36..196214e 100644
 --- a/f_finale.mjs

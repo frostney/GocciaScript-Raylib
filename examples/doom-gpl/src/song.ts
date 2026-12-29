@@ -135,7 +135,8 @@ const readTrack = (bytes, start, end, events): void => {
       }
       offset += length;
     } else if (status === 0xf0 || status === 0xf7) {
-      offset += readLength();
+      const length = readLength(); // which moves the offset itself
+      offset += length;
     } else {
       running = status;
       const a = bytes[offset++];

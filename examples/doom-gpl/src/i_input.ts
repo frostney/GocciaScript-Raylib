@@ -43,7 +43,7 @@ import {
   MOUSE_BUTTON_LEFT,
   MOUSE_BUTTON_RIGHT,
 } from "../../../bindings/raylib.ts";
-import { DOOM_KEY, eventOfCharacter } from "./keys.ts";
+import { DOOM_KEY, eventOfCharacter, keysOfCharacters } from "./keys.ts";
 
 // raylib key -> the engine's key numbers, which the settings file names
 const engineKeys = new Map([
@@ -177,24 +177,28 @@ const I_CollectInput = (inMenu: boolean): void => {
     if (event !== undefined) send(keyup, event);
   }
 
-  let last = 0;
+  const pressed = [];
   for (let key = GetKeyPressed(); key !== 0; key = GetKeyPressed()) {
-    last = key;
+    pressed.push(key);
     held.add(key);
     tapped.add(key);
     const event = eventKeys.get(key);
     if (event !== undefined) send(keydown, event);
   }
+  const characters = [];
   for (
     let character = GetCharPressed();
     character !== 0;
     character = GetCharPressed()
-  ) {
+  ) characters.push(character);
+  const sources = keysOfCharacters(pressed, characters.length);
+  for (const [index, character] of characters.entries()) {
     const event = eventOfCharacter(character);
+    const key = sources[index];
     // a held letter repeats while a name is typed, but is one press in play
-    if (event === 0 || (last === 0 && !inMenu)) continue;
+    if (event === 0 || (key === 0 && !inMenu)) continue;
     send(keydown, event);
-    if (last !== 0) typedBy.set(last, event);
+    if (key !== 0) typedBy.set(key, event);
   }
   if (inMenu) {
     for (const key of repeatingKeys) {

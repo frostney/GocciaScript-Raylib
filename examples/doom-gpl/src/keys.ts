@@ -19,6 +19,33 @@ export const DOOM_KEY = {
   showRate: 0x100, // not one of DOOM's: the host's frame-rate key
 };
 
+const lastPrintingKey = 162; // raylib numbers printing keys as GLFW does
+const firstPadKey = 320;
+const lastPadKey = 336;
+const padEnterKey = 335;
+
+const isPrinting = (key: number): boolean =>
+  key <= lastPrintingKey ||
+  (key >= firstPadKey && key <= lastPadKey && key !== padEnterKey);
+
+/**
+ * Finds the key behind each of the characters that arrived together with some
+ * pressed keys, or 0 for one that a key held since earlier repeats. raylib
+ * lists both in the order of the presses but does not say what belongs
+ * together.
+ */
+export const keysOfCharacters = (
+  pressed: number[],
+  characterCount: number,
+): number[] => {
+  const printing = pressed.filter(isPrinting);
+  const repeats = characterCount - printing.length;
+  return Array.from(
+    { length: characterCount },
+    (_, index) => printing[index - Math.max(0, repeats)] ?? 0,
+  );
+};
+
 /** The event for a typed character, or 0 for one that DOOM has no use for. */
 export const eventOfCharacter = (character: number): number => {
   if (character === 43) return 61; // "+" zooms the map in as "=" does

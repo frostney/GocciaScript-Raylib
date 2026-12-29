@@ -2,7 +2,7 @@
 
 import { parseDehacked } from "../../src/dehacked.ts";
 import { createEffectWave } from "../../src/effect.ts";
-import { eventOfCharacter } from "../../src/keys.ts";
+import { eventOfCharacter, keysOfCharacters } from "../../src/keys.ts";
 import { createRecorder, createReplay } from "../../src/recording.ts";
 
 describe("DOOM sound effects", () => {
@@ -85,5 +85,15 @@ describe("typed characters", () => {
     expect(eventOfCharacter("7".charCodeAt(0))).toBe("7".charCodeAt(0));
     expect(eventOfCharacter("+".charCodeAt(0))).toBe("=".charCodeAt(0));
     expect(eventOfCharacter(0xe9)).toBe(0);
+  });
+
+  test("belong to the keys pressed with them", () => {
+    const [equal, w, shift, padAdd] = [61, 87, 340, 334];
+    expect(keysOfCharacters([equal, w], 2)).toEqual([equal, w]);
+    expect(keysOfCharacters([shift, equal], 1)).toEqual([equal]);
+    expect(keysOfCharacters([padAdd], 1)).toEqual([padAdd]);
+    // the first character repeats a key held since earlier
+    expect(keysOfCharacters([w], 2)).toEqual([0, w]);
+    expect(keysOfCharacters([], 1)).toEqual([0]);
   });
 });

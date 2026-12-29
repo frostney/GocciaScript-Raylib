@@ -59,6 +59,23 @@ describe("DOOM songs", () => {
     expect(song.length).toBeCloseTo(2, 6);
   });
 
+  test("skips system messages", () => {
+    for (const status of [0xf0, 0xf7]) {
+      const song = parseSong(
+        new Uint8Array([
+          ...text("MThd"), 0, 0, 0, 6, 0, 0, 0, 1, 0, 100,
+          ...track([
+            0, status, 5, 0x7e, 0x7f, 9, 1, 0xf7,
+            0, 0xc0, 12,
+            0, 0xff, 0x2f, 0,
+          ]),
+        ]),
+      );
+      expect(eventsOf(song)).toEqual([[0, EVENT_PROGRAM, 0, 12, 0]]);
+      expect(song.length).toBe(0);
+    }
+  });
+
   test("reads MUS and moves its percussion to MIDI's channel", () => {
     const score = [
       0x40, 0, 12, // instrument 12 on channel 0

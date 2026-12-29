@@ -252,25 +252,30 @@ export const createGame = (engine, iwad: Uint8Array, storage, options = {}) => {
 
   const respond = (event): void => {
     const pressed = event.type === definitions.Ev.keydown;
-    if (pressed && event.data1 === DOOM_KEY.showRate) {
+    if (!pressed) {
+      // only the map acts on a key let go, and a menu must not hide it
+      engine.am_map.AM_Responder(event);
+      return;
+    }
+    if ( event.data1 === DOOM_KEY.showRate) {
       video.I_ToggleRate();
       return;
     }
     if (menu.M_Responder(event) || menu.isMenuActive()) return;
-    const action = pressed ? functionKeys[event.data1 - DOOM_KEY.f1] : null;
+    const action = functionKeys[event.data1 - DOOM_KEY.f1];
     if (action) {
       action();
       return;
     }
-    if (pressed && event.data1 === DOOM_KEY.pause) {
+    if (event.data1 === DOOM_KEY.pause) {
       togglePause();
       return;
     }
-    if (state.gamestate === GS.FINALE && pressed) engine.f_finale.F_Accelerate();
+    if (state.gamestate === GS.FINALE) engine.f_finale.F_Accelerate();
     if (state.gamestate === GS.LEVEL && state.usergame) {
       if (engine.st_stuff.ST_Responder(event)) return;
       engine.am_map.AM_Responder(event);
-    } else if (pressed && !state.usergame) {
+    } else if (!state.usergame) {
       menu.M_StartControlPanel();
     }
   };
