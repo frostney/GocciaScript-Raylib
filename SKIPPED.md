@@ -1,10 +1,10 @@
 # Skipped raylib functions
 
-Generated against raylib 6.0 at `dbc56a87da87d973a9c5baa4e7438a9d20121d28` and
+Generated against raylib 6.2 at `02566453880e06bec97f5b8160fa6fe1e98397ca` and
 GocciaScript 0.14.0.
 
-- Official API functions: 600
-- Generated and callable on the pinned stable runtime: 600
+- Official API functions: 619
+- Generated and callable on the pinned stable runtime: 619
 - Deterministically skipped: 0
 
 The pinned runtime binds the complete official API. A function that a future

@@ -655,7 +655,7 @@ implemented. Re-run the generator after the limit below is removed.`
 
 export async function renderBindingArtifacts() {
   const [api, raylib, goccia] = await Promise.all([
-    readJson(fromRoot("vendor/raylib-6.0.normalized.json")),
+    readJson(fromRoot("vendor/raylib-6.2.normalized.json")),
     readJson(fromRoot("metadata/raylib.json")),
     readJson(fromRoot("metadata/gocciascript.json")),
   ]);

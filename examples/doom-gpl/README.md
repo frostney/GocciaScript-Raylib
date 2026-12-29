@@ -29,7 +29,7 @@ checkout explicitly excludes its bundled shareware WAD and music pack.
 Requirements:
 
 - GocciaScript 0.14.0
-- raylib 6.0 as a dynamic library
+- raylib 6.2 as a dynamic library
 - Node.js, Git, Make, curl, shasum, and unzip
 
 This subproject's `goccia.json` requests the `ffi` capability and read access

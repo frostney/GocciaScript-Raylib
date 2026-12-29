@@ -1,18 +1,10 @@
-const malformedDescription: string =
-  'some filters available: "*.*", "FILES*", "DIRS*"';
-const repairedDescription: string =
-  'some filters available: \\"*.*\\", \\"FILES*\\", \\"DIRS*\\"';
-
-const countOccurrences = (value: string, needle: string): number =>
-  value.split(needle).length - 1;
-
-const normalizeAlias = (alias) => {
-  const pointerDepth = alias.name.startsWith("*") ? 1 : 0;
+const normalizeAlias = ({ name, type, description = "" }) => {
+  const isPointer = type.endsWith("*");
   return {
-    name: pointerDepth ? alias.name.slice(1) : alias.name,
-    type: alias.type,
-    pointerDepth,
-    description: alias.description ?? "",
+    name,
+    type: isPointer ? type.slice(0, -1).trim() : type,
+    pointerDepth: isPointer ? 1 : 0,
+    description,
   };
 };
 
@@ -33,16 +25,6 @@ const assertUnique = (items, label: string): void => {
   }
 };
 
-export const repairOfficialJson = (raw: string): string => {
-  const repairCount = countOccurrences(raw, malformedDescription);
-  if (repairCount !== 1) {
-    throw new Error(
-      `Expected exactly one LoadDirectoryFilesEx repair site, found ${repairCount}`,
-    );
-  }
-  return raw.replace(malformedDescription, repairedDescription);
-};
-
 export const normalizeApiDocument = (
   parsed,
   metadata,
@@ -57,14 +39,6 @@ export const normalizeApiDocument = (
       path: metadata.api.path,
       blob: metadata.api.blob,
       sha256: sourceSha256,
-      repairs: [
-        {
-          function: "LoadDirectoryFilesEx",
-          field: "description",
-          reason: "Escape three unescaped quoted glob examples",
-          count: 1,
-        },
-      ],
     },
     inventory: {
       defines: parsed.defines.length,

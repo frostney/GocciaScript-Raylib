@@ -1,4 +1,4 @@
-// Generated from official raylib 6.0. Do not edit.
+// Generated from official raylib 6.2. Do not edit.
 
 // Only the declarations marked export are part of the module.
 export {};
@@ -91,8 +91,8 @@ export interface FFILibrary {
   close(): void;
 }
 export declare const RAYLIB_BINDING_INFO: {
-  raylibVersion: "6.0";
-  raylibCommit: "dbc56a87da87d973a9c5baa4e7438a9d20121d28";
+  raylibVersion: "6.2";
+  raylibCommit: "02566453880e06bec97f5b8160fa6fe1e98397ca";
   gocciaScriptVersion: string;
   linkage: "dynamic";
 };
@@ -1121,9 +1121,9 @@ export declare const NPATCH_THREE_PATCH_VERTICAL: 1;
 export declare const NPATCH_THREE_PATCH_HORIZONTAL: 2;
 
 export declare const RAYLIB_VERSION_MAJOR: 6;
-export declare const RAYLIB_VERSION_MINOR: 0;
+export declare const RAYLIB_VERSION_MINOR: 2;
 export declare const RAYLIB_VERSION_PATCH: 0;
-export declare const RAYLIB_VERSION: "6.0";
+export declare const RAYLIB_VERSION: "6.2";
 export declare const PI: 3.141592653589793;
 export declare const DEG2RAD: number;
 export declare const RAD2DEG: number;
@@ -1327,49 +1327,49 @@ export declare function EnableEventWaiting(): void;
 /** Disable waiting for events on EndDrawing(), automatic events polling */
 export declare function DisableEventWaiting(): void;
 
-/** Shows cursor */
+/** Show cursor */
 export declare function ShowCursor(): void;
 
-/** Hides cursor */
+/** Hide cursor */
 export declare function HideCursor(): void;
 
 /** Check if cursor is not visible */
 export declare function IsCursorHidden(): boolean;
 
-/** Enables cursor (unlock cursor) */
+/** Enable cursor (unlock cursor) */
 export declare function EnableCursor(): void;
 
-/** Disables cursor (lock cursor) */
+/** Disable cursor (lock cursor) */
 export declare function DisableCursor(): void;
 
 /** Check if cursor is on the screen */
 export declare function IsCursorOnScreen(): boolean;
 
-/** Set background color (framebuffer clear color) */
+/** Clear background (framebuffer) to color */
 export declare function ClearBackground(color: ColorValue): void;
 
-/** Setup canvas (framebuffer) to start drawing */
+/** Begin canvas (framebuffer) drawing */
 export declare function BeginDrawing(): void;
 
-/** End canvas drawing and swap buffers (double buffering) */
+/** End canvas (framebuffer) drawing and swap buffers (double buffering) */
 export declare function EndDrawing(): void;
 
 /** Begin 2D mode with custom camera (2D) */
 export declare function BeginMode2D(camera: Camera2DValue): void;
 
-/** Ends 2D mode with custom camera */
+/** End 2D mode with custom camera */
 export declare function EndMode2D(): void;
 
 /** Begin 3D mode with custom camera (3D) */
 export declare function BeginMode3D(camera: Camera3DValue): void;
 
-/** Ends 3D mode and returns to default 2D orthographic mode */
+/** End 3D mode and returns to default 2D orthographic mode */
 export declare function EndMode3D(): void;
 
 /** Begin drawing to render texture */
 export declare function BeginTextureMode(target: RenderTexture2DValue): void;
 
-/** Ends drawing to render texture */
+/** End drawing to render texture */
 export declare function EndTextureMode(): void;
 
 /** Begin custom shader drawing */
@@ -1408,7 +1408,7 @@ export declare function LoadShader(vsFileName: string | null, fsFileName: string
 /** Load shader from code strings and bind default locations */
 export declare function LoadShaderFromMemory(vsCode: string | null, fsCode: string | null): ShaderValue;
 
-/** Check if a shader is valid (loaded on GPU) */
+/** Check if shader is valid (loaded on GPU) */
 export declare function IsShaderValid(shader: ShaderValue): boolean;
 
 /** Get shader uniform location */
@@ -1438,16 +1438,16 @@ export declare function GetScreenToWorldRay(position: Vector2Value, camera: Came
 /** Get a ray trace from screen position (i.e mouse) in a viewport */
 export declare function GetScreenToWorldRayEx(position: Vector2Value, camera: CameraValue, width: number, height: number): RayValue;
 
-/** Get the screen space position for a 3d world space position */
+/** Get screen space position for a 3d world space position */
 export declare function GetWorldToScreen(position: Vector3Value, camera: CameraValue): Vector2Value;
 
-/** Get size position for a 3d world space position */
+/** Get sized screen space position for a 3d world space position */
 export declare function GetWorldToScreenEx(position: Vector3Value, camera: CameraValue, width: number, height: number): Vector2Value;
 
-/** Get the screen space position for a 2d camera world space position */
+/** Get screen space position for a 2d camera world space position */
 export declare function GetWorldToScreen2D(position: Vector2Value, camera: Camera2DValue): Vector2Value;
 
-/** Get the world space position for a 2d camera screen space position */
+/** Get world space position for a 2d camera screen space position */
 export declare function GetScreenToWorld2D(position: Vector2Value, camera: Camera2DValue): Vector2Value;
 
 /** Get camera transform matrix (view matrix) */
@@ -1492,7 +1492,7 @@ export declare function UnloadRandomSequence(sequence: FFIPointerInput): void;
 /** Takes a screenshot of current screen (filename extension defines format) */
 export declare function TakeScreenshot(fileName: string): void;
 
-/** Setup init configuration flags (view FLAGS) */
+/** Set init configuration flags (view FLAGS) */
 export declare function SetConfigFlags(flags: number): void;
 
 /** Open URL with default system browser (if available) */
@@ -1549,32 +1549,35 @@ export declare function SetLoadFileTextCallback(callback: FFIPointerInput): void
 /** Set custom file text data saver */
 export declare function SetSaveFileTextCallback(callback: FFIPointerInput): void;
 
-/** Rename file (if exists) */
+/** Rename file (if exists), returns 0 on success */
 export declare function FileRename(fileName: string, fileRename: string): number;
 
-/** Remove file (if exists) */
+/** Remove file (if exists), returns 0 on success */
 export declare function FileRemove(fileName: string): number;
 
-/** Copy file from one path to another, dstPath created if it doesn't exist */
+/** Copy file from one path to another, dstPath created if it doesn't exist, returns 0 on success */
 export declare function FileCopy(srcPath: string, dstPath: string): number;
 
-/** Move file from one directory to another, dstPath created if it doesn't exist */
+/** Move file from one directory to another, dstPath created if it doesn't exist, returns 0 on success */
 export declare function FileMove(srcPath: string, dstPath: string): number;
 
-/** Replace text in an existing file */
+/** Replace text in an existing file, returns 0 on success */
 export declare function FileTextReplace(fileName: string, search: string, replacement: string): number;
 
-/** Find text in existing file */
+/** Find text in existing file, returns -1 if index not found or index otherwise */
 export declare function FileTextFindIndex(fileName: string, search: string): number;
 
 /** Check if file exists */
 export declare function FileExists(fileName: string): boolean;
 
-/** Check if a directory path exists */
+/** Check if directory path exists */
 export declare function DirectoryExists(dirPath: string): boolean;
 
 /** Check file extension (recommended include point: .png, .wav) */
 export declare function IsFileExtension(fileName: string, ext: string): boolean;
+
+/** Check if file path (file or directory) is hidden by OS */
+export declare function IsFileHidden(filePath: string): boolean;
 
 /** Get file length in bytes (NOTE: GetFileSize() conflicts with windows.h) */
 export declare function GetFileLength(fileName: string): number;
@@ -1591,10 +1594,10 @@ export declare function GetFileName(filePath: string): string;
 /** Get filename string without extension (uses static string) */
 export declare function GetFileNameWithoutExt(filePath: string): string;
 
-/** Get full path for a given fileName with path (uses static string) */
+/** Get full path for a provided fileName with path (uses static string) */
 export declare function GetDirectoryPath(filePath: string): string;
 
-/** Get previous directory path for a given path (uses static string) */
+/** Get previous directory path for a provided path (uses static string) */
 export declare function GetPrevDirectoryPath(dirPath: string): string;
 
 /** Get current working directory (uses static string) */
@@ -1606,11 +1609,17 @@ export declare function GetApplicationDirectory(): string;
 /** Create directories (including full path requested), returns 0 on success */
 export declare function MakeDirectory(dirPath: string): number;
 
-/** Change working directory, return true on success */
-export declare function ChangeDirectory(dirPath: string): boolean;
+/** Change working directory, returns 0 on success */
+export declare function ChangeDirectory(dirPath: string): number;
 
-/** Check if a given path is a file or a directory */
+/** Check if provided path points to a file */
 export declare function IsPathFile(path: string): boolean;
+
+/** Check if provided path points to a directory */
+export declare function IsPathDirectory(path: string): boolean;
+
+/** Check if provided path is an absolute path */
+export declare function IsPathAbsolute(path: string): boolean;
 
 /** Check if fileName is valid for the platform/OS */
 export declare function IsFileNameValid(fileName: string): boolean;
@@ -1618,13 +1627,13 @@ export declare function IsFileNameValid(fileName: string): boolean;
 /** Load directory filepaths, files and directories, no subdirs scan */
 export declare function LoadDirectoryFiles(dirPath: string): FilePathListValue;
 
-/** Load directory filepaths with extension filtering and subdir scan; some filters available: "*.*", "FILES*", "DIRS*" */
+/** Load directory filepaths with extension filtering and subdir scan; some filters available: '*.*','FILES*','DIRS*' */
 export declare function LoadDirectoryFilesEx(basePath: string, filter: string, scanSubdirs: boolean): FilePathListValue;
 
 /** Unload filepaths */
 export declare function UnloadDirectoryFiles(files: FilePathListValue): void;
 
-/** Check if a file has been dropped into window */
+/** Check if file has been dropped into window */
 export declare function IsFileDropped(): boolean;
 
 /** Load dropped filepaths */
@@ -1687,19 +1696,19 @@ export declare function StopAutomationEventRecording(): void;
 /** Play a recorded automation event */
 export declare function PlayAutomationEvent(event: AutomationEventValue): void;
 
-/** Check if a key has been pressed once */
+/** Check if key has been pressed once */
 export declare function IsKeyPressed(key: number): boolean;
 
-/** Check if a key has been pressed again */
+/** Check if key has been pressed again */
 export declare function IsKeyPressedRepeat(key: number): boolean;
 
-/** Check if a key is being pressed */
+/** Check if key is being pressed */
 export declare function IsKeyDown(key: number): boolean;
 
-/** Check if a key has been released once */
+/** Check if key has been released once */
 export declare function IsKeyReleased(key: number): boolean;
 
-/** Check if a key is NOT being pressed */
+/** Check if key is NOT being pressed */
 export declare function IsKeyUp(key: number): boolean;
 
 /** Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty */
@@ -1714,22 +1723,22 @@ export declare function GetKeyName(key: number): string;
 /** Set a custom key to exit program (default is ESC) */
 export declare function SetExitKey(key: number): void;
 
-/** Check if a gamepad is available */
+/** Check if gamepad is available */
 export declare function IsGamepadAvailable(gamepad: number): boolean;
 
 /** Get gamepad internal name id */
 export declare function GetGamepadName(gamepad: number): string;
 
-/** Check if a gamepad button has been pressed once */
+/** Check if gamepad button has been pressed once */
 export declare function IsGamepadButtonPressed(gamepad: number, button: number): boolean;
 
-/** Check if a gamepad button is being pressed */
+/** Check if gamepad button is being pressed */
 export declare function IsGamepadButtonDown(gamepad: number, button: number): boolean;
 
-/** Check if a gamepad button has been released once */
+/** Check if gamepad button has been released once */
 export declare function IsGamepadButtonReleased(gamepad: number, button: number): boolean;
 
-/** Check if a gamepad button is NOT being pressed */
+/** Check if gamepad button is NOT being pressed */
 export declare function IsGamepadButtonUp(gamepad: number, button: number): boolean;
 
 /** Get the last gamepad button pressed */
@@ -1747,16 +1756,16 @@ export declare function SetGamepadMappings(mappings: string): number;
 /** Set gamepad vibration for both motors (duration in seconds) */
 export declare function SetGamepadVibration(gamepad: number, leftMotor: number, rightMotor: number, duration: number): void;
 
-/** Check if a mouse button has been pressed once */
+/** Check if mouse button has been pressed once */
 export declare function IsMouseButtonPressed(button: number): boolean;
 
-/** Check if a mouse button is being pressed */
+/** Check if mouse button is being pressed */
 export declare function IsMouseButtonDown(button: number): boolean;
 
-/** Check if a mouse button has been released once */
+/** Check if mouse button has been released once */
 export declare function IsMouseButtonReleased(button: number): boolean;
 
-/** Check if a mouse button is NOT being pressed */
+/** Check if mouse button is NOT being pressed */
 export declare function IsMouseButtonUp(button: number): boolean;
 
 /** Get mouse position X */
@@ -1798,7 +1807,7 @@ export declare function GetTouchY(): number;
 /** Get touch position XY for a touch point index (relative to screen size) */
 export declare function GetTouchPosition(index: number): Vector2Value;
 
-/** Get touch point identifier for given index */
+/** Get touch point identifier for provided index */
 export declare function GetTouchPointId(index: number): number;
 
 /** Get number of touch points */
@@ -1807,7 +1816,7 @@ export declare function GetTouchPointCount(): number;
 /** Enable a set of gestures using flags */
 export declare function SetGesturesEnabled(flags: number): void;
 
-/** Check if a gesture have been detected */
+/** Check if gesture has been detected */
 export declare function IsGestureDetected(gesture: number): boolean;
 
 /** Get latest detected gesture */
@@ -1835,7 +1844,7 @@ export declare function UpdateCamera(camera: FFIPointerInput, mode: number): voi
 export declare function UpdateCameraPro(camera: FFIPointerInput, movement: Vector3Value, rotation: Vector3Value, zoom: number): void;
 
 /** Set texture and rectangle to be used on shapes drawing */
-export declare function SetShapesTexture(texture: Texture2DValue, source: RectangleValue): void;
+export declare function SetShapesTexture(texture: Texture2DValue, rec: RectangleValue): void;
 
 /** Get texture that is used for shapes drawing */
 export declare function GetShapesTexture(): Texture2DValue;
@@ -1867,44 +1876,23 @@ export declare function DrawLineBezier(startPos: Vector2Value, endPos: Vector2Va
 /** Draw a dashed line */
 export declare function DrawLineDashed(startPos: Vector2Value, endPos: Vector2Value, dashSize: number, spaceSize: number, color: ColorValue): void;
 
-/** Draw a color-filled circle */
-export declare function DrawCircle(centerX: number, centerY: number, radius: number, color: ColorValue): void;
+/** Draw a color-filled triangle, counter-clockwise vertex order */
+export declare function DrawTriangle(v1: Vector2Value, v2: Vector2Value, v3: Vector2Value, color: ColorValue): void;
 
-/** Draw a color-filled circle (Vector version) */
-export declare function DrawCircleV(center: Vector2Value, radius: number, color: ColorValue): void;
+/** Draw triangle with interpolated colors, counter-clockwise vertex/color order */
+export declare function DrawTriangleGradient(v1: Vector2Value, v2: Vector2Value, v3: Vector2Value, c1: ColorValue, c2: ColorValue, c3: ColorValue): void;
 
-/** Draw a gradient-filled circle */
-export declare function DrawCircleGradient(center: Vector2Value, radius: number, inner: ColorValue, outer: ColorValue): void;
+/** Draw triangle outline, counter-clockwise vertex order */
+export declare function DrawTriangleLines(v1: Vector2Value, v2: Vector2Value, v3: Vector2Value, color: ColorValue): void;
 
-/** Draw a piece of a circle */
-export declare function DrawCircleSector(center: Vector2Value, radius: number, startAngle: number, endAngle: number, segments: number, color: ColorValue): void;
+/** Draw triangle outline with line thickness, counter-clockwise vertex order */
+export declare function DrawTriangleLinesEx(v1: Vector2Value, v2: Vector2Value, v3: Vector2Value, thick: number, color: ColorValue): void;
 
-/** Draw circle sector outline */
-export declare function DrawCircleSectorLines(center: Vector2Value, radius: number, startAngle: number, endAngle: number, segments: number, color: ColorValue): void;
+/** Draw a triangle fan defined by points (first vertex is the center) */
+export declare function DrawTriangleFan(points: FFIPointerInput, pointCount: number, color: ColorValue): void;
 
-/** Draw circle outline */
-export declare function DrawCircleLines(centerX: number, centerY: number, radius: number, color: ColorValue): void;
-
-/** Draw circle outline (Vector version) */
-export declare function DrawCircleLinesV(center: Vector2Value, radius: number, color: ColorValue): void;
-
-/** Draw ellipse */
-export declare function DrawEllipse(centerX: number, centerY: number, radiusH: number, radiusV: number, color: ColorValue): void;
-
-/** Draw ellipse (Vector version) */
-export declare function DrawEllipseV(center: Vector2Value, radiusH: number, radiusV: number, color: ColorValue): void;
-
-/** Draw ellipse outline */
-export declare function DrawEllipseLines(centerX: number, centerY: number, radiusH: number, radiusV: number, color: ColorValue): void;
-
-/** Draw ellipse outline (Vector version) */
-export declare function DrawEllipseLinesV(center: Vector2Value, radiusH: number, radiusV: number, color: ColorValue): void;
-
-/** Draw ring */
-export declare function DrawRing(center: Vector2Value, innerRadius: number, outerRadius: number, startAngle: number, endAngle: number, segments: number, color: ColorValue): void;
-
-/** Draw ring outline */
-export declare function DrawRingLines(center: Vector2Value, innerRadius: number, outerRadius: number, startAngle: number, endAngle: number, segments: number, color: ColorValue): void;
+/** Draw a triangle strip defined by points */
+export declare function DrawTriangleStrip(points: FFIPointerInput, pointCount: number, color: ColorValue): void;
 
 /** Draw a color-filled rectangle */
 export declare function DrawRectangle(posX: number, posY: number, width: number, height: number, color: ColorValue): void;
@@ -1924,14 +1912,14 @@ export declare function DrawRectangleGradientV(posX: number, posY: number, width
 /** Draw a horizontal-gradient-filled rectangle */
 export declare function DrawRectangleGradientH(posX: number, posY: number, width: number, height: number, left: ColorValue, right: ColorValue): void;
 
-/** Draw a gradient-filled rectangle with custom vertex colors */
-export declare function DrawRectangleGradientEx(rec: RectangleValue, topLeft: ColorValue, bottomLeft: ColorValue, bottomRight: ColorValue, topRight: ColorValue): void;
+/** Draw a gradient-filled rectangle with custom vertex colors, counter-clockwise color order */
+export declare function DrawRectangleGradientEx(rec: RectangleValue, col1: ColorValue, col2: ColorValue, col3: ColorValue, col4: ColorValue): void;
 
 /** Draw rectangle outline */
 export declare function DrawRectangleLines(posX: number, posY: number, width: number, height: number, color: ColorValue): void;
 
-/** Draw rectangle outline with extended parameters */
-export declare function DrawRectangleLinesEx(rec: RectangleValue, lineThick: number, color: ColorValue): void;
+/** Draw rectangle outline with line thickness */
+export declare function DrawRectangleLinesEx(rec: RectangleValue, thick: number, color: ColorValue): void;
 
 /** Draw rectangle with rounded edges */
 export declare function DrawRectangleRounded(rec: RectangleValue, roundness: number, segments: number, color: ColorValue): void;
@@ -1939,29 +1927,68 @@ export declare function DrawRectangleRounded(rec: RectangleValue, roundness: num
 /** Draw rectangle lines with rounded edges */
 export declare function DrawRectangleRoundedLines(rec: RectangleValue, roundness: number, segments: number, color: ColorValue): void;
 
-/** Draw rectangle with rounded edges outline */
-export declare function DrawRectangleRoundedLinesEx(rec: RectangleValue, roundness: number, segments: number, lineThick: number, color: ColorValue): void;
+/** Draw rectangle lines with rounded edges outline and line thickness */
+export declare function DrawRectangleRoundedLinesEx(rec: RectangleValue, roundness: number, segments: number, thick: number, color: ColorValue): void;
 
-/** Draw a color-filled triangle (vertex in counter-clockwise order!) */
-export declare function DrawTriangle(v1: Vector2Value, v2: Vector2Value, v3: Vector2Value, color: ColorValue): void;
-
-/** Draw triangle outline (vertex in counter-clockwise order!) */
-export declare function DrawTriangleLines(v1: Vector2Value, v2: Vector2Value, v3: Vector2Value, color: ColorValue): void;
-
-/** Draw a triangle fan defined by points (first vertex is the center) */
-export declare function DrawTriangleFan(points: FFIPointerInput, pointCount: number, color: ColorValue): void;
-
-/** Draw a triangle strip defined by points */
-export declare function DrawTriangleStrip(points: FFIPointerInput, pointCount: number, color: ColorValue): void;
-
-/** Draw a regular polygon (Vector version) */
+/** Draw a polygon of n sides */
 export declare function DrawPoly(center: Vector2Value, sides: number, radius: number, rotation: number, color: ColorValue): void;
 
 /** Draw a polygon outline of n sides */
 export declare function DrawPolyLines(center: Vector2Value, sides: number, radius: number, rotation: number, color: ColorValue): void;
 
-/** Draw a polygon outline of n sides with extended parameters */
-export declare function DrawPolyLinesEx(center: Vector2Value, sides: number, radius: number, rotation: number, lineThick: number, color: ColorValue): void;
+/** Draw a polygon outline of n sides with line thickness */
+export declare function DrawPolyLinesEx(center: Vector2Value, sides: number, radius: number, rotation: number, thick: number, color: ColorValue): void;
+
+/** Draw a color-filled circle */
+export declare function DrawCircle(centerX: number, centerY: number, radius: number, color: ColorValue): void;
+
+/** Draw a color-filled circle (Vector version) */
+export declare function DrawCircleV(center: Vector2Value, radius: number, color: ColorValue): void;
+
+/** Draw a gradient-filled circle */
+export declare function DrawCircleGradient(center: Vector2Value, radius: number, inner: ColorValue, outer: ColorValue): void;
+
+/** Draw a piece of a circle */
+export declare function DrawCircleSector(center: Vector2Value, radius: number, startAngle: number, endAngle: number, segments: number, color: ColorValue): void;
+
+/** Draw circle sector outline */
+export declare function DrawCircleSectorLines(center: Vector2Value, radius: number, startAngle: number, endAngle: number, segments: number, color: ColorValue): void;
+
+/** Draw circle sector outline with thickness */
+export declare function DrawCircleSectorLinesEx(center: Vector2Value, radius: number, startAngle: number, endAngle: number, segments: number, thick: number, color: ColorValue): void;
+
+/** Draw circle outline */
+export declare function DrawCircleLines(centerX: number, centerY: number, radius: number, color: ColorValue): void;
+
+/** Draw circle outline (Vector version) */
+export declare function DrawCircleLinesV(center: Vector2Value, radius: number, color: ColorValue): void;
+
+/** Draw circle outline with line thickness */
+export declare function DrawCircleLinesEx(center: Vector2Value, radius: number, thick: number, color: ColorValue): void;
+
+/** Draw ellipse */
+export declare function DrawEllipse(centerX: number, centerY: number, radiusH: number, radiusV: number, color: ColorValue): void;
+
+/** Draw ellipse (Vector version) */
+export declare function DrawEllipseV(center: Vector2Value, radiusH: number, radiusV: number, color: ColorValue): void;
+
+/** Draw ellipse outline */
+export declare function DrawEllipseLines(centerX: number, centerY: number, radiusH: number, radiusV: number, color: ColorValue): void;
+
+/** Draw ellipse outline (Vector version) */
+export declare function DrawEllipseLinesV(center: Vector2Value, radiusH: number, radiusV: number, color: ColorValue): void;
+
+/** Draw ellipse outline with line thickness */
+export declare function DrawEllipseLinesEx(center: Vector2Value, radiusH: number, radiusV: number, thick: number, color: ColorValue): void;
+
+/** Draw ring */
+export declare function DrawRing(center: Vector2Value, innerRadius: number, outerRadius: number, startAngle: number, endAngle: number, segments: number, color: ColorValue): void;
+
+/** Draw ring outline */
+export declare function DrawRingLines(center: Vector2Value, innerRadius: number, outerRadius: number, startAngle: number, endAngle: number, segments: number, color: ColorValue): void;
+
+/** Draw ring outline with line thickness */
+export declare function DrawRingLinesEx(center: Vector2Value, innerRadius: number, outerRadius: number, startAngle: number, endAngle: number, segments: number, thick: number, color: ColorValue): void;
 
 /** Draw spline: Linear, minimum 2 points */
 export declare function DrawSplineLinear(points: FFIPointerInput, pointCount: number, thick: number, color: ColorValue): void;
@@ -2003,7 +2030,7 @@ export declare function GetSplinePointBasis(p1: Vector2Value, p2: Vector2Value, 
 export declare function GetSplinePointCatmullRom(p1: Vector2Value, p2: Vector2Value, p3: Vector2Value, p4: Vector2Value, t: number): Vector2Value;
 
 /** Get (evaluate) spline point: Quadratic Bezier */
-export declare function GetSplinePointBezierQuad(p1: Vector2Value, c2: Vector2Value, p3: Vector2Value, t: number): Vector2Value;
+export declare function GetSplinePointBezierQuadratic(p1: Vector2Value, c2: Vector2Value, p3: Vector2Value, t: number): Vector2Value;
 
 /** Get (evaluate) spline point: Cubic Bezier */
 export declare function GetSplinePointBezierCubic(p1: Vector2Value, c2: Vector2Value, c3: Vector2Value, p4: Vector2Value, t: number): Vector2Value;
@@ -2017,7 +2044,7 @@ export declare function CheckCollisionCircles(center1: Vector2Value, radius1: nu
 /** Check collision between circle and rectangle */
 export declare function CheckCollisionCircleRec(center: Vector2Value, radius: number, rec: RectangleValue): boolean;
 
-/** Check if circle collides with a line created betweeen two points [p1] and [p2] */
+/** Check if circle collides with a line created between two points [p1] and [p2] */
 export declare function CheckCollisionCircleLine(center: Vector2Value, radius: number, p1: Vector2Value, p2: Vector2Value): boolean;
 
 /** Check if point is inside rectangle */
@@ -2059,7 +2086,7 @@ export declare function LoadImageFromMemory(fileType: string, fileData: FFIPoint
 /** Load image from GPU texture data */
 export declare function LoadImageFromTexture(texture: Texture2DValue): ImageValue;
 
-/** Load image from screen buffer and (screenshot) */
+/** Load image from screen buffer (screenshot) */
 export declare function LoadImageFromScreen(): ImageValue;
 
 /** Check if an image is valid (data and parameters) */
@@ -2212,7 +2239,7 @@ export declare function GetImageAlphaBorder(image: ImageValue, threshold: number
 /** Get image pixel color at (x, y) position */
 export declare function GetImageColor(image: ImageValue, x: number, y: number): ColorValue;
 
-/** Clear image background with given color */
+/** Clear image background with provided color */
 export declare function ImageClearBackground(dst: FFIPointerInput, color: ColorValue): void;
 
 /** Draw pixel within an image */
@@ -2230,6 +2257,45 @@ export declare function ImageDrawLineV(dst: FFIPointerInput, start: Vector2Value
 /** Draw a line defining thickness within an image */
 export declare function ImageDrawLineEx(dst: FFIPointerInput, start: Vector2Value, end: Vector2Value, thick: number, color: ColorValue): void;
 
+/** Draw a lines sequence within an image */
+export declare function ImageDrawLineStrip(dst: FFIPointerInput, points: FFIPointerInput, pointCount: number, color: ColorValue): void;
+
+/** Draw triangle within an image */
+export declare function ImageDrawTriangle(dst: FFIPointerInput, v1: Vector2Value, v2: Vector2Value, v3: Vector2Value, color: ColorValue): void;
+
+/** Draw triangle with interpolated colors within an image */
+export declare function ImageDrawTriangleGradient(dst: FFIPointerInput, v1: Vector2Value, v2: Vector2Value, v3: Vector2Value, c1: ColorValue, c2: ColorValue, c3: ColorValue): void;
+
+/** Draw triangle outline within an image */
+export declare function ImageDrawTriangleLines(dst: FFIPointerInput, v1: Vector2Value, v2: Vector2Value, v3: Vector2Value, color: ColorValue): void;
+
+/** Draw a triangle fan defined by points within an image (first vertex is the center) */
+export declare function ImageDrawTriangleFan(dst: FFIPointerInput, points: FFIPointerInput, pointCount: number, color: ColorValue): void;
+
+/** Draw a triangle strip defined by points within an image */
+export declare function ImageDrawTriangleStrip(dst: FFIPointerInput, points: FFIPointerInput, pointCount: number, color: ColorValue): void;
+
+/** Draw rectangle within an image */
+export declare function ImageDrawRectangle(dst: FFIPointerInput, posX: number, posY: number, width: number, height: number, color: ColorValue): void;
+
+/** Draw rectangle within an image (Vector version) */
+export declare function ImageDrawRectangleV(dst: FFIPointerInput, position: Vector2Value, size: Vector2Value, color: ColorValue): void;
+
+/** Draw rectangle within an image */
+export declare function ImageDrawRectangleRec(dst: FFIPointerInput, rec: RectangleValue, color: ColorValue): void;
+
+/** Draw a color-filled rectangle with pro parameters within and image */
+export declare function ImageDrawRectanglePro(dst: FFIPointerInput, rec: RectangleValue, origin: Vector2Value, rotation: number, color: ColorValue): void;
+
+/** Draw rectangle lines within an image */
+export declare function ImageDrawRectangleLines(dst: FFIPointerInput, posX: number, posY: number, width: number, height: number, color: ColorValue): void;
+
+/** Draw rectangle lines within an image with line thickness */
+export declare function ImageDrawRectangleLinesEx(dst: FFIPointerInput, rec: RectangleValue, thick: number, color: ColorValue): void;
+
+/** Draw rectangle with gradient colors within an image, counter-clockwise color order */
+export declare function ImageDrawRectangleGradientEx(dst: FFIPointerInput, rec: RectangleValue, col1: ColorValue, col2: ColorValue, col3: ColorValue, col4: ColorValue): void;
+
 /** Draw a filled circle within an image */
 export declare function ImageDrawCircle(dst: FFIPointerInput, centerX: number, centerY: number, radius: number, color: ColorValue): void;
 
@@ -2242,41 +2308,29 @@ export declare function ImageDrawCircleLines(dst: FFIPointerInput, centerX: numb
 /** Draw circle outline within an image (Vector version) */
 export declare function ImageDrawCircleLinesV(dst: FFIPointerInput, center: Vector2Value, radius: number, color: ColorValue): void;
 
-/** Draw rectangle within an image */
-export declare function ImageDrawRectangle(dst: FFIPointerInput, posX: number, posY: number, width: number, height: number, color: ColorValue): void;
+/** Draw a gradient-filled circle within an image */
+export declare function ImageDrawCircleGradient(dst: FFIPointerInput, center: Vector2Value, radius: number, inner: ColorValue, outer: ColorValue): void;
 
-/** Draw rectangle within an image (Vector version) */
-export declare function ImageDrawRectangleV(dst: FFIPointerInput, position: Vector2Value, size: Vector2Value, color: ColorValue): void;
+/** Draw an image within an image */
+export declare function ImageDrawImage(dst: FFIPointerInput, src: ImageValue, posX: number, posY: number, tint: ColorValue): void;
 
-/** Draw rectangle within an image */
-export declare function ImageDrawRectangleRec(dst: FFIPointerInput, rec: RectangleValue, color: ColorValue): void;
+/** Draw an image with scaling and rotation within an image */
+export declare function ImageDrawImageEx(dst: FFIPointerInput, src: ImageValue, position: Vector2Value, rotation: number, scale: number, tint: ColorValue): void;
 
-/** Draw rectangle lines within an image */
-export declare function ImageDrawRectangleLines(dst: FFIPointerInput, rec: RectangleValue, thick: number, color: ColorValue): void;
+/** Draw a part of an image defined by a rectangle within an image */
+export declare function ImageDrawImageRec(dst: FFIPointerInput, src: ImageValue, srcRec: RectangleValue, position: Vector2Value, tint: ColorValue): void;
 
-/** Draw triangle within an image */
-export declare function ImageDrawTriangle(dst: FFIPointerInput, v1: Vector2Value, v2: Vector2Value, v3: Vector2Value, color: ColorValue): void;
-
-/** Draw triangle with interpolated colors within an image */
-export declare function ImageDrawTriangleEx(dst: FFIPointerInput, v1: Vector2Value, v2: Vector2Value, v3: Vector2Value, c1: ColorValue, c2: ColorValue, c3: ColorValue): void;
-
-/** Draw triangle outline within an image */
-export declare function ImageDrawTriangleLines(dst: FFIPointerInput, v1: Vector2Value, v2: Vector2Value, v3: Vector2Value, color: ColorValue): void;
-
-/** Draw a triangle fan defined by points within an image (first vertex is the center) */
-export declare function ImageDrawTriangleFan(dst: FFIPointerInput, points: FFIPointerInput, pointCount: number, color: ColorValue): void;
-
-/** Draw a triangle strip defined by points within an image */
-export declare function ImageDrawTriangleStrip(dst: FFIPointerInput, points: FFIPointerInput, pointCount: number, color: ColorValue): void;
-
-/** Draw a source image within a destination image (tint applied to source) */
-export declare function ImageDraw(dst: FFIPointerInput, src: ImageValue, srcRec: RectangleValue, dstRec: RectangleValue, tint: ColorValue): void;
+/** Draw a part of an image defined by a rectangle into destination rectangle, with scaling and rotation, within an image */
+export declare function ImageDrawImagePro(dst: FFIPointerInput, src: ImageValue, srcRec: RectangleValue, dstRec: RectangleValue, origin: Vector2Value, rotation: number, tint: ColorValue): void;
 
 /** Draw text (using default font) within an image (destination) */
 export declare function ImageDrawText(dst: FFIPointerInput, text: string, posX: number, posY: number, fontSize: number, color: ColorValue): void;
 
 /** Draw text (custom sprite font) within an image (destination) */
 export declare function ImageDrawTextEx(dst: FFIPointerInput, font: FontValue, text: string, position: Vector2Value, fontSize: number, spacing: number, tint: ColorValue): void;
+
+/** Draw text using Font and pro parameters (rotation) */
+export declare function ImageDrawTextPro(dst: FFIPointerInput, font: FontValue, text: string, position: Vector2Value, origin: Vector2Value, rotation: number, fontSize: number, spacing: number, tint: ColorValue): void;
 
 /** Load texture from file into GPU memory (VRAM) */
 export declare function LoadTexture(fileName: string): Texture2DValue;
@@ -2290,13 +2344,16 @@ export declare function LoadTextureCubemap(image: ImageValue, layout: number): T
 /** Load texture for rendering (framebuffer) */
 export declare function LoadRenderTexture(width: number, height: number): RenderTexture2DValue;
 
-/** Check if a texture is valid (loaded in GPU) */
+/** Load texture for rendering (framebuffer), with specific format */
+export declare function LoadRenderTextureEx(width: number, height: number, format: number): RenderTexture2DValue;
+
+/** Check if texture is valid (loaded in GPU) */
 export declare function IsTextureValid(texture: Texture2DValue): boolean;
 
 /** Unload texture from GPU memory (VRAM) */
 export declare function UnloadTexture(texture: Texture2DValue): void;
 
-/** Check if a render texture is valid (loaded in GPU) */
+/** Check if render texture is valid (loaded in GPU) */
 export declare function IsRenderTextureValid(target: RenderTexture2DValue): boolean;
 
 /** Unload render texture from GPU memory (VRAM) */
@@ -2323,17 +2380,17 @@ export declare function DrawTexture(texture: Texture2DValue, posX: number, posY:
 /** Draw a Texture2D with position defined as Vector2 */
 export declare function DrawTextureV(texture: Texture2DValue, position: Vector2Value, tint: ColorValue): void;
 
-/** Draw a Texture2D with extended parameters */
+/** Draw a Texture2D with rotation and scale */
 export declare function DrawTextureEx(texture: Texture2DValue, position: Vector2Value, rotation: number, scale: number, tint: ColorValue): void;
 
 /** Draw a part of a texture defined by a rectangle */
-export declare function DrawTextureRec(texture: Texture2DValue, source: RectangleValue, position: Vector2Value, tint: ColorValue): void;
+export declare function DrawTextureRec(texture: Texture2DValue, rec: RectangleValue, position: Vector2Value, tint: ColorValue): void;
 
-/** Draw a part of a texture defined by a rectangle with 'pro' parameters */
-export declare function DrawTexturePro(texture: Texture2DValue, source: RectangleValue, dest: RectangleValue, origin: Vector2Value, rotation: number, tint: ColorValue): void;
+/** Draw a part of a texture defined by a source rectangle to destination rectangle, with scaling and rotation */
+export declare function DrawTexturePro(texture: Texture2DValue, srcrec: RectangleValue, dstrec: RectangleValue, origin: Vector2Value, rotation: number, tint: ColorValue): void;
 
-/** Draws a texture (or part of it) that stretches or shrinks nicely */
-export declare function DrawTextureNPatch(texture: Texture2DValue, nPatchInfo: NPatchInfoValue, dest: RectangleValue, origin: Vector2Value, rotation: number, tint: ColorValue): void;
+/** Draw a texture (or part of it) that stretches or shrinks nicely */
+export declare function DrawTextureNPatch(texture: Texture2DValue, nPatchInfo: NPatchInfoValue, dstrec: RectangleValue, origin: Vector2Value, rotation: number, tint: ColorValue): void;
 
 /** Check if two colors are equal */
 export declare function ColorIsEqual(col1: ColorValue, col2: ColorValue): boolean;
@@ -2392,7 +2449,7 @@ export declare function GetFontDefault(): FontValue;
 /** Load font from file into GPU memory (VRAM) */
 export declare function LoadFont(fileName: string): FontValue;
 
-/** Load font from file with extended parameters, use NULL for codepoints and 0 for codepointCount to load the default character set, font size is provided in pixels height */
+/** Load font from file with defined codepoints and generation size, use NULL for codepoints and 0 for codepointCount to load the default character set, font size is provided in pixels height */
 export declare function LoadFontEx(fileName: string, fontSize: number, codepoints: FFIPointerInput, codepointCount: number): FontValue;
 
 /** Load font from Image (XNA style) */
@@ -2401,7 +2458,7 @@ export declare function LoadFontFromImage(image: ImageValue, key: ColorValue, fi
 /** Load font from memory buffer, fileType refers to extension: i.e. '.ttf' */
 export declare function LoadFontFromMemory(fileType: string, fileData: FFIPointerInput, dataSize: number, fontSize: number, codepoints: FFIPointerInput, codepointCount: number): FontValue;
 
-/** Check if a font is valid (font data loaded, WARNING: GPU texture not checked) */
+/** Check if font is valid (font data loaded, WARNING: GPU texture not checked) */
 export declare function IsFontValid(font: FontValue): boolean;
 
 /** Load font data for further use */
@@ -2434,7 +2491,7 @@ export declare function DrawTextPro(font: FontValue, text: string, position: Vec
 /** Draw one character (codepoint) */
 export declare function DrawTextCodepoint(font: FontValue, codepoint: number, position: Vector2Value, fontSize: number, tint: ColorValue): void;
 
-/** Draw multiple character (codepoint) */
+/** Draw multiple characters (codepoint) */
 export declare function DrawTextCodepoints(font: FontValue, codepoints: FFIPointerInput, codepointCount: number, position: Vector2Value, fontSize: number, spacing: number, tint: ColorValue): void;
 
 /** Set vertical line spacing when drawing with line-breaks */
@@ -2494,7 +2551,7 @@ export declare function UnloadTextLines(text: FFIPointerInput, lineCount: number
 /** Copy one string to another, returns bytes copied */
 export declare function TextCopy(dst: FFIPointerInput, src: string): number;
 
-/** Check if two text string are equal */
+/** Check if two text strings are equal */
 export declare function TextIsEqual(text1: string, text2: string): boolean;
 
 /** Get text length, checks for '\0' ending */
@@ -2572,7 +2629,7 @@ export declare function DrawPoint3D(position: Vector3Value, color: ColorValue): 
 /** Draw a circle in 3D world space */
 export declare function DrawCircle3D(center: Vector3Value, radius: number, rotationAxis: Vector3Value, rotationAngle: number, color: ColorValue): void;
 
-/** Draw a color-filled triangle (vertex in counter-clockwise order!) */
+/** Draw a color-filled triangle, counter-clockwise vertex order */
 export declare function DrawTriangle3D(v1: Vector3Value, v2: Vector3Value, v3: Vector3Value, color: ColorValue): void;
 
 /** Draw a triangle strip defined by points */
@@ -2593,29 +2650,29 @@ export declare function DrawCubeWiresV(position: Vector3Value, size: Vector3Valu
 /** Draw sphere */
 export declare function DrawSphere(centerPos: Vector3Value, radius: number, color: ColorValue): void;
 
-/** Draw sphere with extended parameters */
+/** Draw sphere with defined rings and slices */
 export declare function DrawSphereEx(centerPos: Vector3Value, radius: number, rings: number, slices: number, color: ColorValue): void;
 
 /** Draw sphere wires */
 export declare function DrawSphereWires(centerPos: Vector3Value, radius: number, rings: number, slices: number, color: ColorValue): void;
 
 /** Draw a cylinder/cone */
-export declare function DrawCylinder(position: Vector3Value, radiusTop: number, radiusBottom: number, height: number, slices: number, color: ColorValue): void;
+export declare function DrawCylinder(position: Vector3Value, radiusTop: number, radiusBottom: number, height: number, sides: number, color: ColorValue): void;
 
 /** Draw a cylinder with base at startPos and top at endPos */
 export declare function DrawCylinderEx(startPos: Vector3Value, endPos: Vector3Value, startRadius: number, endRadius: number, sides: number, color: ColorValue): void;
 
 /** Draw a cylinder/cone wires */
-export declare function DrawCylinderWires(position: Vector3Value, radiusTop: number, radiusBottom: number, height: number, slices: number, color: ColorValue): void;
+export declare function DrawCylinderWires(position: Vector3Value, radiusTop: number, radiusBottom: number, height: number, sides: number, color: ColorValue): void;
 
 /** Draw a cylinder wires with base at startPos and top at endPos */
 export declare function DrawCylinderWiresEx(startPos: Vector3Value, endPos: Vector3Value, startRadius: number, endRadius: number, sides: number, color: ColorValue): void;
 
 /** Draw a capsule with the center of its sphere caps at startPos and endPos */
-export declare function DrawCapsule(startPos: Vector3Value, endPos: Vector3Value, radius: number, slices: number, rings: number, color: ColorValue): void;
+export declare function DrawCapsule(startPos: Vector3Value, endPos: Vector3Value, radius: number, rings: number, slices: number, color: ColorValue): void;
 
 /** Draw capsule wireframe with the center of its sphere caps at startPos and endPos */
-export declare function DrawCapsuleWires(startPos: Vector3Value, endPos: Vector3Value, radius: number, slices: number, rings: number, color: ColorValue): void;
+export declare function DrawCapsuleWires(startPos: Vector3Value, endPos: Vector3Value, radius: number, rings: number, slices: number, color: ColorValue): void;
 
 /** Draw a plane XZ */
 export declare function DrawPlane(centerPos: Vector3Value, size: Vector2Value, color: ColorValue): void;
@@ -2632,7 +2689,7 @@ export declare function LoadModel(fileName: string): ModelValue;
 /** Load model from generated mesh (default material) */
 export declare function LoadModelFromMesh(mesh: MeshValue): ModelValue;
 
-/** Check if a model is valid (loaded in GPU, VAO/VBOs) */
+/** Check if model is valid (loaded in GPU, VAO/VBOs) */
 export declare function IsModelValid(model: ModelValue): boolean;
 
 /** Unload model (including meshes) from memory (RAM and/or VRAM) */
@@ -2644,13 +2701,13 @@ export declare function GetModelBoundingBox(model: ModelValue): BoundingBoxValue
 /** Draw a model (with texture if set) */
 export declare function DrawModel(model: ModelValue, position: Vector3Value, scale: number, tint: ColorValue): void;
 
-/** Draw a model with extended parameters */
+/** Draw a model with custom transform */
 export declare function DrawModelEx(model: ModelValue, position: Vector3Value, rotationAxis: Vector3Value, rotationAngle: number, scale: Vector3Value, tint: ColorValue): void;
 
 /** Draw a model wires (with texture if set) */
 export declare function DrawModelWires(model: ModelValue, position: Vector3Value, scale: number, tint: ColorValue): void;
 
-/** Draw a model wires (with texture if set) with extended parameters */
+/** Draw a model wires with custom transform */
 export declare function DrawModelWiresEx(model: ModelValue, position: Vector3Value, rotationAxis: Vector3Value, rotationAngle: number, scale: Vector3Value, tint: ColorValue): void;
 
 /** Draw bounding box (wires) */
@@ -2659,11 +2716,11 @@ export declare function DrawBoundingBox(box: BoundingBoxValue, color: ColorValue
 /** Draw a billboard texture */
 export declare function DrawBillboard(camera: CameraValue, texture: Texture2DValue, position: Vector3Value, scale: number, tint: ColorValue): void;
 
-/** Draw a billboard texture defined by source */
-export declare function DrawBillboardRec(camera: CameraValue, texture: Texture2DValue, source: RectangleValue, position: Vector3Value, size: Vector2Value, tint: ColorValue): void;
+/** Draw a billboard texture defined by rectangle */
+export declare function DrawBillboardRec(camera: CameraValue, texture: Texture2DValue, rec: RectangleValue, position: Vector3Value, size: Vector2Value, tint: ColorValue): void;
 
-/** Draw a billboard texture defined by source and rotation */
-export declare function DrawBillboardPro(camera: CameraValue, texture: Texture2DValue, source: RectangleValue, position: Vector3Value, up: Vector3Value, size: Vector2Value, origin: Vector2Value, rotation: number, tint: ColorValue): void;
+/** Draw a billboard texture defined by source rectangle with scaling and rotation */
+export declare function DrawBillboardPro(camera: CameraValue, texture: Texture2DValue, rec: RectangleValue, position: Vector3Value, up: Vector3Value, size: Vector2Value, origin: Vector2Value, rotation: number, tint: ColorValue): void;
 
 /** Upload mesh vertex data in GPU and provide VAO/VBO ids */
 export declare function UploadMesh(mesh: FFIPointerInput, dynamic: boolean): void;
@@ -2731,7 +2788,7 @@ export declare function LoadMaterials(fileName: string, materialCount: FFIPointe
 /** Load default material (Supports: DIFFUSE, SPECULAR, NORMAL maps) */
 export declare function LoadMaterialDefault(): MaterialValue;
 
-/** Check if a material is valid (shader assigned, map textures loaded in GPU) */
+/** Check if material is valid (shader assigned, map textures loaded in GPU) */
 export declare function IsMaterialValid(material: MaterialValue): boolean;
 
 /** Unload material from GPU memory (VRAM) */
@@ -2803,7 +2860,7 @@ export declare function LoadWave(fileName: string): WaveValue;
 /** Load wave from memory buffer, fileType refers to extension: i.e. '.wav' */
 export declare function LoadWaveFromMemory(fileType: string, fileData: FFIPointerInput, dataSize: number): WaveValue;
 
-/** Checks if wave data is valid (data loaded and parameters) */
+/** Check if wave data is valid (data loaded and parameters) */
 export declare function IsWaveValid(wave: WaveValue): boolean;
 
 /** Load sound from file */
@@ -2812,14 +2869,14 @@ export declare function LoadSound(fileName: string): SoundValue;
 /** Load sound from wave data */
 export declare function LoadSoundFromWave(wave: WaveValue): SoundValue;
 
-/** Create a new sound that shares the same sample data as the source sound, does not own the sound data */
+/** Load sound alias, new sound that shares the same sample data as the source sound, does not own the sound data */
 export declare function LoadSoundAlias(source: SoundValue): SoundValue;
 
-/** Checks if a sound is valid (data loaded and buffers initialized) */
+/** Check if sound is valid (data loaded and buffers initialized) */
 export declare function IsSoundValid(sound: SoundValue): boolean;
 
 /** Update sound buffer with new data (default data format: 32 bit float, stereo) */
-export declare function UpdateSound(sound: SoundValue, data: FFIPointerInput, sampleCount: number): void;
+export declare function UpdateSound(sound: SoundValue, data: FFIPointerInput, frameCount: number): void;
 
 /** Unload wave data */
 export declare function UnloadWave(wave: WaveValue): void;
@@ -2827,7 +2884,7 @@ export declare function UnloadWave(wave: WaveValue): void;
 /** Unload sound */
 export declare function UnloadSound(sound: SoundValue): void;
 
-/** Unload a sound alias (does not deallocate sample data) */
+/** Unload sound alias (does not deallocate sample data) */
 export declare function UnloadSoundAlias(alias: SoundValue): void;
 
 /** Export wave data to file, returns true on success */
@@ -2848,7 +2905,7 @@ export declare function PauseSound(sound: SoundValue): void;
 /** Resume a paused sound */
 export declare function ResumeSound(sound: SoundValue): void;
 
-/** Check if a sound is currently playing */
+/** Check if sound is currently playing */
 export declare function IsSoundPlaying(sound: SoundValue): boolean;
 
 /** Set volume for a sound (1.0 is max level) */
@@ -2881,7 +2938,7 @@ export declare function LoadMusicStream(fileName: string): MusicValue;
 /** Load music stream from data */
 export declare function LoadMusicStreamFromMemory(fileType: string, data: FFIPointerInput, dataSize: number): MusicValue;
 
-/** Checks if a music stream is valid (context and buffers initialized) */
+/** Check if music stream is valid (context and buffers initialized) */
 export declare function IsMusicValid(music: MusicValue): boolean;
 
 /** Unload music stream */
@@ -2893,7 +2950,7 @@ export declare function PlayMusicStream(music: MusicValue): void;
 /** Check if music is playing */
 export declare function IsMusicStreamPlaying(music: MusicValue): boolean;
 
-/** Updates buffers for music streaming */
+/** Update buffers for music streaming */
 export declare function UpdateMusicStream(music: MusicValue): void;
 
 /** Stop music playing */
@@ -2911,10 +2968,10 @@ export declare function SeekMusicStream(music: MusicValue, position: number): vo
 /** Set volume for music (1.0 is max level) */
 export declare function SetMusicVolume(music: MusicValue, volume: number): void;
 
-/** Set pitch for a music (1.0 is base level) */
+/** Set pitch for music (1.0 is base level) */
 export declare function SetMusicPitch(music: MusicValue, pitch: number): void;
 
-/** Set pan for a music (-1.0 left, 0.0 center, 1.0 right) */
+/** Set pan for music (-1.0 left, 0.0 center, 1.0 right) */
 export declare function SetMusicPan(music: MusicValue, pan: number): void;
 
 /** Get music time length (in seconds) */
@@ -2926,7 +2983,7 @@ export declare function GetMusicTimePlayed(music: MusicValue): number;
 /** Load audio stream (to stream raw audio pcm data) */
 export declare function LoadAudioStream(sampleRate: number, sampleSize: number, channels: number): AudioStreamValue;
 
-/** Checks if an audio stream is valid (buffers initialized) */
+/** Check if an audio stream is valid (buffers initialized) */
 export declare function IsAudioStreamValid(stream: AudioStreamValue): boolean;
 
 /** Unload audio stream and free memory */
@@ -2959,7 +3016,7 @@ export declare function SetAudioStreamVolume(stream: AudioStreamValue, volume: n
 /** Set pitch for audio stream (1.0 is base level) */
 export declare function SetAudioStreamPitch(stream: AudioStreamValue, pitch: number): void;
 
-/** Set pan for audio stream (-1.0 to 1.0 range, 0.0 is centered) */
+/** Set pan for audio stream (-1.0 left, 0.0 center, 1.0 right) */
 export declare function SetAudioStreamPan(stream: AudioStreamValue, pan: number): void;
 
 /** Default size for new audio streams */
@@ -2987,5 +3044,3 @@ export declare const MATERIAL_MAP_DIFFUSE: typeof MATERIAL_MAP_ALBEDO;
 export declare const MATERIAL_MAP_SPECULAR: typeof MATERIAL_MAP_METALNESS;
 export declare const SHADER_LOC_MAP_DIFFUSE: typeof SHADER_LOC_MAP_ALBEDO;
 export declare const SHADER_LOC_MAP_SPECULAR: typeof SHADER_LOC_MAP_METALNESS;
-/** Compatibility hack for previous raylib versions */
-export declare const GetMouseRay: typeof GetScreenToWorldRay;

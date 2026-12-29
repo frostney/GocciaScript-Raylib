@@ -1,4 +1,4 @@
-// Generated ABI probe for raylib 6.0 bindings.
+// Generated ABI probe for raylib 6.2 bindings.
 import {
   Vector2,
   Vector3,
@@ -255,7 +255,7 @@ console.log("STRUCT\tBoneInfo\t" + BoneInfo.size + "\t" + BoneInfo.alignment);
 console.log("FIELD\tBoneInfo\tname\t" + fieldOffset(BoneInfo, "name", "aggregate"));
 console.log("FIELD\tBoneInfo\tparent\t" + fieldOffset(BoneInfo, "parent", "i32"));
 console.log("STRUCT\tModelSkeleton\t" + ModelSkeleton.size + "\t" + ModelSkeleton.alignment);
-console.log("FIELD\tModelSkeleton\tboneCount\t" + fieldOffset(ModelSkeleton, "boneCount", "i32"));
+console.log("FIELD\tModelSkeleton\tboneCount\t" + fieldOffset(ModelSkeleton, "boneCount", "u32"));
 console.log("FIELD\tModelSkeleton\tbones\t" + fieldOffset(ModelSkeleton, "bones", "pointer"));
 console.log("FIELD\tModelSkeleton\tbindPose\t" + fieldOffset(ModelSkeleton, "bindPose", "pointer"));
 console.log("STRUCT\tModel\t" + Model.size + "\t" + Model.alignment);
@@ -270,7 +270,7 @@ console.log("FIELD\tModel\tcurrentPose\t" + fieldOffset(Model, "currentPose", "p
 console.log("FIELD\tModel\tboneMatrices\t" + fieldOffset(Model, "boneMatrices", "pointer"));
 console.log("STRUCT\tModelAnimation\t" + ModelAnimation.size + "\t" + ModelAnimation.alignment);
 console.log("FIELD\tModelAnimation\tname\t" + fieldOffset(ModelAnimation, "name", "aggregate"));
-console.log("FIELD\tModelAnimation\tboneCount\t" + fieldOffset(ModelAnimation, "boneCount", "i32"));
+console.log("FIELD\tModelAnimation\tboneCount\t" + fieldOffset(ModelAnimation, "boneCount", "u32"));
 console.log("FIELD\tModelAnimation\tkeyframeCount\t" + fieldOffset(ModelAnimation, "keyframeCount", "i32"));
 console.log("FIELD\tModelAnimation\tkeyframePoses\t" + fieldOffset(ModelAnimation, "keyframePoses", "pointer"));
 console.log("STRUCT\tRay\t" + Ray.size + "\t" + Ray.alignment);

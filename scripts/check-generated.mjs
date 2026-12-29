@@ -9,7 +9,7 @@ import { renderAbiArtifacts } from "./lib/abi.mjs";
 
 const expectedNormalized = stableJson(await buildNormalizedApi());
 const actualNormalized = await readFile(
-  fromRoot("vendor/raylib-6.0.normalized.json"),
+  fromRoot("vendor/raylib-6.2.normalized.json"),
   "utf8",
 );
 if (actualNormalized !== expectedNormalized) {

@@ -1,7 +1,7 @@
 {
   "name": "@frostney/gocciascript-raylib",
   "version": "0.1.0",
-  "description": "Generated raylib 6.0 dynamic-library bindings for GocciaScript 0.14.0",
+  "description": "Generated raylib 6.2 dynamic-library bindings for GocciaScript 0.14.0",
   "type": "module",
   "exports": {
     ".": {
@@ -25,7 +25,7 @@
     "examples/lib/",
     "examples/smoke.ts",
     "metadata/",
-    "vendor/raylib-6.0.normalized.json",
+    "vendor/raylib-6.2.normalized.json",
     "goccia.json",
     "SKIPPED.md",
     "SKIPPED.json",

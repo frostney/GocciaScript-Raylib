@@ -29,7 +29,7 @@ await Promise.all([
   mkdir(fromRoot("examples/assets"), { recursive: true }),
 ]);
 await Promise.all([
-  writeFile(fromRoot("vendor/raylib-6.0-api.raw.json"), api),
+  writeFile(fromRoot("vendor/raylib-6.2-api.raw.json"), api),
   writeFile(fromRoot("examples/assets/raybunny.png"), bunny),
 ]);
 

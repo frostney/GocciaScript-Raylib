@@ -24,7 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     xvfb
 
 RUN git clone --filter=blob:none https://github.com/raysan5/raylib.git /tmp/raylib \
-  && git -C /tmp/raylib checkout dbc56a87da87d973a9c5baa4e7438a9d20121d28 \
+  && git -C /tmp/raylib checkout 02566453880e06bec97f5b8160fa6fe1e98397ca \
   && cmake \
     -S /tmp/raylib \
     -B /tmp/raylib-build \

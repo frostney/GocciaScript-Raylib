@@ -1,11 +1,11 @@
 {
-  "version": "6.0",
-  "commit": "dbc56a87da87d973a9c5baa4e7438a9d20121d28",
+  "version": "6.2",
+  "commit": "02566453880e06bec97f5b8160fa6fe1e98397ca",
   "repository": "https://github.com/raysan5/raylib",
   "api": {
     "path": "tools/rlparser/output/raylib_api.json",
-    "blob": "06abbb7f74d1817217b21454ce463ba1b2f1e612",
-    "sha256": "d4e2dd0727a8edf4d4f828e23f86e3bb74e373861edd0eabef4a634ae74936d6"
+    "blob": "dec2ee55e533dcddf7fccf1da36efc6da762255a",
+    "sha256": "6bdc2d7917a4422192f089a94b7155ff9120b05e2a6e4ca5c4ab3c719fcc86f7"
   },
   "bunny": {
     "path": "examples/textures/resources/raybunny.png",
@@ -13,7 +13,7 @@
     "sha256": "d3e0850e9cae2210a6d3aa7c3f6024907ba79ee1d4ba4ab841666810cf7c2238"
   },
   "expectedInventory": {
-    "functions": 600,
+    "functions": 619,
     "structs": 35,
     "aliases": 6,
     "callbacks": 6
