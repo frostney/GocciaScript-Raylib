@@ -156,10 +156,10 @@ make -C examples/doom-gpl run-freedoom
 
 The GPL subproject adapts a pinned pure-JavaScript LinuxDoom port into static
 GocciaScript TypeScript modules. WAD parsing, thinkers, AI, BSP traversal, and
-software rendering run in GocciaScript. There is no native or
-WebAssembly DOOM engine; dynamic raylib handles the window, input, framebuffer
-upload, and FPS overlay. No proprietary IWAD is committed, and the entire GPL
-directory is excluded from the MIT npm tarball.
+software rendering run in GocciaScript. There is no native or WebAssembly DOOM
+engine; dynamic raylib handles the window, input, framebuffer upload, and FPS
+overlay. No proprietary IWAD is committed, and the entire GPL directory is
+excluded from the MIT npm tarball.
 
 The full engine legitimately uses classic `for`, `while`, and `do...while`
 loops. Their compatibility flags are scoped to `examples/doom-gpl/goccia.json`,
