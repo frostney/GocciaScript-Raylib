@@ -247,7 +247,6 @@ export const createGame = (engine, iwad: Uint8Array, storage, options = {}) => {
     menu.M_ChangeMessages,
     quickLoad,
     menu.M_QuitDOOM,
-    video.I_ToggleFullscreen,
   ];
 
   const respond = (event): void => {
@@ -257,8 +256,12 @@ export const createGame = (engine, iwad: Uint8Array, storage, options = {}) => {
       engine.am_map.AM_Responder(event);
       return;
     }
-    if ( event.data1 === DOOM_KEY.showRate) {
+    if (event.data1 === DOOM_KEY.showRate) {
       video.I_ToggleRate();
+      return;
+    }
+    if (event.data1 === DOOM_KEY.fullScreen) {
+      video.I_ToggleFullscreen();
       return;
     }
     if (menu.M_Responder(event) || menu.isMenuActive()) return;

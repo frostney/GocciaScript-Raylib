@@ -39,10 +39,14 @@ function* play(steps) {
   yield* rest(settlePolls);
   for (const { name, keys, holds } of steps) {
     for (const press of keys) {
-      const [key, polls] = Array.isArray(press) ? press : [press, tapPolls];
+      const [key, polls, modifier] = Array.isArray(press)
+        ? press
+        : [press, tapPolls];
+      if (modifier !== undefined) send(keyDown, modifier);
       send(keyDown, key);
       yield* rest(polls);
       send(keyUp, key);
+      if (modifier !== undefined) send(keyUp, modifier);
       yield* rest(settlePolls);
     }
     for (let poll = 0; poll < patiencePolls && !holds(); poll += 1) yield;
@@ -52,8 +56,9 @@ function* play(steps) {
 
 /**
  * Turns steps of { name, keys, holds } into the run's "drive" option. Each
- * presses its keys, a number of polls long where one says [key, polls], and
- * then waits until its condition holds. The run ends after the last step.
+ * presses its keys, a number of polls long where one says [key, polls] and with
+ * another key held where it says [key, polls, modifier], and then waits until its
+ * condition holds. The run ends after the last step.
  */
 export const createScript = (steps) => {
   const script = play(steps);

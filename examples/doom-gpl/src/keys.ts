@@ -14,9 +14,10 @@ export const DOOM_KEY = {
   pause: 0xff,
   control: 0x80 + 0x1d,
   shift: 0x80 + 0x36,
-  alt: 0x80 + 0x38,
   f1: 0x80 + 0x3b, // F2 to F12 follow
-  showRate: 0x100, // not one of DOOM's: the host's frame-rate key
+  // not DOOM's but the host's: the frame rate and full screen
+  showRate: 0x100,
+  fullScreen: 0x101,
 };
 
 const lastPrintingKey = 162; // raylib numbers printing keys as GLFW does
