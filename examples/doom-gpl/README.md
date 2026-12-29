@@ -2,7 +2,7 @@
 
 This is the meme-accurate example: DOOM's WAD parser, level setup, thinkers,
 game logic, AI, fixed-point math, BSP traversal, and 320x200 software renderer
-execute as JavaScript/TypeScript inside GocciaScript's bytecode VM.
+execute as JavaScript/TypeScript inside GocciaScript.
 
 There is no native DOOM engine library and no WebAssembly engine. The only
 native boundary is the repository's dynamic raylib binding, used for the
@@ -28,7 +28,8 @@ checkout explicitly excludes its bundled shareware WAD and music pack.
 
 Requirements:
 
-- GocciaScript 0.14.0
+- GocciaScript 0.23.0 on Linux, or 0.17.0 on macOS, where later releases
+  [cannot open a window](../../README.md#windows-on-macos)
 - raylib 6.2 as a dynamic library
 - Node.js, Git, Make, curl, shasum, and unzip
 
@@ -96,8 +97,7 @@ make smoke
 ```
 
 `make test-palette` checks all 256 palette indices across all 14 DOOM
-`PLAYPAL` slots against the packed RGBA fallback in both interpreter and
-bytecode modes. The palette and fallback framebuffer use paired byte and
+`PLAYPAL` slots against the packed RGBA fallback. The palette and fallback framebuffer use paired byte and
 32-bit views, so the copied bytes remain RGBA on either little- or big-endian
 hosts. `make smoke` uses the indexed-texture shader when available and falls
 back to the packed RGBA display path if shader setup fails.

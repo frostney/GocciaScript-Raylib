@@ -14,9 +14,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - ubuntu-24.04
-          - macos-15
+        include:
+          - os: ubuntu-24.04
+            goccia: 0.23.0
+          - os: macos-15
+            goccia: 0.23.0
+          # The last release that opens a window on macOS; see README.md.
+          - os: macos-15
+            goccia: 0.17.0
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
 
@@ -73,19 +78,21 @@ jobs:
 
       - name: Download pinned GocciaScript release
         shell: bash
+        env:
+          GOCCIA_VERSION: ${{ matrix.goccia }}
         run: |
           case "$RUNNER_OS-$RUNNER_ARCH" in
             macOS-ARM64)
-              asset="gocciascript-0.14.0-macos-arm64.zip"
+              asset="gocciascript-$GOCCIA_VERSION-macos-arm64.zip"
               ;;
             macOS-X64)
-              asset="gocciascript-0.14.0-macos-x64.zip"
+              asset="gocciascript-$GOCCIA_VERSION-macos-x64.zip"
               ;;
             Linux-ARM64)
-              asset="gocciascript-0.14.0-linux-arm64.tar.gz"
+              asset="gocciascript-$GOCCIA_VERSION-linux-arm64.tar.gz"
               ;;
             Linux-X64)
-              asset="gocciascript-0.14.0-linux-x64.tar.gz"
+              asset="gocciascript-$GOCCIA_VERSION-linux-x64.tar.gz"
               ;;
             *)
               echo "Unsupported runner: $RUNNER_OS-$RUNNER_ARCH" >&2
@@ -93,7 +100,7 @@ jobs:
               ;;
           esac
           curl --fail --location \
-            "https://github.com/frostney/GocciaScript/releases/download/0.14.0/$asset" \
+            "https://github.com/frostney/GocciaScript/releases/download/$GOCCIA_VERSION/$asset" \
             --output "$RUNNER_TEMP/$asset"
           mkdir -p "$RUNNER_TEMP/gocciascript"
           if [[ "$asset" == *.zip ]]; then

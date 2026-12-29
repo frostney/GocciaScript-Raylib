@@ -1,7 +1,7 @@
 # GocciaScript raylib
 
 Generated, ABI-checked [raylib 6.2](https://github.com/raysan5/raylib/releases/tag/6.2)
-bindings for [GocciaScript 0.14.0](https://github.com/frostney/GocciaScript/releases/tag/0.14.0).
+bindings for [GocciaScript 0.23.0](https://github.com/frostney/GocciaScript/releases/tag/0.23.0).
 The bindings load raylib as a dynamic library and keep unsafe FFI use explicit.
 
 ## What is included
@@ -52,7 +52,8 @@ limit is recorded. No shim is presented as native coverage.
 
 ## Requirements
 
-- GocciaScript 0.14.0
+- GocciaScript 0.23.0 on Linux. On macOS, 0.17.0 for a script that opens a
+  window; see [below](#windows-on-macos)
 - raylib 6.2 built as a shared/dynamic library
 - Node.js 24 or newer for host filesystem, hashing, compiler, and packaging
   orchestration
@@ -69,6 +70,21 @@ On Linux, install or build raylib 6.2 with `BUILD_SHARED_LIBS=ON` and make
 common `/usr` and `/usr/local` paths, and the platform loader path. A launcher
 can set `globalThis.RAYLIB_LIBRARY_PATH` before dynamically importing the
 bindings when raylib lives elsewhere.
+
+### Windows on macOS
+
+| System | Opens a window | Everything else |
+|---|---|---|
+| Linux | 0.23.0 | 0.23.0 |
+| macOS | [0.17.0](https://github.com/frostney/GocciaScript/releases/tag/0.17.0) | 0.23.0 |
+
+macOS allows windows only on a process's main thread, and GocciaScript 0.18.0
+to 0.23.0 run a script on a thread of its own. `InitWindow` therefore ends the
+process there with SIGTRAP
+([GocciaScript#3895](https://github.com/frostney/GocciaScript/issues/3895)).
+The bindings, the examples and the tests run unchanged on 0.17.0, only slower.
+Images, collision checks and other functions that need no window work on macOS
+with 0.23.0 too. CI covers both releases on macOS.
 
 ## Run an example
 
@@ -140,7 +156,7 @@ make -C examples/doom-gpl run-freedoom
 
 The GPL subproject adapts a pinned pure-JavaScript LinuxDoom port into static
 GocciaScript TypeScript modules. WAD parsing, thinkers, AI, BSP traversal, and
-software rendering run in GocciaScript bytecode. There is no native or
+software rendering run in GocciaScript. There is no native or
 WebAssembly DOOM engine; dynamic raylib handles the window, input, framebuffer
 upload, and FPS overlay. No proprietary IWAD is committed, and the entire GPL
 directory is excluded from the MIT npm tarball.
@@ -183,12 +199,14 @@ directly.
 [the import-alias removal](benchmarks/import-binding-aliases.md) are recorded
 in the repository. `benchmarks/fleet-bunnymark.sh` repeats the 0.10.0 versus
 0.14.0 comparison on any macOS or Linux machine and prints its table rows.
+[Newer releases](benchmarks/engine-versions.md) draw the same frame in about
+half the time on 0.17.0, and faster still on 0.23.0's code.
 
 ## Project scripts and tests
 
 The pure API-repair and normalization core is GocciaScript-compatible
 TypeScript in `scripts/lib/api-core.ts`, and the unit suite runs in
-GocciaScript's own test runner in both interpreter and bytecode modes.
+GocciaScript's own test runner.
 
 The thin `.mjs` host adapters remain Node scripts because regeneration and
 validation must compute SHA-256 digests, invoke the C compiler, and inspect
@@ -226,6 +244,13 @@ docker build -f tests/linux/Dockerfile .
 ```
 
 ## Upgrade policy
+
+GocciaScript is pinned in `metadata/gocciascript.json`, the CI matrix,
+`tests/linux/Dockerfile` and this file. Before moving the pin, open a window
+with the new release on macOS and on Linux: a release that fails on one of
+them gets a row in [Windows on macOS](#windows-on-macos).
+
+For raylib:
 
 1. Update `metadata/raylib.json` to an official stable tag and commit.
 2. Record new source and asset SHA-256 values.

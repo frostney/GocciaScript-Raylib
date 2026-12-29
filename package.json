@@ -1,7 +1,7 @@
 {
   "name": "@frostney/gocciascript-raylib",
   "version": "0.1.0",
-  "description": "Generated raylib 6.2 dynamic-library bindings for GocciaScript 0.14.0",
+  "description": "Generated raylib 6.2 dynamic-library bindings for GocciaScript 0.23.0",
   "type": "module",
   "exports": {
     ".": {
@@ -36,9 +36,7 @@
     "vendor:update": "node scripts/fetch-pinned-assets.mjs",
     "generate": "node scripts/normalize-api.mjs && node scripts/generate-bindings.mjs && node scripts/generate-abi.mjs",
     "check:generated": "node scripts/check-generated.mjs",
-    "test": "npm run test:goccia:interpreter && npm run test:goccia:bytecode",
-    "test:goccia:interpreter": "\"${GOCCIA_TEST_RUNNER:-GocciaTestRunner}\" tests/unit --mode=interpreted --ignore-config-permissions",
-    "test:goccia:bytecode": "\"${GOCCIA_TEST_RUNNER:-GocciaTestRunner}\" tests/unit --mode=bytecode --ignore-config-permissions",
+    "test": "\"${GOCCIA_TEST_RUNNER:-GocciaTestRunner}\" tests/unit --ignore-config-permissions",
     "test:types": "tsc --noEmit --strict --skipLibCheck false --lib ES2022 --module esnext --moduleResolution bundler --moduleSuffixes .d bindings/raylib.d.ts tests/types/consumer.ts",
     "test:abi": "node tests/integration/abi.test.mjs",
     "test:ffi": "node tests/integration/ffi.test.mjs",
