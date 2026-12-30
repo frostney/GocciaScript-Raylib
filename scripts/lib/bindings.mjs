@@ -28,7 +28,7 @@ const scalarTypes = new Map([
   ["void", "void"],
 ]);
 
-// GocciaScript releases after 0.23.0 give i64 and u64 as BigInts, 0.23.0 and
+// GocciaScript releases after 0.24.0 give i64 and u64 as BigInts, 0.24.0 and
 // earlier as Numbers.
 const scalarTsTypes = new Map([
   ["bool", "boolean"],
