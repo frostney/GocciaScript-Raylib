@@ -28,6 +28,15 @@ const scalarTypes = new Map([
   ["void", "void"],
 ]);
 
+// GocciaScript releases after 0.24.0 give i64 and u64 as BigInts, 0.24.0 and
+// earlier as Numbers.
+const scalarTsTypes = new Map([
+  ["bool", "boolean"],
+  ["void", "void"],
+  ["i64", "number | bigint"],
+  ["u64", "number | bigint"],
+]);
+
 const nullableStringParameters = new Map([
   ["LoadShader", [0, 1]],
   ["LoadShaderFromMemory", [0, 1]],
@@ -131,7 +140,7 @@ function resolveType(type, env, context = "argument", stack = []) {
     return {
       kind: scalar,
       descriptor: `"${scalar}"`,
-      ts: scalar === "bool" ? "boolean" : scalar === "void" ? "void" : "number",
+      ts: scalarTsTypes.get(scalar) ?? "number",
     };
   }
 

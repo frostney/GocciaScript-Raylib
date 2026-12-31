@@ -40,6 +40,21 @@ TextFormat("%s %03d", FFI.varargs(["utf8string", "i32"], ["raylib", 7]));
 TraceLog(LOG_INFO, "ready", FFI.varargs([], []));
 ```
 
+An integer parameter or structure field, such as an `int`, an `unsigned int` or
+a `Color` channel, takes an integer in its range, a C `float` any number.
+GocciaScript releases after 0.24.0 throw a `RangeError` for a fraction or a
+value out of range; up to 0.24.0 the fraction was dropped and the value wrapped.
+So round a computed position, and make a packed color unsigned:
+
+```ts
+DrawText(text, Math.floor(x), y, 20, RED);
+GetColor(ColorToInt(color) >>> 0); // ColorToInt gives a signed int
+```
+
+`GetFileModTime`, the one function that returns a C `long`, gives a `bigint` on
+those releases and a `number` up to 0.24.0. `Number(GetFileModTime(path))` works
+on both.
+
 GocciaScript ships no TypeScript declarations for its `FFI` global. Code that
 is type-checked against `bindings/raylib.d.ts` declares it with the exported
 `GocciaFFI` interface: `declare const FFI: GocciaFFI;`.

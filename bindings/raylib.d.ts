@@ -1583,7 +1583,7 @@ export declare function IsFileHidden(filePath: string): boolean;
 export declare function GetFileLength(fileName: string): number;
 
 /** Get file modification time (last write time) */
-export declare function GetFileModTime(fileName: string): number;
+export declare function GetFileModTime(fileName: string): number | bigint;
 
 /** Get pointer to extension for a filename string (includes dot: '.png') */
 export declare function GetFileExtension(fileName: string): string;
